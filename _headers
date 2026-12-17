@@ -1,0 +1,13 @@
+# Cabeçalhos HTTP do Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Imagens e vídeos: cache de 7 dias no navegador.
+# Os nomes não têm hash, então ao trocar uma imagem use um nome novo
+# (ex.: hero-v2.png) se precisar que a mudança apareça na hora.
+/images/*
+  Cache-Control: public, max-age=604800
