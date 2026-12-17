@@ -41,13 +41,13 @@ export function img(nome, alt, { root, sizes = "100vw", eager = false, cls = "" 
   const maior = vs.at(-1);
   const padrao = vs.find((v) => v.w >= 960) || maior;
   const srcset = vs.map((v) => `${root}assets/img/${v.file} ${v.w}w`).join(", ");
-  return `<img src="${root}assets/img/${padrao.file}" srcset="${srcset}" sizes="${sizes}" width="${maior.w}" height="${maior.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ""}${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+  return `<img src="${root}assets/img/${padrao.file}" srcset="${srcset}" sizes="${sizes}" width="${maior.w}" height="${maior.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ""}${eager === "cedo" ? ' decoding="async"' : eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 }
 
 /* ---------- Grafismos ---------- */
 export const planta = (cls = "planta") => `<svg class="${cls}" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-<path d="M10 10h380v300H10z"/><path d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
-<path d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
+<path pathLength="1" d="M10 10h380v300H10z"/><path pathLength="1" d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
+<path pathLength="1" d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
 <path d="M30 30h100v80H30zM260 30h110v60H260zM270 230h40v60h-40z" stroke-dasharray="3 4"/>
 <circle cx="320" cy="140" r="28" stroke-dasharray="2 3"/><path d="M190 30v150M190 30h40M190 180h40" stroke-dasharray="1 3"/>
 </svg>`;
@@ -66,7 +66,7 @@ export const checkoutHref = (root, p, m2 = C.m2_padrao) => `${root}checkout/?p=$
 /* ---------- Componentes ---------- */
 export function secHead(n, rotulo, titulo, lead = "", { center = false, id = "" } = {}) {
   return `<header class="sec-head${center ? " sec-head--center" : ""}">
-  <span class="sec-num" data-n="${String(n).padStart(2, "0")}">${esc(rotulo)}</span>
+  <span class="sec-num"><span class="sec-num-n">${String(n).padStart(2, "0")}</span><span class="sec-num-t">${esc(rotulo)}</span></span>
   <h2${id ? ` id="${id}"` : ""}>${titulo}</h2>
   ${lead ? `<p class="lead">${lead}</p>` : ""}
 </header>`;
@@ -76,7 +76,7 @@ export function card(p, root, { m2Dinamico = false, itens = 4, local = "card" } 
   const faixa = p.preco.tipo === "faixa_m2";
   const de = faixa ? (m2Dinamico ? `para <span data-m2-texto>${C.m2_padrao} m²</span>` : "a partir de") : p.preco.tipo === "por_unidade" ? "a partir de" : "preço fechado";
   const valor = faixa && m2Dinamico ? precoPara(p) : aPartirDe(p);
-  return `<article class="card reveal${p.mais_escolhido ? " card--destaque" : ""}">
+  return `<article class="card${p.mais_escolhido ? " card--destaque" : ""}">
   ${p.mais_escolhido ? '<span class="badge">Mais escolhido</span>' : ""}
   <span class="card-tipo">${categoriaTxt[p.categoria]}</span>
   <h3><a href="${root}pacotes/${p.slug}/">${esc(p.nome).replace(" · ", "&nbsp;· ")}</a></h3>
@@ -110,11 +110,11 @@ export function slider(antes, depois, legenda, root) {
 }
 
 export function faq(lista) {
-  return `<div class="faq">${lista.map((f) => `<details class="reveal"><summary>${esc(f.p)}</summary><div><p>${esc(f.r)}</p></div></details>`).join("")}</div>`;
+  return `<div class="faq">${lista.map((f) => `<details><summary>${esc(f.p)}</summary><div><p>${esc(f.r)}</p></div></details>`).join("")}</div>`;
 }
 
 export function faixaAgenda(root, { titulo = "Ainda em dúvida sobre qual pacote?", texto = "Uma conversa de 20 minutos, sem custo, por vídeo. Você mostra a planta e a gente diz qual pacote faz sentido, ou se nenhum faz.", local = "faixa" } = {}) {
-  return `<section class="section"><div class="container"><div class="faixa reveal">${planta()}
+  return `<section class="section"><div class="container"><div class="faixa">${planta()}
   <div><h2>${esc(titulo)}</h2><p class="mt-1">${esc(texto)}</p></div>
   <div class="btn-row">${agendar(root, { cls: "btn btn--claro", local })}<a class="btn btn--cta" href="${root}calcular/" data-local="${local}">Calcular meu projeto</a></div>
 </div></div></section>`;
@@ -122,7 +122,7 @@ export function faixaAgenda(root, { titulo = "Ainda em dúvida sobre qual pacote
 
 export function projCard(pr, root) {
   const p = pac(pr.pacote);
-  return `<article class="proj reveal">
+  return `<article class="proj">
   <div class="proj-img">${img(pr.capa, `${pr.nome}, ${pr.bairro}`, { root, sizes: "(min-width: 1080px) 380px, (min-width: 700px) 50vw, 100vw" })}</div>
   <h3><a href="${root}projetos/${pr.slug}/">${esc(pr.nome)} · ${esc(pr.bairro)}</a></h3>
   <p class="proj-meta"><span>${pr.m2} m²</span><span>${esc(p.nome)}</span><span class="preco-mini">projeto hoje: ${brl(precoPara(p, pr.m2))}</span></p>

@@ -108,15 +108,16 @@
     });
   }
 
-  /* ---------- Reveal ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visivel"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("visivel"); });
+  /* ---------- Hero: lente que mostra o croqui sob o cursor ---------- */
+  var palco = document.querySelector("[data-lente]");
+  if (palco && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    palco.addEventListener("pointermove", function (e) {
+      var r = palco.getBoundingClientRect();
+      palco.style.setProperty("--x", (e.clientX - r.left) + "px");
+      palco.style.setProperty("--y", (e.clientY - r.top) + "px");
+      palco.classList.add("lente-on");
+    });
+    palco.addEventListener("pointerleave", function () { palco.classList.remove("lente-on"); });
   }
 
   /* ---------- Vídeos: carregam só quando aparecem ---------- */

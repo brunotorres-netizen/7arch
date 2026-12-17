@@ -148,13 +148,14 @@ The site reads like a clean project sheet laid on the table at the first meeting
 
 The palette is earth and olive on off-white paper. Olive green carries structure and trust (navigation, primary buttons, selected states, the schedule band, the footer). Terracotta is the single warm accent and is reserved for money and the act of buying. Surfaces stay flat; depth comes from stacked paper tones (fundo, bege, areia, verde) and hairline borders, not from shadows. Real project photography does the emotional work, framed in softly rounded rectangles.
 
-Motion is quiet: a short rise-and-fade reveal on scroll, a 1–2px lift on hover, and nothing at all when the visitor prefers reduced motion.
+Motion is quiet and happens once. The home hero is a full-bleed photo of a finished 7arch room; on arrival a chalk-line sketch of the same room, light lines on verde escuro, wipes away left to right to reveal the photo, and on desktop the pointer shows the sketch again inside a lens (the drawing behind the room). Inner pages: the floor plan draws itself. Hover is a 1–2px lift; with reduced motion there is no animation at all.
 
 **Key Characteristics:**
 - Warm off-white paper with bege/areia bands and one deep olive band per page.
 - Terracotta appears only on prices, the buy CTA and errors.
 - Fine-line floor-plan drawing (`planta`) as the recurring graphic, always decorative and low-contrast.
-- Numbered section heads in a thin circle, like sheet numbers on a drawing set.
+- Section heads carry a title block (carimbo): a hairline box with the sheet number and name, as in the corner of a technical drawing.
+- Dimension lines (cotas) annotate real measures: the hero photo's apartment, and the project timeline, where each step's width follows its business days.
 - Flat cards with 1px hairline borders and 14px corners; shadow only on the few elements that hold a purchase decision.
 - Mobile-first: fixed bottom CTA bar with the price, floating WhatsApp button, 48px touch targets.
 
@@ -273,12 +274,12 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 ### Do:
 - **Do** keep terracotta (#A14B2C) for prices, the buy CTA, focus rings and errors only.
 - **Do** separate sections with the paper stack (fundo #FAFAF8, bege #F5F0EB, areia #E8DFD5, verde #4A5240) and 1px linha (#D9CFC4) borders.
-- **Do** number main sections with the circled `sec-num` (01, 02, 03).
+- **Do** number main sections with the `sec-num` title block (01, 02, 03).
 - **Do** use the fine-line floor-plan SVG as the only decorative graphic, low opacity, bleeding off an edge.
 - **Do** show price, deadline (business days) and revisions on every package card, prices in the display face with tabular numerals.
 - **Do** keep touch targets at least 44–48px and the focus outline at 3px terracotta.
 - **Do** use real project photography in 14px rounded frames with fixed aspect ratios.
-- **Do** gate all reveal motion behind `prefers-reduced-motion: no-preference`.
+- **Do** gate the arrival animation behind `prefers-reduced-motion: no-preference`, and never hide text or the LCP image behind an animation.
 
 ### Don't:
 - **Don't** use Inter, Roboto or Arial anywhere.

@@ -39,8 +39,8 @@
 <main id="conteudo">
 
 <section class="page-hero" data-view-pacote="ape-compacto"><svg class="planta" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-<path d="M10 10h380v300H10z"/><path d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
-<path d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
+<path pathLength="1" d="M10 10h380v300H10z"/><path pathLength="1" d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
+<path pathLength="1" d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
 <path d="M30 30h100v80H30zM260 30h110v60H260zM270 230h40v60h-40z" stroke-dasharray="3 4"/>
 <circle cx="320" cy="140" r="28" stroke-dasharray="2 3"/><path d="M190 30v150M190 30h40M190 180h40" stroke-dasharray="1 3"/>
 </svg>
@@ -68,39 +68,42 @@
 <section class="section" aria-labelledby="pq-t">
   <div class="container">
     <header class="sec-head">
-  <span class="sec-num" data-n="01">Para quem é</span>
+  <span class="sec-num"><span class="sec-num-n">01</span><span class="sec-num-t">Para quem é</span></span>
   <h2 id="pq-t">Este pacote faz sentido para você?</h2>
   
 </header>
     <div class="pq">
-      <div class="reveal"><h3>É para você se</h3><ul class="checks"><li>Comprou um studio ou apê compacto para morar</li><li>Vai alugar (temporada ou longa duração) e quer um apê que se destaque no anúncio</li><li>Precisa que a marcenaria resolva armazenamento, cama e home office em pouco espaço</li></ul></div>
-      <div class="reveal"><h3>Não é para você se</h3><ul class="checks checks--nao"><li>O apê tem mais de 45 m² (veja o Apê completo · Interiores)</li><li>Vai demolir ou construir paredes (veja o pacote com arquitetura)</li></ul></div>
+      <div><h3>É para você se</h3><ul class="checks"><li>Comprou um studio ou apê compacto para morar</li><li>Vai alugar (temporada ou longa duração) e quer um apê que se destaque no anúncio</li><li>Precisa que a marcenaria resolva armazenamento, cama e home office em pouco espaço</li></ul></div>
+      <div><h3>Não é para você se</h3><ul class="checks checks--nao"><li>O apê tem mais de 45 m² (veja o Apê completo · Interiores)</li><li>Vai demolir ou construir paredes (veja o pacote com arquitetura)</li></ul></div>
     </div>
-    <p class="aviso reveal"><strong>A 7arch não executa obra.</strong> A responsabilidade técnica pela execução é da empreiteira que você contratar.</p>
+    <p class="aviso"><strong>A 7arch não executa obra.</strong> A responsabilidade técnica pela execução é da empreiteira que você contratar.</p>
   </div>
 </section>
 <section class="section section--bege" aria-labelledby="et-t"><div class="container"><header class="sec-head">
-  <span class="sec-num" data-n="02">Etapas</span>
+  <span class="sec-num"><span class="sec-num-n">02</span><span class="sec-num-t">Etapas</span></span>
   <h2 id="et-t">30 dias úteis, do briefing ao executivo</h2>
   
-</header><ol class="etapas etapas--5"><li class="etapa reveal"><span class="etapa-num" aria-hidden="true">01</span><h3>Briefing</h3><span class="etapa-prazo">até 5 dias úteis</span><p>Conversa de 1h30 por vídeo ou no apê.</p></li><li class="etapa reveal"><span class="etapa-num" aria-hidden="true">02</span><h3>Layout</h3><span class="etapa-prazo">até 10 dias úteis</span><p>Até 2 opções de distribuição dos ambientes.</p></li><li class="etapa reveal"><span class="etapa-num" aria-hidden="true">03</span><h3>3D</h3><span class="etapa-prazo">até 15 dias úteis</span><p>Imagens realistas de cada ambiente, com cores, materiais e móveis.</p></li><li class="etapa reveal"><span class="etapa-num" aria-hidden="true">04</span><h3>Executivo</h3><span class="etapa-prazo">até 15 dias úteis</span><p>Marcenaria, pisos, forro, pontos elétricos e lista de compras: tudo que a empreiteira e o marceneiro precisam para orçar.</p></li><li class="etapa reveal"><span class="etapa-num" aria-hidden="true">05</span><h3>Passagem para a obra</h3><span class="etapa-prazo">na entrega</span><p>Entregamos os arquivos, explicamos o projeto e indicamos empreiteiras parceiras.</p></li></ol></div></section>
+</header><div class="crono">
+  
+  <ol class="etapas"><li class="etapa" style="--dias:5"><span class="etapa-cota"><span>até 5 dias úteis</span></span><span class="etapa-num" aria-hidden="true">01</span><h3>Briefing</h3><p>Conversa de 1h30 por vídeo ou no apê.</p></li><li class="etapa" style="--dias:10"><span class="etapa-cota"><span>até 10 dias úteis</span></span><span class="etapa-num" aria-hidden="true">02</span><h3>Layout</h3><p>Até 2 opções de distribuição dos ambientes.</p></li><li class="etapa" style="--dias:15"><span class="etapa-cota"><span>até 15 dias úteis</span></span><span class="etapa-num" aria-hidden="true">03</span><h3>3D</h3><p>Imagens realistas de cada ambiente, com cores, materiais e móveis.</p></li><li class="etapa" style="--dias:15"><span class="etapa-cota"><span>até 15 dias úteis</span></span><span class="etapa-num" aria-hidden="true">04</span><h3>Executivo</h3><p>Marcenaria, pisos, forro, pontos elétricos e lista de compras: tudo que a empreiteira e o marceneiro precisam para orçar.</p></li><li class="etapa" style="--dias:0"><span class="etapa-cota"><span>na entrega</span></span><span class="etapa-num" aria-hidden="true">05</span><h3>Passagem para a obra</h3><p>Entregamos os arquivos, explicamos o projeto e indicamos empreiteiras parceiras.</p></li></ol>
+</div></div></section>
 <section class="section section--areia" aria-labelledby="ex-t"><div class="container"><header class="sec-head">
-  <span class="sec-num" data-n="03">Amostra</span>
+  <span class="sec-num"><span class="sec-num-n">03</span><span class="sec-num-t">Amostra</span></span>
   <h2 id="ex-t">Como é o entregável</h2>
   
 </header><div class="entregavel" tabindex="0" role="region" aria-label="Exemplos do que você recebe">
-  <figure class="reveal"><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de prancha de layout"><rect x="10" y="10" width="200" height="220"/><path d="M20 20h180v150H20zM20 90h70M90 20v40M90 80v90M140 120h60M140 120v50"/><rect x="30" y="30" width="45" height="30" stroke-dasharray="2 2"/><rect x="105" y="35" width="40" height="22" rx="3"/><circle cx="170" cy="60" r="14"/><rect x="30" y="110" width="40" height="45"/><rect x="150" y="135" width="40" height="25"/><path d="M20 185h180M20 200h120M20 212h90" stroke-width=".6"/></svg><figcaption><strong>Layout</strong>Planta com a distribuição de móveis, medidas e circulação.</figcaption></figure>
-  <figure class="reveal"><img src="../../assets/img/projeto-2-960.webp" srcset="../../assets/img/projeto-2-480.webp 480w, ../../assets/img/projeto-2-960.webp 960w, ../../assets/img/projeto-2-1600.webp 1536w" sizes="(min-width: 1000px) 280px, 78vw" width="1536" height="1024" alt="Dormitório do Apê J+M pronto" class="folha" loading="lazy" decoding="async"><figcaption><strong>3D realista</strong>Foto do Apê J+M pronto: ficou como o 3D mostrou.</figcaption></figure>
-  <figure class="reveal"><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de vista de marcenaria"><rect x="10" y="10" width="200" height="220"/><rect x="30" y="35" width="160" height="120"/><path d="M30 75h160M83 35v120M137 35v120M30 120h53M137 100h53"/><path d="M78 95v10M88 95v10M132 130v10M142 130v10" stroke-width="2"/><path d="M30 170h160M30 166v8M190 166v8M83 166v8M137 166v8" stroke-width=".6"/><path d="M20 195h120M20 207h150M20 219h80" stroke-width=".6"/></svg><figcaption><strong>Marcenaria</strong>Vistas e cortes com medidas para o marceneiro orçar igual.</figcaption></figure>
-  <figure class="reveal"><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de lista de compras"><rect x="10" y="10" width="200" height="220"/><path d="M20 30h180M20 50h180M20 70h180M20 90h180M20 110h180M20 130h180M20 150h180M20 170h180"/><path d="M60 30v140M160 30v140" stroke-width=".6"/><rect x="25" y="34" width="28" height="12" stroke-width=".6"/><path d="M68 40h60M168 40h22" stroke-width=".8"/><rect x="25" y="54" width="28" height="12" stroke-width=".6"/><path d="M68 60h50M168 60h22" stroke-width=".8"/><rect x="25" y="74" width="28" height="12" stroke-width=".6"/><path d="M68 80h70M168 80h22" stroke-width=".8"/><rect x="25" y="94" width="28" height="12" stroke-width=".6"/><path d="M68 100h60M168 100h22" stroke-width=".8"/><rect x="25" y="114" width="28" height="12" stroke-width=".6"/><path d="M68 120h50M168 120h22" stroke-width=".8"/><rect x="25" y="134" width="28" height="12" stroke-width=".6"/><path d="M68 140h70M168 140h22" stroke-width=".8"/><rect x="25" y="154" width="28" height="12" stroke-width=".6"/><path d="M68 160h60M168 160h22" stroke-width=".8"/><path d="M120 200h80" stroke-width="2"/></svg><figcaption><strong>Lista de compras</strong>Cada item com link, quantidade e preço de referência.</figcaption></figure>
+  <figure><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de prancha de layout"><rect x="10" y="10" width="200" height="220"/><path d="M20 20h180v150H20zM20 90h70M90 20v40M90 80v90M140 120h60M140 120v50"/><rect x="30" y="30" width="45" height="30" stroke-dasharray="2 2"/><rect x="105" y="35" width="40" height="22" rx="3"/><circle cx="170" cy="60" r="14"/><rect x="30" y="110" width="40" height="45"/><rect x="150" y="135" width="40" height="25"/><path d="M20 185h180M20 200h120M20 212h90" stroke-width=".6"/></svg><figcaption><strong>Layout</strong>Planta com a distribuição de móveis, medidas e circulação.</figcaption></figure>
+  <figure><img src="../../assets/img/projeto-2-960.webp" srcset="../../assets/img/projeto-2-480.webp 480w, ../../assets/img/projeto-2-960.webp 960w, ../../assets/img/projeto-2-1600.webp 1536w" sizes="(min-width: 1000px) 280px, 78vw" width="1536" height="1024" alt="Dormitório do Apê J+M pronto" class="folha" loading="lazy" decoding="async"><figcaption><strong>3D realista</strong>Foto do Apê J+M pronto: ficou como o 3D mostrou.</figcaption></figure>
+  <figure><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de vista de marcenaria"><rect x="10" y="10" width="200" height="220"/><rect x="30" y="35" width="160" height="120"/><path d="M30 75h160M83 35v120M137 35v120M30 120h53M137 100h53"/><path d="M78 95v10M88 95v10M132 130v10M142 130v10" stroke-width="2"/><path d="M30 170h160M30 166v8M190 166v8M83 166v8M137 166v8" stroke-width=".6"/><path d="M20 195h120M20 207h150M20 219h80" stroke-width=".6"/></svg><figcaption><strong>Marcenaria</strong>Vistas e cortes com medidas para o marceneiro orçar igual.</figcaption></figure>
+  <figure><svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de lista de compras"><rect x="10" y="10" width="200" height="220"/><path d="M20 30h180M20 50h180M20 70h180M20 90h180M20 110h180M20 130h180M20 150h180M20 170h180"/><path d="M60 30v140M160 30v140" stroke-width=".6"/><rect x="25" y="34" width="28" height="12" stroke-width=".6"/><path d="M68 40h60M168 40h22" stroke-width=".8"/><rect x="25" y="54" width="28" height="12" stroke-width=".6"/><path d="M68 60h50M168 60h22" stroke-width=".8"/><rect x="25" y="74" width="28" height="12" stroke-width=".6"/><path d="M68 80h70M168 80h22" stroke-width=".8"/><rect x="25" y="94" width="28" height="12" stroke-width=".6"/><path d="M68 100h60M168 100h22" stroke-width=".8"/><rect x="25" y="114" width="28" height="12" stroke-width=".6"/><path d="M68 120h50M168 120h22" stroke-width=".8"/><rect x="25" y="134" width="28" height="12" stroke-width=".6"/><path d="M68 140h70M168 140h22" stroke-width=".8"/><rect x="25" y="154" width="28" height="12" stroke-width=".6"/><path d="M68 160h60M168 160h22" stroke-width=".8"/><path d="M120 200h80" stroke-width="2"/></svg><figcaption><strong>Lista de compras</strong>Cada item com link, quantidade e preço de referência.</figcaption></figure>
 </div>
 <p class="muted mt-1"><small>Pranchas ilustrativas. Na conversa de apresentação mostramos um projeto real completo.</small></p></div></section>
 
 <section class="section" aria-labelledby="ex2-t"><div class="container"><header class="sec-head">
-  <span class="sec-num" data-n="05">Complementos</span>
+  <span class="sec-num"><span class="sec-num-n">05</span><span class="sec-num-t">Complementos</span></span>
   <h2 id="ex2-t">Some ao seu projeto</h2>
   
-</header><div class="cards cards--3"><article class="card reveal">
+</header><div class="cards cards--3"><article class="card">
   
   <span class="card-tipo">Complemento</span>
   <h3><a href="../../pacotes/kit-condominio/">Kit condomínio&nbsp;· NBR 16280</a></h3>
@@ -116,7 +119,7 @@
     <a class="btn btn--cta" href="../../checkout/?p=kit-condominio" data-checkout data-pacote="kit-condominio" data-local="pacote-addons">Contratar · pagar agora</a>
     <div class="card-links"><a class="link" href="../../pacotes/kit-condominio/">Ver tudo que inclui</a><a class="link" href="../../calcular/?p=kit-condominio">Simular</a></div>
   </div>
-</article><article class="card reveal">
+</article><article class="card">
   
   <span class="card-tipo">Complemento</span>
   <h3><a href="../../pacotes/plantao-de-obra/">Plantão de obra</a></h3>
@@ -134,13 +137,13 @@
   </div>
 </article></div></div></section>
 <section class="section section--bege" aria-labelledby="fq-t"><div class="container"><header class="sec-head">
-  <span class="sec-num" data-n="06">Dúvidas</span>
+  <span class="sec-num"><span class="sec-num-n">06</span><span class="sec-num-t">Dúvidas</span></span>
   <h2 id="fq-t">Antes de contratar</h2>
   
-</header><div class="faq"><details class="reveal"><summary>A 7arch faz a obra?</summary><div><p>Não. Vendemos o projeto pronto para executar e indicamos empreiteiras parceiras. A contratação e a responsabilidade técnica da execução são da empreiteira que você escolher.</p></div></details><details class="reveal"><summary>Como funciona o pagamento?</summary><div><p>Pacotes de entrada são pagos 100% na contratação. Os pacotes de apê completo começam com um sinal de 30%. Pix tem 5% de desconto e o cartão pode ser parcelado.</p></div></details><details class="reveal"><summary>Posso desistir depois de pagar?</summary><div><p>Sim. Pelo Código de Defesa do Consumidor, você tem 7 dias corridos após a contratação para desistir e receber 100% de volta. Por isso o briefing é marcado a partir do 8º dia, a menos que você peça para começar antes.</p></div></details><details class="reveal"><summary>Quantas revisões estão incluídas?</summary><div><p>Cada pacote tem um número fixo de revisões, publicado na página dele. Revisões extras podem ser contratadas à parte.</p></div></details></div></div></section>
-<section class="section"><div class="container"><div class="faixa reveal"><svg class="planta" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
-<path d="M10 10h380v300H10z"/><path d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
-<path d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
+</header><div class="faq"><details><summary>A 7arch faz a obra?</summary><div><p>Não. Vendemos o projeto pronto para executar e indicamos empreiteiras parceiras. A contratação e a responsabilidade técnica da execução são da empreiteira que você escolher.</p></div></details><details><summary>Como funciona o pagamento?</summary><div><p>Pacotes de entrada são pagos 100% na contratação. Os pacotes de apê completo começam com um sinal de 30%. Pix tem 5% de desconto e o cartão pode ser parcelado.</p></div></details><details><summary>Posso desistir depois de pagar?</summary><div><p>Sim. Pelo Código de Defesa do Consumidor, você tem 7 dias corridos após a contratação para desistir e receber 100% de volta. Por isso o briefing é marcado a partir do 8º dia, a menos que você peça para começar antes.</p></div></details><details><summary>Quantas revisões estão incluídas?</summary><div><p>Cada pacote tem um número fixo de revisões, publicado na página dele. Revisões extras podem ser contratadas à parte.</p></div></details></div></div></section>
+<section class="section"><div class="container"><div class="faixa"><svg class="planta" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+<path pathLength="1" d="M10 10h380v300H10z"/><path pathLength="1" d="M10 130h150M160 10v70M160 105v95M160 225v85M240 200h150M240 200v35M240 260v50M10 220h90M125 220h35"/>
+<path pathLength="1" d="M160 80a25 25 0 0 1 25 25M240 235a25 25 0 0 1-25 25M100 220a25 25 0 0 1 25-25"/>
 <path d="M30 30h100v80H30zM260 30h110v60H260zM270 230h40v60h-40z" stroke-dasharray="3 4"/>
 <circle cx="320" cy="140" r="28" stroke-dasharray="2 3"/><path d="M190 30v150M190 30h40M190 180h40" stroke-dasharray="1 3"/>
 </svg>
