@@ -1,0 +1,299 @@
+{
+ "ad-jm-antes": [
+  {
+   "file": "ad-jm-antes-480.webp",
+   "w": 480,
+   "h": 393
+  },
+  {
+   "file": "ad-jm-antes-960.webp",
+   "w": 960,
+   "h": 785
+  },
+  {
+   "file": "ad-jm-antes-1280.webp",
+   "w": 1280,
+   "h": 1047
+  }
+ ],
+ "ad-jm-depois": [
+  {
+   "file": "ad-jm-depois-480.webp",
+   "w": 480,
+   "h": 393
+  },
+  {
+   "file": "ad-jm-depois-960.webp",
+   "w": 960,
+   "h": 785
+  },
+  {
+   "file": "ad-jm-depois-1280.webp",
+   "w": 1280,
+   "h": 1047
+  }
+ ],
+ "apto-jm-3": [
+  {
+   "file": "apto-jm-3-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "file": "apto-jm-3-960.webp",
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "apto-jm-3-1600.webp",
+   "w": 1600,
+   "h": 900
+  }
+ ],
+ "apto-ns-2": [
+  {
+   "file": "apto-ns-2-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "apto-ns-2-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "apto-ns-2-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "apto-ns-3": [
+  {
+   "file": "apto-ns-3-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "apto-ns-3-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "apto-ns-3-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "depo-poster": [
+  {
+   "file": "depo-poster-480.webp",
+   "w": 480,
+   "h": 854
+  },
+  {
+   "file": "depo-poster-720.webp",
+   "w": 720,
+   "h": 1280
+  }
+ ],
+ "dorm-poster": [
+  {
+   "file": "dorm-poster-480.webp",
+   "w": 480,
+   "h": 853
+  },
+  {
+   "file": "dorm-poster-720.webp",
+   "w": 720,
+   "h": 1280
+  }
+ ],
+ "hero": [
+  {
+   "file": "hero-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "hero-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "hero-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "jm-poster": [
+  {
+   "file": "jm-poster-480.webp",
+   "w": 480,
+   "h": 854
+  }
+ ],
+ "logo": [
+  {
+   "file": "logo-96.webp",
+   "w": 96,
+   "h": 96
+  }
+ ],
+ "ns-poster": [
+  {
+   "file": "ns-poster-480.webp",
+   "w": 480,
+   "h": 854
+  }
+ ],
+ "projeto-1": [
+  {
+   "file": "projeto-1-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "projeto-1-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "projeto-1-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "projeto-2": [
+  {
+   "file": "projeto-2-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "projeto-2-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "projeto-2-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "projeto-3": [
+  {
+   "file": "projeto-3-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "file": "projeto-3-960.webp",
+   "w": 960,
+   "h": 640
+  },
+  {
+   "file": "projeto-3-1600.webp",
+   "w": 1536,
+   "h": 1024
+  }
+ ],
+ "projeto-4": [
+  {
+   "file": "projeto-4-480.webp",
+   "w": 480,
+   "h": 480
+  },
+  {
+   "file": "projeto-4-960.webp",
+   "w": 960,
+   "h": 960
+  },
+  {
+   "file": "projeto-4-1600.webp",
+   "w": 1024,
+   "h": 1024
+  }
+ ],
+ "projeto-5": [
+  {
+   "file": "projeto-5-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "file": "projeto-5-960.webp",
+   "w": 960,
+   "h": 720
+  },
+  {
+   "file": "projeto-5-1600.webp",
+   "w": 1195,
+   "h": 896
+  }
+ ],
+ "projeto-6": [
+  {
+   "file": "projeto-6-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "file": "projeto-6-960.webp",
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "projeto-6-1600.webp",
+   "w": 1365,
+   "h": 768
+  }
+ ],
+ "projeto-7": [
+  {
+   "file": "projeto-7-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "file": "projeto-7-960.webp",
+   "w": 960,
+   "h": 720
+  },
+  {
+   "file": "projeto-7-1600.webp",
+   "w": 1195,
+   "h": 896
+  }
+ ],
+ "projeto-8": [
+  {
+   "file": "projeto-8-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "file": "projeto-8-960.webp",
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "projeto-8-1600.webp",
+   "w": 1365,
+   "h": 768
+  }
+ ],
+ "sobre-2": [
+  {
+   "file": "sobre-2-480.webp",
+   "w": 480,
+   "h": 720
+  }
+ ],
+ "sobre": [
+  {
+   "file": "sobre-480.webp",
+   "w": 480,
+   "h": 853
+  }
+ ]
+}

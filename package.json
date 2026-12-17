@@ -1,0 +1,8 @@
+{
+  "name": "7arch-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs"
+  }
+}

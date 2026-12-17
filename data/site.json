@@ -1,0 +1,255 @@
+{
+  "_leia_me": "Dados institucionais, medição, portfólio, bairros e empreendimentos. Campos entre colchetes [ ] ainda precisam ser preenchidos.",
+  "url": "https://brunotorres-netizen.github.io/7arch",
+  "nome": "7arch Arquitetura e Interiores",
+  "nome_curto": "7arch",
+  "empresa": {
+    "razao_social": "[Razão social]",
+    "cnpj": "[CNPJ]",
+    "endereco": "[Endereço completo], São Paulo, SP",
+    "arquiteta": "[Nome da arquiteta responsável]",
+    "cau_arquiteta": "[nº CAU]",
+    "cau_pj": "[Registro PJ no CAU]",
+    "fundacao": 2017
+  },
+  "contato": {
+    "whatsapp": "5511933830735",
+    "telefone": "(11) 93383-0735",
+    "email": "contato@7arch.com.br",
+    "instagram": "https://www.instagram.com/7arch.arquitetura/",
+    "instagram_handle": "@7arch.arquitetura"
+  },
+  "agendamento_url": "",
+  "formspree": "https://formspree.io/f/mgopedvo",
+  "medicao": {
+    "ga4": "",
+    "meta_pixel": ""
+  },
+  "projetos": [
+    {
+      "slug": "ape-jm-moema",
+      "nome": "Apê J+M",
+      "bairro": "Moema",
+      "m2": 140,
+      "pacote": "ape-completo-arquitetura",
+      "capa": "projeto-1",
+      "fotos": [
+        "projeto-1",
+        "projeto-2",
+        "apto-jm-3"
+      ],
+      "video": "antes-depois-jm.mp4",
+      "texto": "Apartamento novo com sala e cozinha integradas, marcenaria em madeira clara e dormitórios com cabeceiras sob medida."
+    },
+    {
+      "slug": "ape-ns-jardins",
+      "nome": "Apê N+S",
+      "bairro": "Jardins",
+      "m2": 120,
+      "pacote": "ape-completo-interiores",
+      "capa": "projeto-3",
+      "fotos": [
+        "projeto-3",
+        "apto-ns-2",
+        "apto-ns-3"
+      ],
+      "video": "antes-depois-ns.mp4",
+      "texto": "Living integrado com paleta neutra, iluminação indireta e marcenaria que esconde o que não precisa aparecer."
+    },
+    {
+      "slug": "ape-jm-campo-belo",
+      "nome": "Apê J+M",
+      "bairro": "Campo Belo",
+      "m2": 180,
+      "pacote": "ape-completo-arquitetura",
+      "capa": "projeto-4",
+      "fotos": [
+        "projeto-4"
+      ],
+      "texto": "Planta ampla redistribuída para receber família e amigos, com áreas sociais abertas."
+    },
+    {
+      "slug": "ape-ap-jardim-europa",
+      "nome": "Apê A+P",
+      "bairro": "Jardim Europa",
+      "m2": 95,
+      "pacote": "ape-completo-interiores",
+      "capa": "projeto-5",
+      "fotos": [
+        "projeto-5"
+      ],
+      "texto": "Ambientes integrados em uma metragem compacta, com soluções de armazenamento em cada canto."
+    },
+    {
+      "slug": "ape-dk-vila-nova-conceicao",
+      "nome": "Apê D+K",
+      "bairro": "Vila Nova Conceição",
+      "m2": 110,
+      "pacote": "ape-completo-interiores",
+      "capa": "projeto-6",
+      "fotos": [
+        "projeto-6"
+      ],
+      "texto": "Linguagem contemporânea com contraste de texturas e marcenaria escura."
+    },
+    {
+      "slug": "ape-ip-itaim",
+      "nome": "Apê I+P",
+      "bairro": "Itaim Bibi",
+      "m2": 85,
+      "pacote": "ape-completo-interiores",
+      "capa": "projeto-7",
+      "fotos": [
+        "projeto-7"
+      ],
+      "texto": "Varanda incorporada à sala para ganhar área de convívio em um apartamento de 85 m²."
+    },
+    {
+      "slug": "ape-ef",
+      "nome": "Apê E+F",
+      "bairro": "São Paulo",
+      "m2": 200,
+      "pacote": "ape-completo-arquitetura",
+      "capa": "projeto-8",
+      "fotos": [
+        "projeto-8"
+      ],
+      "video": "dorm-cesca.mp4",
+      "texto": "Apartamento de 200 m² com dormitórios planejados e acabamentos naturais."
+    }
+  ],
+  "bairros": [
+    {
+      "slug": "moema",
+      "nome": "Moema",
+      "texto": "Moema concentra lançamentos de 2 e 3 dormitórios perto do Ibirapuera e do metrô. Muitas plantas chegam com cozinha fechada e varanda grande: dá para integrar e ganhar uma sala de verdade.",
+      "projetos": [
+        "ape-jm-moema"
+      ]
+    },
+    {
+      "slug": "brooklin",
+      "nome": "Brooklin",
+      "texto": "No Brooklin, boa parte dos prédios novos tem plantas compactas e varanda gourmet. O projeto certo transforma a varanda no ambiente mais usado da casa.",
+      "projetos": []
+    },
+    {
+      "slug": "campo-belo",
+      "nome": "Campo Belo",
+      "texto": "Campo Belo tem apartamentos maiores e famílias que querem espaço para receber. Redistribuir a planta antes de mobiliar evita refazer depois.",
+      "projetos": [
+        "ape-jm-campo-belo"
+      ]
+    },
+    {
+      "slug": "jardins",
+      "nome": "Jardins",
+      "texto": "Nos Jardins, os novos empreendimentos convivem com prédios clássicos. O desafio é dar personalidade a uma planta padrão sem perder a sobriedade do bairro.",
+      "projetos": [
+        "ape-ns-jardins",
+        "ape-ap-jardim-europa"
+      ]
+    },
+    {
+      "slug": "itaim",
+      "nome": "Itaim Bibi",
+      "texto": "No Itaim, muitos apartamentos novos são compactos e servem a quem trabalha perto. Cada centímetro de marcenaria conta.",
+      "projetos": [
+        "ape-ip-itaim"
+      ]
+    }
+  ],
+  "empreendimentos": [
+    {
+      "slug": "exemplo",
+      "publicar": false,
+      "nome": "[Nome do empreendimento]",
+      "construtora": "[Construtora]",
+      "bairro": "[Bairro]",
+      "entrega": "[mês/ano de entrega]",
+      "plantas": [
+        {
+          "nome": "Planta tipo A",
+          "m2": 98,
+          "dorms": "2 suítes"
+        },
+        {
+          "nome": "Planta tipo B",
+          "m2": 132,
+          "dorms": "3 suítes"
+        }
+      ],
+      "sugestoes": [
+        {
+          "titulo": "Cozinha integrada",
+          "texto": "[Descreva a sugestão de layout 1 para esta planta]"
+        },
+        {
+          "titulo": "Varanda como sala",
+          "texto": "[Descreva a sugestão de layout 2]"
+        },
+        {
+          "titulo": "Suíte ampliada",
+          "texto": "[Descreva a sugestão de layout 3]"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "p": "A 7arch faz a obra?",
+      "r": "Não. Vendemos o projeto pronto para executar e indicamos empreiteiras parceiras. A contratação e a responsabilidade técnica da execução são da empreiteira que você escolher.",
+      "home": true
+    },
+    {
+      "p": "Vocês ganham comissão das empreiteiras ou lojas?",
+      "r": "Não. Nossa única receita é o projeto que você compra. Por isso podemos indicar quem faz sentido para você, e não para nós.",
+      "home": true
+    },
+    {
+      "p": "Como funciona o pagamento?",
+      "r": "Pacotes de entrada são pagos 100% na contratação. Os pacotes de apê completo começam com um sinal de 30%. Pix tem 5% de desconto e o cartão pode ser parcelado.",
+      "home": true
+    },
+    {
+      "p": "Dá para negociar o preço?",
+      "r": "Os pacotes têm preço fechado, igual para todo mundo. O que dá para ajustar é o escopo: tirar ou incluir ambientes, mudar o que entra no projeto. Para isso, o caminho é o projeto sob medida, em que conversamos e mandamos uma proposta.",
+      "home": true
+    },
+    {
+      "p": "Posso desistir depois de pagar?",
+      "r": "Sim. Pelo Código de Defesa do Consumidor, você tem 7 dias corridos após a contratação para desistir e receber 100% de volta. Por isso o briefing é marcado a partir do 8º dia, a menos que você peça para começar antes.",
+      "home": true
+    },
+    {
+      "p": "Moro fora de São Paulo. Dá para fazer?",
+      "r": "Dá. Fazemos as reuniões por vídeo, a medição com um parceiro local ou com a planta da construtora, e mandamos tudo em PDF e por link.",
+      "home": false
+    },
+    {
+      "p": "Quantas revisões estão incluídas?",
+      "r": "Cada pacote tem um número fixo de revisões, publicado na página dele. Revisões extras podem ser contratadas à parte.",
+      "home": false
+    },
+    {
+      "p": "O que é a NBR 16280?",
+      "r": "É a norma que obriga quem reforma em condomínio a apresentar um plano de reforma ao síndico antes de começar. O Kit condomínio entrega a parte de projeto desse plano.",
+      "home": false
+    },
+    {
+      "p": "Quanto vou gastar na obra?",
+      "r": "Depende do escopo. Todo projeto completo traz uma estimativa de custo de obra e mobiliário para você orçar com segurança.",
+      "home": false
+    },
+    {
+      "p": "E se o meu imóvel tiver mais de 200 m² ou for uma casa?",
+      "r": "Fazemos como projeto sob medida: uma conversa, a visita e uma proposta em até 2 dias úteis.",
+      "home": false
+    }
+  ],
+  "sob_medida": {
+    "referencia": "R$ 150 a R$ 250 por m²",
+    "prazo_proposta": "2 dias úteis",
+    "_nota": "Faixa de referência para projetos sob medida; ajuste antes de publicar."
+  }
+}
