@@ -1,0 +1,73 @@
+# Deploy no Cloudflare Pages
+
+O site é estático (HTML/CSS/JS), não tem build. Cada push na branch `main`
+publica o site automaticamente.
+
+## 1. Criar o projeto (uma vez só)
+
+1. Crie uma conta grátis em https://dash.cloudflare.com/sign-up
+2. No painel: **Workers & Pages** → **Create** → aba **Pages** →
+   **Connect to Git**.
+3. Autorize o GitHub e escolha o repositório `brunotorres-netizen/7arch`.
+4. Configuração do build:
+   | Campo | Valor |
+   |---|---|
+   | Project name | `7arch` (vira `7arch.pages.dev`) |
+   | Production branch | `main` |
+   | Framework preset | `None` |
+   | Build command | *(deixe vazio)* |
+   | Build output directory | `/` |
+5. **Save and Deploy**. Em cerca de 1 minuto o site fica no ar em
+   `https://7arch.pages.dev`.
+
+Cada pull request ou outra branch também ganha uma URL de prévia própria,
+boa para mostrar mudanças antes de publicar.
+
+## 2. Conectar o domínio 7arch.com.br
+
+**Opção A (recomendada): DNS na Cloudflare**
+1. No painel: **Add a domain** → `7arch.com.br` → plano **Free**.
+2. A Cloudflare mostra dois nameservers (ex.: `xxx.ns.cloudflare.com`).
+3. No https://registro.br → domínio → **Alterar servidores DNS** → coloque
+   os dois nameservers da Cloudflare. A propagação leva de algumas horas
+   até 24 h.
+4. Se o domínio já tem e-mail (Google Workspace, Zoho, etc.), confira se os
+   registros MX e TXT foram importados na aba DNS da Cloudflare **antes**
+   de trocar os nameservers.
+
+**Opção B: manter o DNS onde está**
+Crie um registro `CNAME` de `www` apontando para `7arch.pages.dev`.
+(O domínio raiz `7arch.com.br` sem `www` só funciona bem com a Opção A.)
+
+Depois, em qualquer uma das opções:
+**Workers & Pages** → projeto `7arch` → **Custom domains** →
+**Set up a custom domain** → adicione `7arch.com.br` e `www.7arch.com.br`.
+O certificado SSL é emitido sozinho.
+
+## 3. Formulário (Formspree)
+
+Se o Formspree tiver restrição de domínio, adicione `7arch.com.br` (e
+`7arch.pages.dev` para testes) nas configurações do formulário
+`mgopedvo`.
+
+## 4. Se o site estava no GitHub Pages
+
+Depois que o domínio estiver funcionando na Cloudflare, desative em
+GitHub → repositório → **Settings** → **Pages**, para não ter dois sites
+no ar.
+
+## Limites do plano grátis
+
+- Tráfego ilimitado
+- 500 deploys por mês
+- Arquivos de até **25 MB** cada (o maior hoje, `images/depoimento.mp4`,
+  tem 21 MB). Vídeos maiores que isso precisam ir para YouTube, Vimeo ou
+  Cloudflare Stream.
+- Até 20.000 arquivos por site
+
+## Cabeçalhos
+
+O arquivo `_headers` na raiz define cabeçalhos de segurança e cache de 7 dias
+para `/images/*`. Ao trocar uma imagem por outra de mesmo nome, visitantes
+recentes podem ver a versão antiga por até 7 dias. Use um nome novo se
+precisar que a troca apareça na hora.
