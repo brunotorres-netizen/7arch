@@ -1,7 +1,9 @@
 # Deploy no Cloudflare Pages
 
-O site é estático (HTML/CSS/JS), não tem build. Cada push na branch `main`
-publica o site automaticamente.
+O site é estático (HTML/CSS/JS). As páginas são geradas localmente com
+`npm run build` a partir de `data/*.json` e vão para o repositório já prontas,
+por isso o Cloudflare não precisa de comando de build. Cada push na branch
+`main` publica o site automaticamente.
 
 ## 1. Criar o projeto (uma vez só)
 

@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /checkout/
 Disallow: /obrigado/
-Sitemap: https://brunotorres-netizen.github.io/7arch/sitemap.xml
+Sitemap: https://7arch.com.br/sitemap.xml
