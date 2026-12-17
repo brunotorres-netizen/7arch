@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T01:42:15+00:00",
+  "title": "Design System: 7arch Arquitetura e Interiores",
+  "extensions": {
+    "colorMeta": {
+      "bege": {
+        "role": "neutral",
+        "displayName": "Bege",
+        "canonical": "#F5F0EB",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#282624",
+          "#474441",
+          "#696561",
+          "#8C8884",
+          "#B0ADAA",
+          "#D3D0CE",
+          "#F0EEEC"
+        ]
+      },
+      "areia": {
+        "role": "neutral",
+        "displayName": "Areia",
+        "canonical": "#E8DFD5",
+        "tonalRamp": [
+          "#0D0B09",
+          "#292622",
+          "#49443E",
+          "#6C655D",
+          "#8F8880",
+          "#B3ADA6",
+          "#D4D0CB",
+          "#F1EEEA"
+        ]
+      },
+      "greige": {
+        "role": "neutral",
+        "displayName": "Greige",
+        "canonical": "#C4B5A5",
+        "tonalRamp": [
+          "#0E0A07",
+          "#2B251F",
+          "#4C4339",
+          "#706456",
+          "#93877A",
+          "#B6ACA2",
+          "#D7D0C8",
+          "#F3EDE8"
+        ]
+      },
+      "verde": {
+        "role": "primary",
+        "displayName": "Verde Oliva",
+        "canonical": "#4A5240",
+        "tonalRamp": [
+          "#0A0C08",
+          "#24281F",
+          "#42473B",
+          "#626958",
+          "#858C7B",
+          "#AAB1A3",
+          "#CED3C9",
+          "#ECF0E9"
+        ]
+      },
+      "verde-escuro": {
+        "role": "primary",
+        "displayName": "Verde Escuro",
+        "canonical": "#353B2E",
+        "tonalRamp": [
+          "#0A0C08",
+          "#252821",
+          "#42473D",
+          "#62695B",
+          "#868C7F",
+          "#ABB0A6",
+          "#CFD2CB",
+          "#EDEFEA"
+        ]
+      },
+      "musgo": {
+        "role": "primary",
+        "displayName": "Musgo",
+        "canonical": "#5C6B4F",
+        "tonalRamp": [
+          "#090D06",
+          "#22291C",
+          "#3F4936",
+          "#5D6B51",
+          "#818F75",
+          "#A7B29E",
+          "#CCD4C5",
+          "#EBF1E6"
+        ]
+      },
+      "oliva-claro": {
+        "role": "neutral",
+        "displayName": "Oliva Claro",
+        "canonical": "#DDE0D2",
+        "tonalRamp": [
+          "#0B0C09",
+          "#262722",
+          "#44463E",
+          "#65685C",
+          "#888B7F",
+          "#ADAFA6",
+          "#D0D2CB",
+          "#EEEFEA"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#3A3632",
+        "tonalRamp": [
+          "#0C0B0A",
+          "#282624",
+          "#474441",
+          "#696561",
+          "#8C8884",
+          "#B0ADAA",
+          "#D3D0CE",
+          "#F0EEEC"
+        ]
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Texto Suave",
+        "canonical": "#635B53",
+        "tonalRamp": [
+          "#0D0B09",
+          "#292622",
+          "#49443E",
+          "#6C655D",
+          "#8F8880",
+          "#B3ADA7",
+          "#D5D0CC",
+          "#F1EEEB"
+        ]
+      },
+      "fundo": {
+        "role": "neutral",
+        "displayName": "Fundo",
+        "canonical": "#FAFAF8",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454544",
+          "#666664",
+          "#898988",
+          "#AEAEAD",
+          "#D1D1D0",
+          "#EEEEEE"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#AEAEAE",
+          "#D1D1D1",
+          "#EEEEEE"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#D9CFC4",
+        "tonalRamp": [
+          "#0D0B08",
+          "#2A2621",
+          "#4A443D",
+          "#6D655C",
+          "#90887F",
+          "#B3ADA6",
+          "#D5D0CB",
+          "#F1EEEA"
+        ]
+      },
+      "acento": {
+        "role": "tertiary",
+        "displayName": "Terracota",
+        "canonical": "#A14B2C",
+        "tonalRamp": [
+          "#190501",
+          "#40190B",
+          "#6C311C",
+          "#9C4C2F",
+          "#BF7257",
+          "#DC9D87",
+          "#F4C5B4",
+          "#FFE6DA"
+        ]
+      },
+      "acento-escuro": {
+        "role": "tertiary",
+        "displayName": "Terracota Escura",
+        "canonical": "#84391F",
+        "tonalRamp": [
+          "#180502",
+          "#3E1B0F",
+          "#693422",
+          "#974F37",
+          "#BB745D",
+          "#D79E8C",
+          "#F1C6B8",
+          "#FFE7DD"
+        ]
+      },
+      "acento-claro": {
+        "role": "tertiary",
+        "displayName": "Terracota Clara",
+        "canonical": "#F4E3DA",
+        "tonalRamp": [
+          "#0E0A08",
+          "#2B2521",
+          "#4D433D",
+          "#70635C",
+          "#93867F",
+          "#B6ABA6",
+          "#D7CFCB",
+          "#F3EDEA"
+        ]
+      },
+      "whatsapp": {
+        "role": "neutral",
+        "displayName": "WhatsApp",
+        "canonical": "#1F7A4D",
+        "tonalRamp": [
+          "#001005",
+          "#052F1A",
+          "#155233",
+          "#26774D",
+          "#549B72",
+          "#87BC9B",
+          "#B5DCC3",
+          "#DBF6E5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and block H3."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Prices and totals, terracotta, tabular numerals."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraph under section heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase card types, fact labels, footer heads."
+      },
+      "section-number": {
+        "displayName": "Section Number",
+        "purpose": "Circled sheet number with uppercase label."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra",
+        "value": "0 6px 28px rgb(58 54 50 / .09)",
+        "purpose": "Highlighted package card, hero photo, buy box, calculator summary, consent, door hover."
+      },
+      {
+        "name": "barra-cta",
+        "value": "0 -4px 20px rgb(58 54 50 / .08)",
+        "purpose": "Fixed mobile CTA bar."
+      },
+      {
+        "name": "fab",
+        "value": "0 6px 20px rgb(0 0 0 / .2)",
+        "purpose": "Floating WhatsApp button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "Reveals, hover lifts, image zoom."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(18px), 0.7s, 80ms stagger",
+        "purpose": "Scroll reveal, only without reduced motion."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translateY(-1px) buttons / -2px doors, 0.2s",
+        "purpose": "Hover feedback."
+      },
+      {
+        "name": "image-zoom",
+        "value": "scale(1.03), 0.6s",
+        "purpose": "Portfolio thumbnail hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "doors",
+        "value": "560px"
+      },
+      {
+        "name": "two-col",
+        "value": "700px"
+      },
+      {
+        "name": "cards-2",
+        "value": "760px"
+      },
+      {
+        "name": "split",
+        "value": "860px"
+      },
+      {
+        "name": "mobile-bar-off",
+        "value": "900px"
+      },
+      {
+        "name": "wide-split",
+        "value": "960px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "1000px"
+      },
+      {
+        "name": "three-col",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Olive solid button for primary non-purchase actions.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Ver como funciona <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:var(--radius);font:700 1rem/1.2 var(--font-texto);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)} .ds-btn:hover{transform:translateY(-1px)} .ds-btn:focus-visible{outline:3px solid var(--acento);outline-offset:3px} .ds-btn:active{transform:none} .ds-btn-primary{background:var(--verde);color:#fff;border:1.5px solid var(--verde)} .ds-btn-primary:hover{background:var(--verde-escuro);border-color:var(--verde-escuro)}"
+    },
+    {
+      "name": "CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Terracotta button reserved for buying and pricing actions.",
+      "html": "<a class=\"ds-btn ds-btn-cta\" href=\"#\">Calcular meu projeto <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:var(--radius);font:700 1rem/1.2 var(--font-texto);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)} .ds-btn:hover{transform:translateY(-1px)} .ds-btn:focus-visible{outline:3px solid var(--acento);outline-offset:3px} .ds-btn:active{transform:none} .ds-btn-cta{background:var(--acento);color:#fff;border:1.5px solid var(--acento)} .ds-btn-cta:hover{background:var(--acento-escuro);border-color:var(--acento-escuro)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Olive outline button for secondary actions; fills on hover.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Ver todos os pacotes</a>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.4rem;border-radius:var(--radius);font:700 1rem/1.2 var(--font-texto);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)} .ds-btn:hover{transform:translateY(-1px)} .ds-btn:focus-visible{outline:3px solid var(--acento);outline-offset:3px} .ds-btn:active{transform:none} .ds-btn-ghost{background:transparent;color:var(--verde);border:1.5px solid var(--verde)} .ds-btn-ghost:hover{background:var(--verde);color:#fff}"
+    },
+    {
+      "name": "Package Card",
+      "kind": "card",
+      "refersTo": "card-package",
+      "description": "Highlighted package card with badge, price, facts, checks and CTA.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-badge\">Mais escolhido</span><span class=\"ds-tipo\">Projeto completo</span><h3 class=\"ds-h3\">Apê completo · Interiores</h3><p class=\"ds-p\">Todos os ambientes, do layout à lista de compras.</p><div class=\"ds-preco\"><span class=\"ds-de\">a partir de</span><span class=\"ds-valor\">R$ 00.000</span><span class=\"ds-nota\">sinal de 30% · Pix com 5% off</span></div><dl class=\"ds-fatos\"><div><dt>Prazo</dt><dd>45 dias úteis</dd></div><div><dt>Revisões</dt><dd>4</dd></div></dl><ul class=\"ds-checks\"><li>Layout de todos os ambientes</li><li>Imagens 3D realistas</li></ul><a class=\"ds-cta\" href=\"#\">Escolher este pacote</a></article>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-card{position:relative;display:flex;flex-direction:column;gap:1rem;max-width:360px;padding:1.75rem 1.5rem 1.5rem;background:var(--branco);border:2px solid var(--verde);border-radius:var(--radius-lg);box-shadow:var(--sombra)} .ds-badge{position:absolute;top:-.8rem;left:1.5rem;background:var(--verde);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:99px} .ds-tipo{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--musgo);font-weight:700} .ds-h3{margin:0;font:700 1.3rem/1.12 var(--font-display);letter-spacing:-.01em} .ds-p{margin:0;color:var(--texto-suave);line-height:1.65} .ds-preco{display:grid;gap:.1rem} .ds-de,.ds-nota{font-size:.85rem;color:var(--texto-suave)} .ds-valor{font:700 2rem/1.1 var(--font-display);color:var(--acento);font-variant-numeric:tabular-nums} .ds-fatos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0;padding:.85rem 0;border-block:1px solid var(--linha);font-size:.92rem} .ds-fatos dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--texto-suave)} .ds-fatos dd{margin:0;font-weight:700} .ds-checks{display:grid;gap:.45rem;list-style:none;margin:0;padding:0} .ds-checks li{position:relative;padding-left:1.6rem} .ds-checks li::before{content:'';position:absolute;left:0;top:.45em;width:.9rem;height:.5rem;border-left:2px solid var(--musgo);border-bottom:2px solid var(--musgo);transform:rotate(-45deg)} .ds-cta{display:flex;justify-content:center;min-height:48px;align-items:center;border-radius:var(--radius);background:var(--acento);color:#fff;font-weight:700;text-decoration:none;transition:background .2s} .ds-cta:hover{background:var(--acento-escuro)} .ds-cta:focus-visible{outline:3px solid var(--acento);outline-offset:3px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "48px field with greige border; olive on focus, terracotta when invalid.",
+      "html": "<label class=\"ds-campo\">Bairro do apartamento<input class=\"ds-input\" placeholder=\"Ex: Moema\"><small>Usamos para indicar empreiteiras próximas.</small></label>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-campo{display:grid;gap:.35rem;max-width:360px;font-weight:700;font-size:.95rem} .ds-input{min-height:48px;padding:.7rem .9rem;border:1.5px solid var(--greige);border-radius:var(--radius);background:var(--branco);font:400 1rem var(--font-texto);color:var(--texto)} .ds-input:hover{border-color:var(--musgo)} .ds-input:focus,.ds-input:focus-visible{border-color:var(--verde);outline:2px solid var(--verde);outline-offset:0} .ds-input:user-invalid{border-color:var(--acento)} .ds-campo small{font-weight:400;font-size:.86rem;color:var(--texto-suave)}"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Circled sheet number, uppercase label, headline and lead.",
+      "html": "<header class=\"ds-head\"><span class=\"ds-num\" data-n=\"01\">Pacotes</span><h2 class=\"ds-h2\">Escolha por onde começar</h2><p class=\"ds-lead\">Preço publicado, prazo em dias úteis e número de revisões definido.</p></header>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-head{display:grid;gap:.75rem;max-width:720px} .ds-num{display:inline-flex;align-items:center;gap:.75rem;font:700 .82rem var(--font-display);letter-spacing:.18em;text-transform:uppercase;color:var(--musgo)} .ds-num::before{content:attr(data-n);display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid currentColor;border-radius:50%;font-size:1rem;letter-spacing:0;color:var(--verde)} .ds-h2{margin:0;font:700 2.4rem/1.12 var(--font-display);letter-spacing:-.01em} .ds-lead{margin:0;font-size:1.15rem;color:var(--texto-suave)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Sticky translucent header with underline links and terracotta CTA.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><span class=\"ds-mark\"></span>7arch</a><div class=\"ds-links\"><a href=\"#\" aria-current=\"page\">Pacotes e preços</a><a href=\"#\">Como funciona</a><a href=\"#\">Projetos</a></div><a class=\"ds-navcta\" href=\"#\">Calcular meu projeto</a></nav>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:64px;padding:0 1.5rem;background:rgb(250 250 248 / .94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)} .ds-logo{display:inline-flex;align-items:center;gap:.6rem;font:700 1.15rem var(--font-display);color:var(--texto);text-decoration:none} .ds-mark{width:36px;height:36px;border-radius:50%;background:var(--greige)} .ds-links{display:flex;gap:1.6rem} .ds-links a{color:var(--texto);text-decoration:none;font-size:.95rem;padding:.4rem .1rem;border-bottom:2px solid transparent} .ds-links a:hover,.ds-links a[aria-current=page]{border-color:var(--verde)} .ds-links a:focus-visible,.ds-navcta:focus-visible{outline:3px solid var(--acento);outline-offset:3px} .ds-navcta{min-height:42px;display:inline-flex;align-items:center;padding:.55rem 1.1rem;border-radius:var(--radius);background:var(--acento);color:#fff;font-weight:700;text-decoration:none} .ds-navcta:hover{background:var(--acento-escuro)}"
+    },
+    {
+      "name": "Seal Chip",
+      "kind": "chip",
+      "refersTo": "chip-seal",
+      "description": "Hairline pill for credentials and facts.",
+      "html": "<ul class=\"ds-selos\"><li>Desde 2017</li><li>+100 projetos</li><li>Sem comissão</li></ul>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-selos{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0} .ds-selos li{padding:.35rem .8rem;border:1px solid var(--linha);border-radius:99px;font-size:.88rem;background:var(--branco)}"
+    },
+    {
+      "name": "Schedule Band",
+      "kind": "card",
+      "refersTo": "band-schedule",
+      "description": "Olive band with fine-line floor plan and a call to schedule.",
+      "html": "<section class=\"ds-faixa\"><svg class=\"ds-planta\" viewBox=\"0 0 400 320\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><path d=\"M20 20h360v280H20zM20 140h150M170 20v200M240 140h140M240 140v160M170 220h70\"/></svg><div><h2>Ainda em dúvida sobre qual pacote?</h2><p>Uma conversa de 20 minutos, sem custo, por vídeo.</p></div><a class=\"ds-light\" href=\"#\">Agendar conversa</a></section>",
+      "css": ":host{--bege:#F5F0EB;--areia:#E8DFD5;--greige:#C4B5A5;--verde:#4A5240;--verde-escuro:#353B2E;--musgo:#5C6B4F;--oliva-claro:#DDE0D2;--texto:#3A3632;--texto-suave:#635B53;--fundo:#FAFAF8;--branco:#FFFFFF;--linha:#D9CFC4;--acento:#A14B2C;--acento-escuro:#84391F;--acento-claro:#F4E3DA;--font-display:'Kollektif','Lato',sans-serif;--font-texto:'Lato','Helvetica Neue',sans-serif;--radius:6px;--radius-lg:14px;--sombra:0 6px 28px rgb(58 54 50 / .09);--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--font-texto);color:var(--texto)} .ds-faixa{position:relative;overflow:hidden;display:grid;gap:1.25rem;padding:2.5rem;border-radius:var(--radius-lg);background:var(--verde);color:var(--bege)} .ds-faixa h2{margin:0;font:700 2rem/1.12 var(--font-display);color:#fff} .ds-faixa p{margin:.5rem 0 0;color:var(--areia)} .ds-faixa>:not(.ds-planta){position:relative} .ds-planta{position:absolute;right:-80px;top:-60px;width:420px;color:var(--musgo);opacity:.6} .ds-light{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:.8rem 1.4rem;border-radius:var(--radius);background:var(--bege);color:var(--verde);font-weight:700;text-decoration:none;transition:transform .2s var(--ease)} .ds-light:hover{transform:translateY(-1px)} .ds-light:focus-visible{outline:3px solid var(--acento-claro);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Prancheta do Apê",
+    "overview": "The site reads like a clean project sheet laid on the table at the first meeting: warm paper, a fine-line floor plan drawn faintly in the margin, sheets numbered 01, 02, 03, and the price annotated where a dimension would be. Everything a visitor needs to decide (scope, deadline in business days, revisions, price) is written on the sheet, not hidden behind a call.\n\nThe palette is earth and olive on off-white paper. Olive green carries structure and trust (navigation, primary buttons, selected states, the schedule band, the footer). Terracotta is the single warm accent and is reserved for money and the act of buying. Surfaces stay flat; depth comes from stacked paper tones (fundo, bege, areia, verde) and hairline borders, not from shadows. Real project photography does the emotional work, framed in softly rounded rectangles.\n\nMotion is quiet: a short rise-and-fade reveal on scroll, a 1–2px lift on hover, and nothing at all when the visitor prefers reduced motion.",
+    "keyCharacteristics": [
+      "Warm off-white paper with bege/areia bands and one deep olive band per page.",
+      "Terracotta appears only on prices, the buy CTA and errors.",
+      "Fine-line floor-plan drawing (`planta`) as the recurring graphic, always decorative and low-contrast.",
+      "Numbered section heads in a thin circle, like sheet numbers on a drawing set.",
+      "Flat cards with 1px hairline borders and 14px corners; shadow only on the few elements that hold a purchase decision.",
+      "Mobile-first: fixed bottom CTA bar with the price, floating WhatsApp button, 48px touch targets."
+    ],
+    "rules": [
+      {
+        "name": "The Terracotta Is Money Rule",
+        "body": "Terracotta marks prices and the act of paying (plus focus and errors, where it signals \"act here\"). Never use it for decoration, headings or illustrations; if an element isn't a price, a buy action, a focus ring or an error, it isn't terracotta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Stack Rule",
+        "body": "Separate content with background tone (fundo → bege → areia → verde) and 1px `linha` borders before reaching for anything else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Every price, m² readout and total uses the display face with `font-variant-numeric: tabular-nums`, so values don't jitter when the m² slider moves.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "A new surface gets a 1px `linha` border on a contrasting tone. Add `sombra` only if it holds a purchase decision or floats.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep terracotta (#A14B2C) for prices, the buy CTA, focus rings and errors only.",
+      "Do separate sections with the paper stack (fundo #FAFAF8, bege #F5F0EB, areia #E8DFD5, verde #4A5240) and 1px linha (#D9CFC4) borders.",
+      "Do number main sections with the circled `sec-num` (01, 02, 03).",
+      "Do use the fine-line floor-plan SVG as the only decorative graphic, low opacity, bleeding off an edge.",
+      "Do show price, deadline (business days) and revisions on every package card, prices in the display face with tabular numerals.",
+      "Do keep touch targets at least 44–48px and the focus outline at 3px terracotta.",
+      "Do use real project photography in 14px rounded frames with fixed aspect ratios.",
+      "Do gate all reveal motion behind `prefers-reduced-motion: no-preference`."
+    ],
+    "donts": [
+      "Don't use Inter, Roboto or Arial anywhere.",
+      "Don't add a second accent color or use terracotta for headings, icons or decoration.",
+      "Don't add shadows to ordinary cards, sections or images; shadow is for the highlighted card, buy box, summary, hero photo and floating elements.",
+      "Don't introduce radii other than 6px, 14px and pills.",
+      "Don't use stock or AI-generated interiors in place of real 7arch projects.",
+      "Don't use pill-shaped buttons; pills are for badges, seals and labels.",
+      "Don't show a counter or number animating up from zero."
+    ]
+  }
+}
