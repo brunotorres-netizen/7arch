@@ -466,9 +466,9 @@
       }
     },
     {
-      "slug": "plantao-de-obra",
-      "nome": "Plantão de obra",
-      "resumo": "Tiramos dúvidas de projeto durante a obra: 4 visitas e WhatsApp por 60 dias.",
+      "slug": "acompanhamento-de-obra",
+      "nome": "Acompanhamento de obra",
+      "resumo": "Acompanhamos a sua obra para que ela saia como no projeto: 4 visitas nas etapas críticas, relatório com fotos e WhatsApp por 60 dias.",
       "categoria": "addon",
       "destaque_home": false,
       "pagamento": "integral",
@@ -481,11 +481,11 @@
       "revisoes": 0,
       "revisoes_texto": "não se aplica",
       "para_quem": [
-        "Contratou a empreiteira e quer o projeto bem interpretado",
+        "Contratou a empreiteira (indicada por nós ou não) e quer o projeto bem interpretado",
         "Mora fora e quer alguém de olho nos pontos críticos"
       ],
       "para_quem_nao": [
-        "Precisa de gerenciamento ou fiscalização diária da obra",
+        "Precisa de gerenciamento ou presença diária na obra",
         "Espera que a 7arch responda tecnicamente pela execução"
       ],
       "entregaveis": [

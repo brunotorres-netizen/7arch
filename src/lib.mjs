@@ -246,7 +246,7 @@ ${corpo}
     <div class="foot-grid">
       <div>
         ${marca(root)}
-        <p class="mt-1">Projetos de interiores e arquitetura para apartamento novo, prontos para executar. Não executamos obra: indicamos empreiteiras parceiras, sem comissão.</p>
+        <p class="mt-1">Projetos de interiores e arquitetura para apartamento novo, prontos para executar. Não executamos obra: indicamos empreiteiras parceiras, sem comissão, e acompanhamos a obra se você quiser.</p>
       </div>
       <div><h2>Pacotes</h2><ul>${PAC.pacotes.map((p) => `<li><a href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></li>`).join("")}</ul></div>
       <div><h2>Bairros</h2><ul>${SITE.bairros.map((b) => `<li><a href="${root}bairros/${b.slug}/">Interiores em ${esc(b.nome)}</a></li>`).join("")}<li><a href="${root}empreendimentos/">Empreendimentos</a></li><li><a href="${root}de-fora/">Comprou em SP morando fora</a></li></ul></div>

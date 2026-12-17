@@ -41,9 +41,9 @@ Success: package purchases and booked calls from qualified visitors; checkout re
 
 ## Capabilities and Constraints
 
-- Planned packages (slugs): diagnostico, ambiente, ape-completo-interiores, ape-completo-arquitetura, personalizacao, kit-condominio, ponte-execucao, plantao-de-obra. All package data (m² bands, prices, deadlines, revisions) lives in one file, `data/pacotes.json`, that every page reads.
+- Planned packages (slugs): diagnostico, ambiente, ape-completo-interiores, ape-completo-arquitetura, personalizacao, kit-condominio, ponte-execucao, acompanhamento-de-obra. All package data (m² bands, prices, deadlines, revisions) lives in one file, `data/pacotes.json`, that every page reads.
 - **Prices are drafts, not confirmed.** The values in `data/pacotes.json` were drafted by the build session; do not present them as final until the founders approve them.
-- **7arch does not execute construction.** The site must say so plainly: technical responsibility for execution belongs to the contractor. No copy from the old site promising obra may survive.
+- **7arch does not execute construction, but can follow it.** The site must say so plainly: technical responsibility for execution belongs to the contractor the client chooses (a partner we indicate or any other). If the client wants, 7arch sells construction follow-up (Acompanhamento de obra): site visits to check the work matches the project, with no management, continuous supervision or technical responsibility. No copy from the old site promising obra may survive.
 - Checkout uses hosted payment links, no own backend; Pix with a 5% discount and card installments. **Gateway (Asaas, Mercado Pago or Stripe) and number of installments are undecided.**
 - Static multi-page site hosted on GitHub Pages (https://brunotorres-netizen.github.io/7arch); domain 7arch.com.br referenced in the current site's metadata.
 - Planned page map: home, /pacotes and one page per package, /calcular (3-step configurator), /como-funciona, /projetos and project pages, /empreendimentos/[slug], /de-fora (buyers living abroad), /empreiteiras, /sobre, /faq, /termos, /privacidade, /cancelamento, /obrigado. Neighborhood pages for Moema, Brooklin, Campo Belo, Jardins and Itaim.

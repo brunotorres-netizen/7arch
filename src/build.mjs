@@ -37,10 +37,10 @@ const etapasHtml = (detalhe = false, total = true) => `<div class="crono">
 </div>`;
 
 const divisaoHtml = `<div class="divisao">
-  <div><h3>O que a 7arch faz</h3><ul class="checks"><li>Projeto de interiores e, se você precisar, de arquitetura</li><li>Imagens 3D, marcenaria, pisos, forro e pontos elétricos</li><li>Lista de compras com links e estimativa de custo</li><li>Documentação de projeto para o condomínio (NBR 16280)</li><li>Indicação de empreiteiras parceiras, sem comissão</li></ul></div>
+  <div><h3>O que a 7arch faz</h3><ul class="checks"><li>Projeto de interiores e, se você precisar, de arquitetura</li><li>Imagens 3D, marcenaria, pisos, forro e pontos elétricos</li><li>Lista de compras com links e estimativa de custo</li><li>Documentação de projeto para o condomínio (NBR 16280)</li><li>Indicação de empreiteiras parceiras, sem comissão</li><li>Acompanhamento da obra, se você quiser</li></ul></div>
   <div><h3>O que a empreiteira faz</h3><ul class="checks"><li>Orça e executa a obra a partir do projeto</li><li>Emite a ART ou RRT de execução</li><li>Contrata e coordena a equipe de obra</li><li>Compra material de obra e cumpre o cronograma dela</li><li>Responde tecnicamente pela execução</li></ul></div>
 </div>
-<p class="aviso"><strong>Importante:</strong> a 7arch não executa nem gerencia obra. Você contrata a empreiteira diretamente e a responsabilidade técnica pela execução é dela.</p>`;
+<p class="aviso"><strong>Importante:</strong> a 7arch não executa nem gerencia obra. Você contrata diretamente a empreiteira que preferir, indicada por nós ou não, e a responsabilidade técnica pela execução é dela. Se quiser, acompanhamos a obra com visitas para conferir se ela segue o projeto.</p>`;
 
 /* Ancoragem: o projeto perto do custo da obra */
 const ancoraHtml = (root) => {
@@ -154,7 +154,7 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
   <div class="container">
     ${secHead(3, "Como funciona", "Como trabalhamos", "No apê completo são 45 dias úteis do briefing ao projeto executivo.", { id: "cf-t" })}
     ${etapasHtml()}
-    <p class="mt-1 muted">A 7arch não executa obra. Entregamos o projeto pronto e indicamos empreiteiras parceiras, que ficam com a responsabilidade técnica pela execução. <a class="link" href="${root}como-funciona/">Entenda cada etapa</a></p>
+    <p class="mt-1 muted">A 7arch não executa obra. Indicamos empreiteiras parceiras e você contrata a que preferir, indicada por nós ou não. Se quiser, acompanhamos a obra para conferir se ela segue o projeto. <a class="link" href="${root}como-funciona/">Entenda cada etapa</a></p>
   </div>
 </section>
 
@@ -299,7 +299,7 @@ for (const p of PAC.pacotes) {
       <div><h3>É para você se</h3><ul class="checks">${p.para_quem.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div><h3>Não é para você se</h3><ul class="checks checks--nao">${p.para_quem_nao.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>
-    <p class="aviso"><strong>A 7arch não executa obra.</strong> A responsabilidade técnica pela execução é da empreiteira que você contratar.</p>
+    <p class="aviso"><strong>A 7arch não executa obra.</strong> A responsabilidade técnica pela execução é da empreiteira que você contratar. Se quiser, acompanhamos a obra: veja o <a class="link" href="${root}pacotes/acompanhamento-de-obra/">Acompanhamento de obra</a>.</p>
   </div>
 </section>
 ${p.categoria === "completo" ? `<section class="section section--bege" aria-labelledby="et-t"><div class="container">${secHead(2, "Etapas", `${p.prazo_dias} dias úteis, do briefing ao executivo`, "", { id: "et-t" })}${etapasHtml(false, false)}</div></section>
@@ -544,7 +544,7 @@ ${faixaAgenda(root2, { local: "empreendimento" })}`;
   <div>
     ${secHead(3, "Investimento", "Quanto costuma custar")}
     <p class="lead">Projetos sob medida costumam ficar entre <strong class="preco-mini">${esc(sm.referencia)}</strong>, conforme o escopo. A proposta traz o valor fechado.</p>
-    <p class="mt-1">O preço é o mesmo para quem pede igual: o que muda de uma proposta para outra é o escopo. Como nos pacotes, a 7arch não executa obra e não recebe comissão de empreiteira ou loja.</p>
+    <p class="mt-1">O preço é o mesmo para quem pede igual: o que muda de uma proposta para outra é o escopo. Como nos pacotes, a 7arch não executa obra (pode acompanhá-la, se você quiser) e não recebe comissão de empreiteira ou loja.</p>
   </div>
   <div class="bloco">
     <h2>Conte sobre o seu projeto</h2>
@@ -583,10 +583,10 @@ ${faixaAgenda(root, { titulo: "Prefere falar agora?", texto: "Chame no WhatsApp 
 <li class="etapa"><span class="etapa-num">02</span><h3>Medição</h3><p>Vamos ao apê com a chave que você deixar na portaria ou com um familiar. Se não der, usamos a planta da construtora.</p></li>
 <li class="etapa"><span class="etapa-num">03</span><h3>Aprovação online</h3><p>Layout e 3D por link. Comentários por mensagem, sem precisar marcar reunião a cada ajuste.</p></li>
 <li class="etapa"><span class="etapa-num">04</span><h3>Pagamento</h3><p>Pix ou cartão, inclusive cartão internacional pelo link de pagamento.</p></li>
-<li class="etapa"><span class="etapa-num">05</span><h3>Obra sem você</h3><p>Indicamos empreiteiras parceiras e, se quiser, o Plantão de obra com relatórios com fotos.</p></li>
+<li class="etapa"><span class="etapa-num">05</span><h3>Obra sem você</h3><p>Indicamos empreiteiras parceiras e, se quiser, acompanhamos a obra e mandamos relatórios com fotos.</p></li>
 </ol></div></section>
 <section class="section section--bege"><div class="container">${secHead(2, "Fuso", "Respondemos em horário de Brasília")}<p class="lead">Atendimento de segunda a sexta, das 9h às 18h (BRT). Reuniões fora desse horário podem ser agendadas para clientes na Europa, EUA e Ásia.</p></div></section>
-<section class="section"><div class="container">${secHead(3, "Pacotes", "Os mais pedidos por quem mora fora")}<div class="cards cards--3">${["diagnostico", "ape-completo-interiores", "plantao-de-obra"].map((s) => card(pac(s), root, { local: "de-fora" })).join("")}</div></div></section>
+<section class="section"><div class="container">${secHead(3, "Pacotes", "Os mais pedidos por quem mora fora")}<div class="cards cards--3">${["diagnostico", "ape-completo-interiores", "acompanhamento-de-obra"].map((s) => card(pac(s), root, { local: "de-fora" })).join("")}</div></div></section>
 ${faixaAgenda(root, { local: "de-fora" })}`;
   gerar(c, { titulo: "Projeto de interiores à distância para apê em SP | 7arch", desc: "Comprou apartamento em São Paulo e mora em outra cidade ou país? Projeto de interiores 100% remoto, medição local e aprovação por vídeo.", corpo, crumbs: [[c, "Comprou em SP morando fora"]] });
 }
@@ -628,8 +628,8 @@ ${faixaAgenda(root, { local: "de-fora" })}`;
 <section class="page-hero">${planta()}<div class="container"><h1>Sobre a 7arch</h1><p class="lead">Somos um escritório de duas pessoas e fazemos só projeto para apartamento novo.</p></div></section>
 <section class="section"><div class="container">${casalHtml(root, 1)}</div></section>
 <section class="section section--bege"><div class="container grid-2">
-  <div>${secHead(2, "Por que só projeto", "Paramos de fazer obra por escolha")}</div>
-  <div class="prosa"><p>Por anos fizemos projeto e obra. Percebemos que a maior parte dos clientes queria um projeto bem resolvido, com preço claro, e preferia escolher por conta própria quem executa.</p><p>Hoje vendemos o projeto pronto para executar e indicamos empreiteiras parceiras que conhecemos. Não recebemos comissão de empreiteira, marceneiro ou loja. Nossa única receita é o projeto que você compra.</p></div>
+  <div>${secHead(2, "Por que só projeto", "Paramos de executar obra por escolha")}</div>
+  <div class="prosa"><p>Por anos fizemos projeto e obra. Percebemos que a maior parte dos clientes queria um projeto bem resolvido, com preço claro, e preferia escolher por conta própria quem executa.</p><p>Hoje vendemos o projeto pronto para executar e indicamos empreiteiras parceiras que conhecemos, mas você pode contratar quem preferir. Se quiser, acompanhamos a obra para que ela saia como no projeto. Não recebemos comissão de empreiteira, marceneiro ou loja: nossa receita vem só do projeto e do acompanhamento que você contrata.</p></div>
 </div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(3, "Registro", "Responsabilidade técnica")}</div>
@@ -655,7 +655,7 @@ const legais = {
   "termos/": ["Termos de contratação", "Condições para contratar pacotes de projeto da 7arch pelo site.", `
 <p>Estes termos valem para a contratação de pacotes de projeto pelo site, oferecidos por ${fornecedor}. Ao marcar o aceite antes do pagamento, você concorda com eles.</p>
 <h2>1. O que você contrata</h2><p>Você contrata um projeto de arquitetura e/ou interiores, com o escopo, o prazo e o número de revisões publicados na página do pacote e no resumo antes do pagamento. Os preços valem para a metragem informada; se a metragem real for de outra faixa, o valor é ajustado e você pode desistir com reembolso integral.</p>
-<h2>2. O que não está incluído</h2><p>A 7arch <strong>não executa, não gerencia e não fiscaliza obras</strong>. A contratação da obra é feita diretamente entre você e a empreiteira, que é a responsável técnica pela execução e emite a ART ou RRT de execução. Também não estão incluídos: compra de materiais e móveis, taxas do condomínio e da prefeitura e revisões além das previstas.</p>
+<h2>2. O que não está incluído</h2><p>A 7arch <strong>não executa e não gerencia obras</strong>. A contratação da obra é feita diretamente entre você e a empreiteira que você escolher, indicada pela 7arch ou não, que é a responsável técnica pela execução e emite a ART ou RRT de execução. O acompanhamento de obra só existe quando contratado à parte: são visitas para conferir se a obra segue o projeto e esclarecer dúvidas, sem gerenciamento, fiscalização contínua ou responsabilidade técnica pela execução. Também não estão incluídos: compra de materiais e móveis, taxas do condomínio e da prefeitura e revisões além das previstas.</p>
 <h2>3. Prazos</h2><p>Os prazos são contados em dias úteis a partir do briefing e ficam suspensos enquanto aguardamos aprovações, informações ou arquivos seus.</p>
 <h2>4. Revisões</h2><p>Cada pacote tem um número fixo de revisões. Revisões extras são orçadas à parte, antes de serem feitas.</p>
 <h2>5. Pagamento</h2><p>Pacotes de entrada e complementos: 100% na contratação. Pacotes de apê completo: ${esc(C.condicoes_sinal.toLowerCase())} Pix com 5% de desconto; cartão em até ${C.parcelas_cartao}x pelo provedor de pagamento.</p>
