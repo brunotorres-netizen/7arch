@@ -196,18 +196,10 @@
     var links = itens.map(function (it) { return { pix: linkPagamento(it.p, s.m2, "pix"), cartao: linkPagamento(it.p, s.m2, "cartao") }; });
     var direto = itens.length === 1 && links[0].pix && links[0].cartao;
     var bPix = document.getElementById("ck-btn-pix"), bCartao = document.getElementById("ck-btn-cartao"), bWa = document.getElementById("ck-btn-wa");
-    var msg = resumoTexto(s, itens, t) + "\nQuero pagar o " + (p.pagamento === "sinal" ? "sinal" : "valor") + " de " + brl.format(t.agora) + ". Li e aceito os termos.";
+    var msg = resumoTexto(s, itens, t) + "\nQuero pagar o " + (p.pagamento === "sinal" ? "sinal" : "valor") + " de " + brl.format(t.agora) + ". Li e aceito os termos e peço para começar logo após o pagamento.";
     if (direto) { bPix.href = links[0].pix; bCartao.href = links[0].cartao; bWa.hidden = true; }
     else { bPix.hidden = true; bCartao.hidden = true; bWa.href = P.waLink(msg); }
 
-    var expresso = document.getElementById("ck-expresso");
-    function msgFinal() { return msg + (expresso && expresso.checked ? "\nPeço para começar antes do 8º dia." : "\nPosso começar a partir do 8º dia."); }
-    if (expresso) expresso.addEventListener("change", function () {
-      try { localStorage.setItem("7arch-expresso", expresso.checked ? "sim" : "nao"); } catch (e) {}
-      if (!direto) bWa.href = P.waLink(msgFinal());
-    });
-    try { localStorage.setItem("7arch-expresso", "nao"); } catch (e) {}
-    if (!direto) bWa.href = P.waLink(msgFinal());
     var aceite = document.getElementById("ck-aceite");
     function upd() {
       [bPix, bCartao, bWa].forEach(function (b) { b.setAttribute("aria-disabled", String(!aceite.checked)); b.tabIndex = aceite.checked ? 0 : -1; });

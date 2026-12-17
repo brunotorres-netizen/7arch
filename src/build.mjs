@@ -254,7 +254,7 @@ for (const p of PAC.pacotes) {
   ${unid ? `<div class="qtd" data-qtd="${p.slug}"><span>Ambientes</span><button type="button" data-d="-1" aria-label="Menos um ambiente">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Mais um ambiente">+</button></div>` : ""}
   <div class="preco"><span class="preco-de">${faixa ? "para o seu apê" : unid ? "total" : "preço fechado"}</span><span class="preco-valor" data-preco="${p.slug}">${brl(precoPara(p))}</span><span class="preco-nota">${esc(notaPreco(p))}</span></div>
   <p class="pix">No Pix: <strong data-pix="${p.slug}">${brl(precoPara(p) * (1 - C.desconto_pix))}</strong> · ou em até ${C.parcelas_cartao}x no cartão</p>
-  <dl class="fatos"><div><dt>Prazo</dt><dd>${esc(p.prazo_texto)}</dd></div><div><dt>Revisões</dt><dd>${esc(p.revisoes_texto)}</dd></div><div><dt>Pagamento</dt><dd>${p.pagamento === "sinal" ? "Sinal de 30%" : "100% na contratação"}</dd></div><div><dt>Desistência</dt><dd>7 dias, reembolso total</dd></div></dl>
+  <dl class="fatos"><div><dt>Prazo</dt><dd>${esc(p.prazo_texto)}</dd></div><div><dt>Revisões</dt><dd>${esc(p.revisoes_texto)}</dd></div><div><dt>Pagamento</dt><dd>${p.pagamento === "sinal" ? "Sinal de 30%" : "100% na contratação"}</dd></div></dl>
   <a class="btn btn--cta btn--bloco" href="${checkoutHref(root, p)}" data-checkout data-pacote="${p.slug}" data-local="pacote">Contratar agora</a>
   ${p.categoria !== "addon" ? `<a class="btn btn--ghost btn--bloco" href="${root}calcular/?p=${p.slug}" data-local="pacote">Somar complementos</a>` : ""}
   ${agendar(root, { cls: "link center", txt: "Prefiro conversar antes", local: "pacote" })}
@@ -382,15 +382,13 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
         <ul class="resumo-linhas"><li><span>Total do projeto</span><span id="ck-total"></span></li><li><span>A pagar agora</span><strong id="ck-agora"></strong></li></ul>
         <ul class="resumo-linhas"><li><span>Pix (5% off)</span><span id="ck-pix"></span></li><li><span>Cartão</span><span>até <span id="ck-parcelas"></span></span></li></ul>
         <small id="ck-condicoes"></small>
-        <label class="aceite"><input type="checkbox" id="ck-aceite"><span>Li e aceito os <a class="link" href="${root}termos/" target="_blank">termos de contratação</a> e a <a class="link" href="${root}cancelamento/" target="_blank">política de cancelamento</a>. Sei que a 7arch não executa obra.</span></label>
-        <p class="muted"><small><strong>Quando começa:</strong> o briefing é marcado a partir do 8º dia após o pagamento, depois do prazo de desistência.</small></p>
-        <label class="aceite aceite--leve"><input type="checkbox" id="ck-expresso"><span>Quero começar antes do 8º dia. Sei que, se desistir depois do briefing, as regras de cancelamento valem para o trabalho já feito.</span></label>
+        <label class="aceite"><input type="checkbox" id="ck-aceite"><span>Li e aceito os <a class="link" href="${root}termos/" target="_blank">termos de contratação</a> e a <a class="link" href="${root}cancelamento/" target="_blank">política de cancelamento</a>, e peço que o trabalho comece logo após o pagamento. Sei que a 7arch não executa obra.</span></label>
         <div class="pagar">
           <a class="btn btn--cta btn--bloco" id="ck-btn-pix" href="#" data-metodo="pix" data-notrack>Pagar com Pix</a>
           <a class="btn btn--bloco" id="ck-btn-cartao" href="#" data-metodo="cartao" data-notrack>Pagar com cartão</a>
           <a class="btn btn--cta btn--bloco" id="ck-btn-wa" href="#" target="_blank" rel="noopener" data-metodo="whatsapp" data-notrack>Receber link de pagamento no WhatsApp</a>
         </div>
-        <small><strong>Desistência em 7 dias:</strong> você pode cancelar em até 7 dias corridos após a contratação e recebe 100% de volta (art. 49 do CDC), desde que o trabalho ainda não tenha começado a seu pedido.</small>
+        <small>Você pode desistir em até 7 dias corridos (art. 49 do CDC). Devolvemos o valor pago menos o trabalho já feito, conforme a <a class="link" href="${root}cancelamento/" target="_blank">política de cancelamento</a>.</small>
         <a class="link" id="ck-editar" href="${root}calcular/">Alterar metragem ou complementos</a>
       </aside>
     </div>
@@ -643,7 +641,7 @@ const legais = {
 <h2>3. Prazos</h2><p>Os prazos são contados em dias úteis a partir do briefing e ficam suspensos enquanto aguardamos aprovações, informações ou arquivos seus.</p>
 <h2>4. Revisões</h2><p>Cada pacote tem um número fixo de revisões. Revisões extras são orçadas à parte, antes de serem feitas.</p>
 <h2>5. Pagamento</h2><p>Pacotes de entrada e complementos: 100% na contratação. Pacotes de apê completo: ${esc(C.condicoes_sinal.toLowerCase())} Pix com 5% de desconto; cartão em até ${C.parcelas_cartao}x pelo provedor de pagamento.</p>
-<h2>6. Desistência</h2><p>Você pode desistir em até 7 dias corridos após a contratação, com reembolso integral. Para respeitar esse prazo, o briefing é marcado a partir do 8º dia. Se você pedir expressamente para começar antes, o pedido fica registrado e, em caso de desistência depois do briefing, valem as regras de cancelamento para o trabalho já feito. Depois do 7º dia, valem as regras da <a class="link" href="../cancelamento/">política de cancelamento</a>.</p>
+<h2>6. Início e desistência</h2><p>Ao marcar o aceite, você pede expressamente que o trabalho comece logo após o pagamento, e o briefing pode ser agendado a partir do dia útil seguinte. Você pode desistir em até 7 dias corridos após a contratação (art. 49 do CDC). Como o projeto é um serviço intelectual feito sob medida, o valor devolvido desconta a parte já executada a seu pedido, nos percentuais da <a class="link" href="../cancelamento/">política de cancelamento</a>. Depois do 7º dia, valem as regras de cancelamento da mesma política.</p>
 <h2>7. Indicação de empreiteiras</h2><p>As indicações são sugestões. A 7arch não recebe comissão e não responde pelos serviços, preços ou prazos das empreiteiras.</p>
 <h2>8. Direitos autorais</h2><p>O projeto é obra intelectual da 7arch (Lei 9.610/98). Você pode usá-lo para executar o seu imóvel, sem reproduzi-lo em outros imóveis.</p>
 <h2>9. Foro</h2><p>Fica eleito o foro do domicílio do consumidor.</p>`],
@@ -655,8 +653,7 @@ const legais = {
 <h2>Seus direitos</h2><p>Você pode pedir acesso, correção, exclusão ou portabilidade dos seus dados e revogar o consentimento a qualquer momento pelo e-mail <a class="link" href="mailto:${SITE.contato.email}">${SITE.contato.email}</a>.</p>
 <h2>Cookies</h2><p>Só carregamos cookies de medição depois do seu aceite no aviso do site. Para mudar a escolha, limpe os dados do site no seu navegador.</p>`],
   "cancelamento/": ["Cancelamento e reembolso", "Política de desistência em 7 dias e cancelamento dos pacotes da 7arch.", `
-<h2>Desistência em 7 dias</h2><p>Pelo artigo 49 do Código de Defesa do Consumidor, você pode desistir da compra em até <strong>7 dias corridos</strong> a partir da contratação, sem precisar justificar. Devolvemos 100% do valor pago, pelo mesmo meio de pagamento, em até 10 dias úteis. Por isso o briefing só é marcado a partir do 8º dia.</p>
-<h2>Se você pediu para começar antes</h2><p>No resumo da compra você pode pedir para começar antes do 8º dia. Nesse caso, se desistir depois do briefing e ainda dentro dos 7 dias, devolvemos o valor pago menos o trabalho já realizado, conforme as regras abaixo.</p>
+<h2>Desistência em 7 dias</h2><p>Pelo artigo 49 do Código de Defesa do Consumidor, você pode desistir da compra em até <strong>7 dias corridos</strong> a partir da contratação, sem precisar justificar. No aceite da compra, você pede que o trabalho comece logo após o pagamento. Por isso, se desistir nesse prazo, devolvemos o valor pago menos a parte do projeto já feita:</p><ul><li><strong>Antes do briefing:</strong> devolvemos 100% do valor pago.</li><li><strong>Depois do briefing:</strong> retemos 10% do valor total do projeto, referentes à conversa, à medição e à análise da planta.</li><li><strong>Depois do envio das opções de layout:</strong> retemos 30% do valor total do projeto.</li><li><strong>Diagnóstico da planta:</strong> retemos 50% depois da conversa por vídeo. Se a planta com os layouts já tiver sido entregue, o serviço está concluído e não há devolução.</li><li><strong>Serviço já entregue por completo a seu pedido:</strong> não há devolução.</li></ul><p>A devolução é feita pelo mesmo meio de pagamento, em até 10 dias úteis.</p>
 <h2>Como pedir</h2><p>Mande uma mensagem para <a class="link" href="mailto:${SITE.contato.email}">${SITE.contato.email}</a> ou pelo WhatsApp ${SITE.contato.telefone} com seu nome e o pacote contratado. Confirmamos o recebimento em até 1 dia útil.</p>
 <h2>Depois de 7 dias</h2><ul><li><strong>Antes do briefing:</strong> reembolso de 80% do valor pago.</li><li><strong>Depois do briefing e antes da aprovação do layout:</strong> retemos o sinal (30%) e cancelamos as parcelas futuras.</li><li><strong>Depois da aprovação do layout:</strong> você recebe os arquivos produzidos até ali e as parcelas vencidas não são devolvidas.</li></ul>
 <h2>Cancelamento pela 7arch</h2><p>Se não pudermos cumprir o contrato, devolvemos o valor proporcional ao que não foi entregue.</p>`],
@@ -673,10 +670,10 @@ for (const [c, [t, d, html]] of Object.entries(legais)) {
   const corpo = `
 <section class="page-hero"><div class="container"><h1>Pagamento recebido. Vamos começar!</h1><p class="lead">Você vai receber a confirmação por e-mail. Agora são só dois passos.</p></div></section>
 <section class="section"><div class="container grid-2">
-  <div class="bloco"><span class="sec-num"><span class="sec-num-n">01</span><span class="sec-num-t">Passo 1</span></span><h2>Agende o briefing</h2><p>Escolha o melhor horário para a conversa de 1h30 por vídeo. <span id="ob-inicio">Os horários começam a partir do 8º dia após o pagamento, depois do prazo de desistência.</span></p>${agendar(root, { cls: "btn btn--cta", txt: "Agendar meu briefing", local: "obrigado" })}</div>
+  <div class="bloco"><span class="sec-num"><span class="sec-num-n">01</span><span class="sec-num-t">Passo 1</span></span><h2>Agende o briefing</h2><p>Escolha o melhor horário para a conversa de 1h30 por vídeo. Os horários começam no dia útil seguinte ao pagamento.</p>${agendar(root, { cls: "btn btn--cta", txt: "Agendar meu briefing", local: "obrigado" })}</div>
   <div class="bloco"><span class="sec-num"><span class="sec-num-n">02</span><span class="sec-num-t">Passo 2</span></span><h2>Envie a planta e fotos</h2>
     <form class="form" action="${SITE.formspree}" method="POST" enctype="multipart/form-data" data-ajax data-ok="ob-ok">
-      <input type="hidden" name="_subject" value="Arquivos do cliente · 7arch"><input type="hidden" name="inicio_expresso" id="ob-expresso" value="não">
+      <input type="hidden" name="_subject" value="Arquivos do cliente · 7arch">
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-2"><div class="campo"><label for="o-nome">Nome</label><input id="o-nome" name="nome" required autocomplete="name"></div><div class="campo"><label for="o-email">E-mail usado no pagamento</label><input id="o-email" name="email" type="email" required autocomplete="email"></div></div>
       <div class="campo"><label for="o-end">Empreendimento e unidade</label><input id="o-end" name="empreendimento" required></div>
@@ -688,7 +685,7 @@ for (const [c, [t, d, html]] of Object.entries(legais)) {
     <p class="form-ok" id="ob-ok" tabindex="-1" hidden>Arquivos recebidos. Até o briefing!</p>
   </div>
 </div></section>`;
-  gerar(c, { titulo: "Obrigado! Próximos passos | 7arch", desc: "Agende o briefing e envie a planta.", corpo, noindex: true, barra: false, scripts: ["obrigado.js"] });
+  gerar(c, { titulo: "Obrigado! Próximos passos | 7arch", desc: "Agende o briefing e envie a planta.", corpo, noindex: true, barra: false });
 }
 
 /* ================= 404 e redirecionamentos ================= */
