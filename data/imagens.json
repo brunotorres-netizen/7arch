@@ -295,22 +295,5 @@
       "w": 480,
       "h": 853
     }
-  ],
-  "hero-traco": [
-    {
-      "file": "hero-traco-480.webp",
-      "w": 480,
-      "h": 320
-    },
-    {
-      "file": "hero-traco-960.webp",
-      "w": 960,
-      "h": 640
-    },
-    {
-      "file": "hero-traco-1536.webp",
-      "w": 1536,
-      "h": 1024
-    }
   ]
 }

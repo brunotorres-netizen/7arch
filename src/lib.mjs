@@ -66,7 +66,6 @@ export const checkoutHref = (root, p, m2 = C.m2_padrao) => `${root}checkout/?p=$
 /* ---------- Componentes ---------- */
 export function secHead(n, rotulo, titulo, lead = "", { center = false, id = "" } = {}) {
   return `<header class="sec-head${center ? " sec-head--center" : ""}">
-  <span class="sec-num"><span class="sec-num-n">${String(n).padStart(2, "0")}</span><span class="sec-num-t">${esc(rotulo)}</span></span>
   <h2${id ? ` id="${id}"` : ""}>${titulo}</h2>
   ${lead ? `<p class="lead">${lead}</p>` : ""}
 </header>`;
@@ -95,7 +94,7 @@ export function card(p, root, { m2Dinamico = false, itens = 4, local = "card" } 
 </article>`;
 }
 
-export function slider(antes, depois, legenda, root) {
+export function slider(antes, depois, legenda, root, href = "") {
   const v = IMGS[antes].at(-1);
   return `<figure>
   <div class="ad" style="aspect-ratio:${v.w}/${v.h}">
@@ -105,7 +104,7 @@ export function slider(antes, depois, legenda, root) {
     <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois: arraste para os lados">
     <span class="ad-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
   </div>
-  <figcaption class="ad-legenda">${esc(legenda)}</figcaption>
+  <figcaption class="ad-legenda">${href ? `<a href="${root}${href}">${esc(legenda)}</a>` : esc(legenda)}</figcaption>
 </figure>`;
 }
 
@@ -165,15 +164,20 @@ export const faqSchema = (lista) => ({ "@type": "FAQPage", mainEntity: lista.map
 
 /* ---------- Layout ---------- */
 const NAV = [
+  ["projetos/", "Projetos"],
+  ["como-funciona/", "Como funciona"],
   ["pacotes/", "Pacotes e preços"],
   ["sob-medida/", "Sob medida"],
-  ["como-funciona/", "Como funciona"],
-  ["projetos/", "Projetos"],
   ["de-fora/", "Mora fora?"],
   ["sobre/", "Sobre"],
 ];
 
-export function layout({ caminho, titulo, desc, corpo, crumbs = [], schema = [], noindex = false, scripts = [], dadosPacotes = false, barra = true, ogImg = "images/hero.png" }) {
+/* Fonte dos títulos e da marca. Troque aqui para testar outra família do Google Fonts. */
+export const FONTE_TITULO = { familia: "Archivo", google: "Archivo:wght@500;600;700" };
+const fontesGoogle = `https://fonts.googleapis.com/css2?family=${FONTE_TITULO.google}&family=Lato:wght@400;700&display=swap`;
+const marca = (root, cls = "logo") => `<a class="${cls}" href="${root}" aria-label="Seven Arch, página inicial"><img src="${root}assets/img/logo-96.webp" alt="" width="36" height="36"><span class="logo-txt">Seven Arch</span></a>`;
+
+export function layout({ caminho, titulo, desc, corpo, crumbs = [], schema = [], noindex = false, scripts = [], dadosPacotes = false, barra = true, ogImg = "images/hero.png", headerSobre = false }) {
   const nivel = caminho.split("/").filter(Boolean).length;
   const root = nivel ? "../".repeat(nivel) : "./";
   const url = `${SITE.url}/${caminho}`;
@@ -215,17 +219,18 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <link rel="icon" href="${root}images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="${fontesGoogle}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${fontesGoogle}"></noscript>
+<style>:root{--fonte-titulo:"${FONTE_TITULO.familia}"}</style>
 ${fontFace}
 <link rel="stylesheet" href="${root}assets/css/site.css">
 ${ldjson}
 </head>
-<body data-root="${root}">
+<body data-root="${root}"${barra ? "" : ' class="sem-barra"'}>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="site-header">
+<header class="site-header${headerSobre ? " site-header--sobre" : ""}" id="topo">
   <div class="container">
-    <a class="logo" href="${root}" aria-label="7arch, página inicial"><img src="${root}assets/img/logo-96.webp" alt="" width="36" height="36">7arch</a>
+    ${marca(root)}
     <nav class="nav" aria-label="Principal">${navHtml}</nav>
     <a class="btn btn--cta header-cta" href="${root}calcular/" data-local="header">Calcular meu projeto</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu"><span></span></button>
@@ -240,7 +245,7 @@ ${corpo}
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="${root}"><img src="${root}assets/img/logo-96.webp" alt="" width="36" height="36">7arch</a>
+        ${marca(root)}
         <p class="mt-1">Projetos de interiores e arquitetura para apartamento novo, prontos para executar. Não executamos obra: indicamos empreiteiras parceiras, sem comissão.</p>
       </div>
       <div><h2>Pacotes</h2><ul>${PAC.pacotes.map((p) => `<li><a href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></li>`).join("")}</ul></div>

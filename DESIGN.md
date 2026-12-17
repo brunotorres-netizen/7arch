@@ -20,25 +20,25 @@ colors:
   whatsapp: "#1F7A4D"
 typography:
   display:
-    fontFamily: "Kollektif, Lato, sans-serif"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(2.1rem, 6.5vw, 4rem)"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Kollektif, Lato, sans-serif"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.7rem, 4.2vw, 2.7rem)"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Kollektif, Lato, sans-serif"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.15rem, 2.2vw, 1.4rem)"
     fontWeight: 700
     lineHeight: 1.12
     letterSpacing: "-0.01em"
   price:
-    fontFamily: "Kollektif, Lato, sans-serif"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.7rem, 4vw, 2.1rem)"
     fontWeight: 700
     lineHeight: 1.1
@@ -60,7 +60,7 @@ typography:
     lineHeight: 1.3
     letterSpacing: "0.12em"
   section-number:
-    fontFamily: "Kollektif, Lato, sans-serif"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.82rem"
     fontWeight: 700
     lineHeight: 1.2
@@ -144,18 +144,17 @@ components:
 
 **Creative North Star: "A Prancheta do Apê"**
 
-The site reads like a clean project sheet laid on the table at the first meeting: warm paper, a fine-line floor plan drawn faintly in the margin, sheets numbered 01, 02, 03, and the price annotated where a dimension would be. Everything a visitor needs to decide (scope, deadline in business days, revisions, price) is written on the sheet, not hidden behind a call.
+The site reads like a clean project sheet laid on the table at the first meeting: warm paper, a fine-line floor plan drawn faintly in the margin, the price annotated where a dimension would be. Everything a visitor needs to decide (scope, deadline in business days, revisions, price) is written on the sheet, not hidden behind a call.
 
 The palette is earth and olive on off-white paper. Olive green carries structure and trust (navigation, primary buttons, selected states, the schedule band, the footer). Terracotta is the single warm accent and is reserved for money and the act of buying. Surfaces stay flat; depth comes from stacked paper tones (fundo, bege, areia, verde) and hairline borders, not from shadows. Real project photography does the emotional work, framed in softly rounded rectangles.
 
-Motion is quiet and happens once. The home hero is a full-bleed photo of a finished 7arch room; on arrival a chalk-line sketch of the same room, light lines on verde escuro, wipes away left to right to reveal the photo, and on desktop the pointer shows the sketch again inside a lens (the drawing behind the room). Inner pages: the floor plan draws itself. Hover is a 1–2px lift; with reduced motion there is no animation at all.
+Motion is quiet. The home hero is a full-bleed carousel of three finished 7arch rooms that crossfade every 6.5 seconds with a slow 1.06 → 1 settle; short white dashes at the bottom show which photo is on and fill as time passes, with a pause button beside them. The header sits transparent over the photo with the SEVEN ARCH wordmark alone; once the page scrolls it takes the paper background and the round logo slides in beside the wordmark. Inner pages: the floor plan draws itself. Hover is a 1–2px lift; with reduced motion the carousel does not advance on its own and nothing animates.
 
 **Key Characteristics:**
 - Warm off-white paper with bege/areia bands and one deep olive band per page.
 - Terracotta appears only on prices, the buy CTA and errors.
 - Fine-line floor-plan drawing (`planta`) as the recurring graphic, always decorative and low-contrast.
-- Section heads carry a title block (carimbo): a hairline box with the sheet number and name, as in the corner of a technical drawing.
-- Dimension lines (cotas) annotate real measures: the hero photo's apartment, and the project timeline, where each step's width follows its business days.
+- Dimension lines (cotas) annotate real measures: the project timeline, where each step's width follows its business days.
 - Flat cards with 1px hairline borders and 14px corners; shadow only on the few elements that hold a purchase decision.
 - Mobile-first: fixed bottom CTA bar with the price, floating WhatsApp button, 48px touch targets.
 
@@ -191,16 +190,16 @@ Earthy neutrals with an olive spine and one terracotta accent for money.
 
 ## Typography
 
-**Display Font:** Kollektif (fallback Lato, sans-serif). Geometric, friendly, slightly architectural; used bold for all headings, prices and numbers.
+**Display Font:** Archivo (Google Fonts, fallback Helvetica Neue, Arial). A neutral grotesk close to how the old site rendered; used bold for all headings, prices, numbers and the SEVEN ARCH wordmark. The family is set in one place, `FONTE_TITULO` in `src/lib.mjs`. Chosen by the studio in December 2026 after comparing Helvetica/Arial, Montserrat, Jost, Lato and Cormorant Garamond on the real home.
 **Body Font:** Lato (fallback Helvetica Neue, sans-serif), 400 and 700, loaded non-blocking from Google Fonts.
 
-Kollektif is loaded only when `assets/fonts/Kollektif-Bold.woff2` exists; it is not in the repository yet, so headings currently render in Lato bold. Adding the font files is a pending asset task.
+Kollektif (the brand font) was never loaded on either site. If the studio supplies the files, add them to `assets/fonts/` and set `FONTE_TITULO` to Kollektif.
 
 ### Hierarchy
 - **Display** (700, clamp 2.1–4rem, line-height 1.12, -0.01em, balanced wrapping): page H1 only. An `<em>` inside the H1 turns olive, not italic.
 - **Headline** (700, clamp 1.7–2.7rem): section H2.
 - **Title** (700, clamp 1.15–1.4rem): card and block H3.
-- **Price** (Kollektif 700, clamp 1.7–2.1rem, tabular numerals, terracotta): price on cards; 1.7rem in summary totals; 1.05rem in the mobile bar.
+- **Price** (display face 700, clamp 1.7–2.1rem, tabular numerals, terracotta): price on cards; 1.7rem in summary totals; 1.05rem in the mobile bar.
 - **Lead** (400, clamp 1.05–1.2rem, texto-suave): intro paragraph under section heads, max 60ch.
 - **Body** (400, 1.0625rem, line-height 1.65, pretty wrapping): running text; prose blocks max 72ch.
 - **Label** (700, 0.76–0.82rem, uppercase, 0.08–0.18em tracking, musgo): card type, section number, fact labels, footer headings.
@@ -234,7 +233,7 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 - Two radii: 6px (`sm`) for buttons, inputs, notices, FAQ items, small tags; 14px (`lg`) for cards, photos, tables, the buy box, bands.
 - Pills (99px) for the "mais escolhido" badge, seals, before/after labels and photo counters.
 - Circles: section-number ring (2.4rem, 1px border), logo (36px), before/after handle (44px), WhatsApp button (56px).
-- Photography is always clipped to 14px corners with `object-fit: cover`; fixed aspect ratios (hero 4:3 → 5:6 on desktop, portfolio 4:3, before/after 16:10, vertical videos 9:16).
+- Photography uses `object-fit: cover` with fixed aspect ratios: hero full-bleed (no corners), home portfolio 6px corners at 4:3 with the lead project at 16:9 (21:9 on desktop), other photos 14px corners (project cards 4:3, before/after 16:10, vertical videos 9:16).
 - The floor-plan SVG is drawn with a 1px stroke in `currentColor`, colored greige (on light) or musgo (on olive), at 55–60% opacity, bleeding off a corner of the hero, page hero or schedule band.
 
 ## Components
@@ -243,7 +242,7 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 
 **Package card.** The core selling unit. White, 1px hairline, 14px radius, padding 1.75/1.5rem. Anatomy top to bottom: uppercase musgo type label, H3 title (whole card clickable via stretched link), short description, price block ("a partir de" note, terracotta tabular price, deposit/Pix note), facts grid (deadline and revisions as label/value pairs between hairlines), check list, actions pinned to the bottom. Highlighted variant: 2px olive border, `sombra`, olive pill badge "Mais escolhido" overlapping the top edge.
 
-**Entry doors (portas).** Two side-by-side choice cards in the hero ("package" vs. "custom"): white, 1.5px border, uppercase label, display-face title, price line, arrow CTA. The package door has an olive border and terracotta CTA; hover lifts 2px with `sombra`.
+**Entry doors (portas).** Two side-by-side choice cards near the end of the home, under "Duas formas de contratar" ("package" vs. "custom"): white, 1px border, display-face title, short text, price or deadline line, arrow. Hover lifts 2px with `sombra`. Prices stay off the home hero; the home sells through the work, the package pages sell through price.
 
 **m² selector.** White panel with a range input (olive accent, 44px hit area) and a large olive display-face readout of the m², updating prices live.
 
@@ -255,11 +254,11 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 
 **Calculator options.** Radio/checkbox cards: white, 1.5px border, 14px radius, three columns (control, text, price). Checked: olive border plus 1px olive ring. Step indicator is a row of 3px top rules, olive for current, musgo for done.
 
-**Section head.** Circled number (data-n) + uppercase musgo label, then H2 and lead. Centered variant for single-column sections.
+**Section head.** H2 and an optional lead, nothing above the heading. Centered variant for single-column sections.
 
 **Schedule band (faixa).** Olive rounded block with a floor plan bleeding off the corner, white H2, areia text, and a light or CTA button; two columns on desktop.
 
-**Navigation.** Sticky translucent header: round logo + wordmark, text links with a 2px olive underline on hover and current page, terracotta header CTA from 1000px. Mobile: 44px hamburger opening a full-height sheet of large display-face links.
+**Navigation.** Wordmark "SEVEN ARCH" in the display face, uppercase, 0.2em tracking, with the round logo beside it. On the home the header is fixed and transparent over the hero (white wordmark, larger, no logo) and turns solid on scroll or when the menu opens. Links: Projetos, Como funciona, Pacotes e preços, Sob medida, Mora fora?, Sobre, with a 1px underline on hover and current page; terracotta header CTA from 1000px (outlined white over the hero). Mobile: 44px hamburger opening a full-height sheet of large display-face links.
 
 **Mobile CTA bar and WhatsApp button.** Fixed white bar at the bottom with a price summary (terracotta) and a CTA; floating green WhatsApp button above it, moving to the corner on desktop.
 
@@ -274,7 +273,8 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 ### Do:
 - **Do** keep terracotta (#A14B2C) for prices, the buy CTA, focus rings and errors only.
 - **Do** separate sections with the paper stack (fundo #FAFAF8, bege #F5F0EB, areia #E8DFD5, verde #4A5240) and 1px linha (#D9CFC4) borders.
-- **Do** number main sections with the `sec-num` title block (01, 02, 03).
+- **Don't** put eyebrows or section numbers above headings. The `sec-num` block is only for real sequences, like the steps on the thank-you page.
+- **Do** open the home with real project photos and a portfolio grid that links every photo to its project page.
 - **Do** use the fine-line floor-plan SVG as the only decorative graphic, low opacity, bleeding off an edge.
 - **Do** show price, deadline (business days) and revisions on every package card, prices in the display face with tabular numerals.
 - **Do** keep touch targets at least 44–48px and the focus outline at 3px terracotta.

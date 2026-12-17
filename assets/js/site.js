@@ -108,16 +108,61 @@
     });
   }
 
-  /* ---------- Hero: lente que mostra o croqui sob o cursor ---------- */
-  var palco = document.querySelector("[data-lente]");
-  if (palco && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    palco.addEventListener("pointermove", function (e) {
-      var r = palco.getBoundingClientRect();
-      palco.style.setProperty("--x", (e.clientX - r.left) + "px");
-      palco.style.setProperty("--y", (e.clientY - r.top) + "px");
-      palco.classList.add("lente-on");
-    });
-    palco.addEventListener("pointerleave", function () { palco.classList.remove("lente-on"); });
+  /* ---------- Cabeçalho da home: ganha fundo ao rolar ou com o menu aberto ---------- */
+  var topo = document.querySelector(".site-header--sobre");
+  if (topo) {
+    var marcar = function () { topo.classList.toggle("rolou", window.scrollY > 24 || (menu && !menu.hidden)); };
+    window.addEventListener("scroll", marcar, { passive: true });
+    if (menuBtn) menuBtn.addEventListener("click", function () { setTimeout(marcar, 0); });
+    marcar();
+  }
+
+  /* ---------- Hero: fotos que trocam sozinhas, com tracinhos para escolher ---------- */
+  var car = document.querySelector("[data-carrossel]");
+  if (car) {
+    var slides = car.querySelectorAll(".hero-slide");
+    var dots = car.querySelectorAll(".hero-dots button");
+    var pausa = car.querySelector(".hero-pausa");
+    var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var DUR = 6500, atual = 0, timer = null, pausado = reduz, segurando = false;
+    car.style.setProperty("--dur", DUR + "ms");
+    function mostrar(n) {
+      atual = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        var on = i === atual;
+        s.classList.toggle("is-on", on);
+        if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+        var a = s.querySelector("a");
+        if (a) { if (on) a.removeAttribute("tabindex"); else a.setAttribute("tabindex", "-1"); }
+      });
+      dots.forEach(function (d, i) {
+        if (i === atual) {
+          d.setAttribute("aria-current", "true");
+          var bar = d.querySelector("span"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+        } else d.removeAttribute("aria-current");
+      });
+      agendarProx();
+    }
+    function agendarProx() {
+      clearTimeout(timer);
+      var parado = pausado || segurando || document.hidden;
+      car.classList.toggle("parado", parado);
+      if (!parado) timer = setTimeout(function () { mostrar(atual + 1); }, DUR);
+    }
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { mostrar(i); }); });
+    if (pausa && !reduz) {
+      pausa.hidden = false;
+      pausa.addEventListener("click", function () {
+        pausado = !pausado;
+        pausa.setAttribute("aria-label", pausado ? "Continuar as fotos" : "Pausar as fotos");
+        pausa.innerHTML = pausado ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>';
+        if (!pausado) mostrar(atual + 1); else agendarProx();
+      });
+    }
+    car.addEventListener("focusin", function () { segurando = true; agendarProx(); });
+    car.addEventListener("focusout", function () { segurando = false; agendarProx(); });
+    document.addEventListener("visibilitychange", agendarProx);
+    agendarProx();
   }
 
   /* ---------- Vídeos: carregam só quando aparecem ---------- */

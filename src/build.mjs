@@ -90,48 +90,56 @@ const depoHtml = (root) => `<div class="depo">
 </div>`;
 
 const antesDepoisHtml = (root) => `<div class="ad-grid">
-  <div>${slider("ad-jm-antes", "ad-jm-depois", "Apê J+M, Moema. Arraste para comparar.", root)}</div>
+  <div>${slider("ad-jm-antes", "ad-jm-depois", "Apê J+M, Moema. Arraste para comparar.", root, "projetos/ape-jm-moema/")}</div>
   <div class="videos-ad">
-    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-jm.mp4" poster="${root}assets/img/jm-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê J+M"></video><figcaption>Apê J+M · Moema · 140 m²</figcaption></figure>
-    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-ns.mp4" poster="${root}assets/img/ns-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê N+S"></video><figcaption>Apê N+S · Jardins · 120 m²</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-jm.mp4" poster="${root}assets/img/jm-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê J+M"></video><figcaption><a href="${root}projetos/ape-jm-moema/">Apê J+M · Moema · 140 m²</a></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-ns.mp4" poster="${root}assets/img/ns-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê N+S"></video><figcaption><a href="${root}projetos/ape-ns-jardins/">Apê N+S · Jardins · 120 m²</a></figcaption></figure>
   </div>
 </div>`;
 
 /* ================= HOME ================= */
+/* Hero em carrossel: três fotos de projetos diferentes, cada uma leva ao seu projeto. */
+const SLIDES = [
+  { foto: "projeto-1", proj: "ape-jm-moema", alt: "Sala de estar do Apê J+M, em Moema, com iluminação indireta e marcenaria clara" },
+  { foto: "apto-ns-2", proj: "ape-ns-jardins", alt: "Sala de jantar integrada do Apê N+S, nos Jardins, com vista da cidade" },
+  { foto: "projeto-2", proj: "ape-jm-moema", alt: "Dormitório do Apê J+M com cabeceira de madeira e cortina de linho", legenda: "Apê J+M · Moema · dormitório" },
+];
+const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : ""}" href="${root}projetos/${pr.slug}/">
+  <span class="port-img">${img(i === 0 && pr.fotos.includes("apto-jm-3") ? "apto-jm-3" : pr.capa, `${pr.nome}, ${pr.bairro}`, { root, sizes: i === 0 ? "(min-width: 900px) 1200px, 100vw" : "(min-width: 900px) 400px, (min-width: 600px) 50vw, 100vw" })}</span>
+  <span class="port-txt"><strong>${esc(pr.nome)} · ${esc(pr.bairro)}</strong><span>${pr.m2} m²${pr.fotos.length > 1 ? ` · ${pr.fotos.length} fotos` : ""}</span></span>
+</a>`;
 {
   const c = "";
   const root = r(c);
   const corpo = `
-<section class="hero" aria-labelledby="hero-t">
-  <div class="hero-palco" data-lente>
-    ${img("hero", "Sala de estar do Apê J+M, projeto 7arch em Moema", { root, eager: true, sizes: "100vw", cls: "hero-foto" })}
-    ${img("hero-traco", "", { root, eager: "cedo", sizes: "100vw", cls: "hero-traco hero-traco--abre" }).replace("<img", '<img aria-hidden="true"')}
-    ${img("hero-traco", "", { root, eager: "cedo", sizes: "100vw", cls: "hero-traco hero-traco--lente" }).replace("<img", '<img aria-hidden="true"')}
+<section class="hero" aria-labelledby="hero-t" data-carrossel>
+  <div class="hero-slides" aria-roledescription="carrossel" aria-label="Projetos da 7arch">
+    ${SLIDES.map((sl, i) => {
+      const pr = proj(sl.proj);
+      return `<figure class="hero-slide${i === 0 ? " is-on" : ""}" aria-roledescription="slide" aria-label="${i + 1} de ${SLIDES.length}"${i ? ' aria-hidden="true"' : ""}>
+      ${img(sl.foto, sl.alt, { root, eager: i === 0, sizes: "100vw" })}
+      <figcaption><a href="${root}projetos/${pr.slug}/"${i ? ' tabindex="-1"' : ""}>${esc(sl.legenda || `${pr.nome} · ${pr.bairro} · ${pr.m2} m²`)}</a></figcaption>
+    </figure>`;
+    }).join("\n    ")}
   </div>
-  <h1 id="hero-t">O projeto do seu apê novo, <em>pronto para executar</em>.</h1>
-  <p class="lead">Interiores e arquitetura para apartamento recém-entregue. Você recebe tudo desenhado e escolhe a empreiteira. Nós indicamos parceiras, sem comissão.</p>
-  <div class="portas" role="list">
-    <a class="porta porta--pacote" role="listitem" href="${root}pacotes/" data-local="hero-pacotes">
-      <strong>Pacotes com preço fechado</strong>
-      <span class="porta-txt">Escolha e contrate online. Apê de até 200 m², escopo, prazo e revisões publicados.</span>
-      <span class="porta-pe"><span class="porta-preco">a partir de <b>${brl(minimo)}</b></span><span class="porta-cta" aria-hidden="true">→</span></span>
-    </a>
-    <a class="porta" role="listitem" href="${root}sob-medida/" data-local="hero-sob-medida">
-      <strong>Projeto sob medida</strong>
-      <span class="porta-txt">Converse e receba uma proposta. Casa, alto padrão, mais de 200 m² ou um escopo que não cabe em pacote.</span>
-      <span class="porta-pe"><span class="porta-preco">proposta em ${esc(SITE.sob_medida.prazo_proposta)}</span><span class="porta-cta" aria-hidden="true">→</span></span>
-    </a>
+  <div class="hero-txt container">
+    <h1 id="hero-t">Arquitetura e interiores para apartamentos novos</h1>
+    <p class="lead">Desde 2017, mais de 100 apês recém-entregues em São Paulo. Você recebe o projeto completo, pronto para a empreiteira executar.</p>
+    <div class="btn-row"><a class="btn btn--luz" href="#projetos">Ver projetos</a><a class="btn btn--linha" href="#contratar">Como contratar</a></div>
   </div>
-  <ul class="hero-trust"><li>Desde 2017</li><li>+100 apês em SP</li><li>Atendemos de fora de SP e do Brasil</li></ul>
-  <p class="hero-legenda"><span class="cota"><span>Apê J+M · Moema · 140 m²</span></span><span class="hero-dica">Passe o cursor na foto para ver o desenho</span></p>
+  <div class="hero-ctrl container">
+    <div class="hero-dots" role="group" aria-label="Escolher foto">
+      ${SLIDES.map((_, i) => `<button type="button" aria-label="Foto ${i + 1} de ${SLIDES.length}"${i === 0 ? ' aria-current="true"' : ""}><span></span></button>`).join("")}
+    </div>
+    <button type="button" class="hero-pausa" aria-label="Pausar as fotos" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg></button>
+  </div>
 </section>
 
-<section class="section" aria-labelledby="pac-t">
+<section class="section" id="projetos" aria-labelledby="port-t">
   <div class="container">
-    ${secHead(1, "Pacotes", "Escolha por onde começar", "Preço, prazo em dias úteis e número de revisões publicados antes de você pagar.", { id: "pac-t" })}
-    <div class="cards cards--3">${destaque.map((p) => card(p, root, { local: "home" })).join("")}</div>
-    <p class="mt-2"><a class="link" href="${root}pacotes/">Ver os ${PAC.pacotes.length} pacotes e a tabela comparativa</a></p>
-    ${ancoraHtml(root)}
+    ${secHead(1, "Projetos", "Projetos", "Apartamentos recém-entregues em São Paulo, do layout à marcenaria.", { id: "port-t" })}
+    <div class="portfolio">${SITE.projetos.map((pr, i) => portCard(pr, root, i)).join("")}</div>
+    <p class="mt-2"><a class="link" href="${root}projetos/">Ver todos os projetos</a></p>
   </div>
 </section>
 
@@ -144,36 +152,46 @@ const antesDepoisHtml = (root) => `<div class="ad-grid">
 
 <section class="section" aria-labelledby="cf-t">
   <div class="container">
-    ${secHead(3, "Como funciona", "Cinco etapas, prazo em dias úteis", "No apê completo são 45 dias úteis do briefing ao projeto executivo.", { id: "cf-t" })}
+    ${secHead(3, "Como funciona", "Como trabalhamos", "No apê completo são 45 dias úteis do briefing ao projeto executivo.", { id: "cf-t" })}
     ${etapasHtml()}
-    <p class="aviso"><strong>A 7arch não executa obra.</strong> Entregamos o projeto pronto e indicamos empreiteiras parceiras. A responsabilidade técnica pela execução é da empreiteira.</p>
-    <p class="mt-1"><a class="link" href="${root}como-funciona/">Entenda cada etapa e a NBR 16280</a></p>
+    <p class="mt-1 muted">A 7arch não executa obra. Entregamos o projeto pronto e indicamos empreiteiras parceiras, que ficam com a responsabilidade técnica pela execução. <a class="link" href="${root}como-funciona/">Entenda cada etapa</a></p>
   </div>
 </section>
 
-<section class="section section--areia" aria-labelledby="ent-t">
+<section class="section section--bege" aria-label="Quem faz"><div class="container">${casalHtml(root)}</div></section>
+
+<section class="section" aria-label="Depoimentos"><div class="container">${depoHtml(root)}</div></section>
+
+<section class="section section--areia" id="contratar" aria-labelledby="ct-t">
   <div class="container">
-    ${secHead(4, "O que você recebe", "Um projeto que a empreiteira consegue orçar e executar", "", { id: "ent-t" })}
-    ${entregavelHtml(root)}
+    ${secHead(7, "Como contratar", "Duas formas de contratar", "", { id: "ct-t" })}
+    <div class="portas" role="list">
+      <a class="porta" role="listitem" href="${root}pacotes/" data-local="home-pacotes">
+        <strong>Pacotes com preço fechado</strong>
+        <span class="porta-txt">Para apês de até 200 m². Escopo, prazo e revisões publicados, e você contrata online.</span>
+        <span class="porta-pe"><span class="porta-preco">a partir de <b>${brl(minimo)}</b></span><span class="porta-cta" aria-hidden="true">→</span></span>
+      </a>
+      <a class="porta" role="listitem" href="${root}sob-medida/" data-local="home-sob-medida">
+        <strong>Projeto sob medida</strong>
+        <span class="porta-txt">Casa, alto padrão, mais de 200 m² ou um escopo que não cabe em pacote. Conversamos e enviamos uma proposta.</span>
+        <span class="porta-pe"><span class="porta-preco">proposta em ${esc(SITE.sob_medida.prazo_proposta)}</span><span class="porta-cta" aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </div>
 </section>
-
-<section class="section" aria-label="Quem faz"><div class="container">${casalHtml(root)}</div></section>
-
-<section class="section section--bege" aria-label="Depoimentos"><div class="container">${depoHtml(root)}</div></section>
 
 <section class="section" aria-labelledby="faq-t">
   <div class="container">
-    ${secHead(7, "Dúvidas", "Perguntas rápidas", "", { id: "faq-t" })}
+    ${secHead(8, "Dúvidas", "Perguntas frequentes", "", { id: "faq-t" })}
     ${faq(SITE.faq.filter((f) => f.home))}
     <p class="mt-2"><a class="link" href="${root}faq/">Ver todas as dúvidas</a></p>
   </div>
 </section>
-${faixaAgenda(root, { local: "home" })}`;
+${faixaAgenda(root, { local: "home", titulo: "Vamos conversar sobre o seu apê?", texto: "Uma conversa de 20 minutos, sem custo, por vídeo. Você mostra a planta e a gente explica como seria o projeto." })}`;
   gerar(c, {
-    titulo: "Projeto de interiores para apartamento novo em SP | 7arch",
-    desc: `Projeto de interiores e arquitetura para apartamento novo, pronto para executar. Pacotes com preço fechado a partir de ${brl(minimo)}. São Paulo e clientes remotos.`,
-    corpo,
+    titulo: "Arquitetura e interiores para apartamento novo em SP | 7arch",
+    desc: `Projetos de arquitetura e interiores para apartamentos novos em São Paulo desde 2017. Projeto completo, pronto para a empreiteira executar. Pacotes a partir de ${brl(minimo)}.`,
+    corpo, barra: false, headerSobre: true,
     schema: [orgSchema(), faqSchema(SITE.faq.filter((f) => f.home))],
   });
 }
