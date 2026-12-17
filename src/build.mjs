@@ -46,14 +46,14 @@ const divisaoHtml = `<div class="divisao">
 const ancoraHtml = (root) => {
   const p = pac("ape-completo-interiores"), m2 = 90, v = precoPara(p, m2), obra = 400000;
   return `<aside class="ancora" aria-labelledby="anc-t">
-  <h3 id="anc-t">A conta que quase ninguém faz</h3>
+  <h3 id="anc-t">Quanto o projeto pesa no custo total</h3>
   <div class="ancora-barra" role="img" aria-label="Barra: o projeto ocupa ${(v / obra * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% do custo total"><span style="--pct:${(v / obra * 100).toFixed(2)}%"></span></div>
   <div class="ancora-conta">
     <p><span>Obra, marcenaria e móveis de um apê de ${m2} m²</span><strong>${brl(obra)}</strong></p>
     <p><span>${esc(p.nome)} para ${m2} m²</span><strong class="preco-mini">${brl(v)}</strong></p>
     <p class="ancora-total"><span>O projeto representa</span><strong>${(v / obra * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% do total</strong></p>
   </div>
-  <p class="muted">Exemplo ilustrativo. O projeto costuma custar de 1% a 3% do que se gasta na obra e evita o erro de compra e o retrabalho que custam muito mais.</p>
+  <p class="muted">Exemplo ilustrativo. O projeto costuma custar de 1% a 3% do que se gasta na obra e ajuda a evitar compras erradas e retrabalho, que saem bem mais caros.</p>
 </aside>`;
 };
 
@@ -128,7 +128,7 @@ const antesDepoisHtml = (root) => `<div class="ad-grid">
 
 <section class="section" aria-labelledby="pac-t">
   <div class="container">
-    ${secHead(1, "Pacotes", "Escolha por onde começar", "Preço publicado, prazo em dias úteis e número de revisões definido. Sem orçamento surpresa.", { id: "pac-t" })}
+    ${secHead(1, "Pacotes", "Escolha por onde começar", "Preço, prazo em dias úteis e número de revisões publicados antes de você pagar.", { id: "pac-t" })}
     <div class="cards cards--3">${destaque.map((p) => card(p, root, { local: "home" })).join("")}</div>
     <p class="mt-2"><a class="link" href="${root}pacotes/">Ver os ${PAC.pacotes.length} pacotes e a tabela comparativa</a></p>
     ${ancoraHtml(root)}
@@ -412,7 +412,7 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
   const corpo = `
 <section class="page-hero">${planta()}<div class="container"><h1>Como funciona</h1><p class="lead">Você compra o projeto, nós desenhamos tudo e você contrata a obra com quem quiser. Prazos em dias úteis, revisões contadas.</p></div></section>
 <section class="section"><div class="container">${secHead(1, "Etapas", "Do briefing à passagem para a obra", "Prazos do apê completo · Interiores. O pacote com arquitetura soma 15 dias úteis ao executivo.")}${etapasHtml(true)}</div></section>
-<section class="section section--bege"><div class="container">${secHead(2, "Quem faz o quê", "Projeto é com a gente. Obra é com a empreiteira.")}${divisaoHtml}</div></section>
+<section class="section section--bege"><div class="container">${secHead(2, "Quem faz o quê", "A gente faz o projeto, a empreiteira faz a obra")}${divisaoHtml}</div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(3, "NBR 16280", "A norma que o síndico vai pedir")}</div>
   <div class="prosa">
@@ -580,7 +580,7 @@ ${faixaAgenda(root, { local: "de-fora" })}`;
   const c = "empreiteiras/";
   const root = r(c);
   const corpo = `
-<section class="page-hero">${planta()}<div class="container"><h1>Para empreiteiras</h1><p class="lead">Nossos clientes compram o projeto e precisam de quem execute. Indicamos empreiteiras parceiras. Sem comissão, em nenhum dos lados.</p></div></section>
+<section class="page-hero">${planta()}<div class="container"><h1>Para empreiteiras</h1><p class="lead">Nossos clientes compram o projeto e precisam de quem execute a obra. Indicamos empreiteiras parceiras e não cobramos comissão de nenhum dos lados.</p></div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(1, "Parceria", "Como funciona")}
   <ul class="checks"><li>Indicamos até 3 empreiteiras por projeto, conforme região, porte e agenda</li><li>O cliente contrata e paga a empreiteira diretamente</li><li>A 7arch não cobra nem recebe comissão</li><li>Você recebe um projeto completo: marcenaria, paginação, elétrica e lista de materiais</li><li>A ART ou RRT de execução e a responsabilidade técnica da obra são suas</li><li>Fazemos uma reunião de passagem do projeto antes do início</li></ul></div>
@@ -609,11 +609,11 @@ ${faixaAgenda(root, { local: "de-fora" })}`;
   const root = r(c);
   const e = SITE.empresa;
   const corpo = `
-<section class="page-hero">${planta()}<div class="container"><h1>Sobre a 7arch</h1><p class="lead">Um escritório de duas pessoas que decidiu fazer uma coisa só, e bem: projeto para apartamento novo.</p></div></section>
+<section class="page-hero">${planta()}<div class="container"><h1>Sobre a 7arch</h1><p class="lead">Somos um escritório de duas pessoas e fazemos só projeto para apartamento novo.</p></div></section>
 <section class="section"><div class="container">${casalHtml(root, 1)}</div></section>
 <section class="section section--bege"><div class="container grid-2">
-  <div>${secHead(2, "Por que só projeto", "Paramos de fazer obra. De propósito.")}</div>
-  <div class="prosa"><p>Por anos fizemos projeto e obra. Percebemos que a maior parte dos clientes queria mesmo era um projeto bem resolvido, com preço claro, e liberdade para escolher quem executa.</p><p>Hoje vendemos o projeto pronto para executar e indicamos empreiteiras parceiras que conhecemos. Não recebemos comissão de empreiteira, marceneiro ou loja. Nossa única receita é o projeto que você compra.</p></div>
+  <div>${secHead(2, "Por que só projeto", "Paramos de fazer obra por escolha")}</div>
+  <div class="prosa"><p>Por anos fizemos projeto e obra. Percebemos que a maior parte dos clientes queria um projeto bem resolvido, com preço claro, e preferia escolher por conta própria quem executa.</p><p>Hoje vendemos o projeto pronto para executar e indicamos empreiteiras parceiras que conhecemos. Não recebemos comissão de empreiteira, marceneiro ou loja. Nossa única receita é o projeto que você compra.</p></div>
 </div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(3, "Registro", "Responsabilidade técnica")}</div>

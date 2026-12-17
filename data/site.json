@@ -130,7 +130,7 @@
     {
       "slug": "brooklin",
       "nome": "Brooklin",
-      "texto": "No Brooklin, boa parte dos prédios novos tem plantas compactas e varanda gourmet. O projeto certo transforma a varanda no ambiente mais usado da casa.",
+      "texto": "No Brooklin, boa parte dos prédios novos tem plantas compactas e varanda gourmet. Com um bom projeto, a varanda vira o ambiente mais usado da casa.",
       "projetos": []
     },
     {
@@ -144,7 +144,7 @@
     {
       "slug": "jardins",
       "nome": "Jardins",
-      "texto": "Nos Jardins, os novos empreendimentos convivem com prédios clássicos. O desafio é dar personalidade a uma planta padrão sem perder a sobriedade do bairro.",
+      "texto": "Nos Jardins, os novos empreendimentos convivem com prédios clássicos. Aqui o trabalho é dar personalidade a uma planta padrão sem destoar da sobriedade do bairro.",
       "projetos": [
         "ape-ns-jardins",
         "ape-ap-jardim-europa"
@@ -153,7 +153,7 @@
     {
       "slug": "itaim",
       "nome": "Itaim Bibi",
-      "texto": "No Itaim, muitos apartamentos novos são compactos e servem a quem trabalha perto. Cada centímetro de marcenaria conta.",
+      "texto": "No Itaim, muitos apartamentos novos são compactos e servem a quem trabalha perto, então a marcenaria precisa aproveitar cada centímetro.",
       "projetos": [
         "ape-ip-itaim"
       ]
@@ -203,7 +203,7 @@
     },
     {
       "p": "Vocês ganham comissão das empreiteiras ou lojas?",
-      "r": "Não. Nossa única receita é o projeto que você compra. Por isso podemos indicar quem faz sentido para você, e não para nós.",
+      "r": "Não. Nossa única receita é o projeto que você compra. Por isso indicamos quem faz sentido para o seu caso.",
       "home": true
     },
     {
