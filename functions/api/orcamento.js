@@ -103,6 +103,7 @@ export async function onRequestPost({ request, env }) {
 
   const id = String(corpo.id || "").slice(0, 64);
   const pagina = String(corpo.pagina || "").slice(0, 200);
+  const contexto = String(corpo.contexto || "").replace(/\s+/g, " ").slice(0, 400);
   const fotos = Math.max(0, Math.min(50, Number(corpo.fotos) || 0));
   let registrado = ["inicial", "completo"].includes(corpo.registrado) ? corpo.registrado : null;
   const lead = corpo.contato && typeof corpo.contato === "object"
@@ -113,7 +114,7 @@ export async function onRequestPost({ request, env }) {
   // Contato deixado no formulário do começo: vai direto para a Christal, sem passar pelo modelo.
   if (corpo.acao === "contato") {
     if (!telOk) return json({ erro: "contato" }, 400);
-    const ok = await registrar(env, { etapa: "inicial", nome: lead.nome, whatsapp: lead.whatsapp, resumo: "Deixou nome e WhatsApp ao abrir o atendimento do site. O resumo da conversa chega em outro e-mail, se ela continuar." }, { id, pagina, fotos: 0, transcricao: "" });
+    const ok = await registrar(env, { etapa: "inicial", nome: lead.nome, whatsapp: lead.whatsapp, resumo: "Deixou nome e WhatsApp ao abrir o atendimento do site. O resumo da conversa chega em outro e-mail, se ela continuar." }, { id, pagina, contexto, fotos: 0, transcricao: "" });
     return json({ ok });
   }
   const msgs = Array.isArray(corpo.mensagens) ? corpo.mensagens.slice(-MAX_MENSAGENS) : [];
@@ -134,7 +135,8 @@ export async function onRequestPost({ request, env }) {
     : registrado === "inicial"
       ? "\n\nESTADO: o contato inicial já foi enviado à Christal. Não chame a ferramenta com etapa \"inicial\" de novo; use \"completo\" só ao fechar a conversa."
       : "");
-  const mensagens = [{ role: "system", content: PROMPT + estado }];
+  const origemTxt = contexto ? `\n\nORIGEM: a pessoa abriu o atendimento a partir de: ${contexto}. Leve isso em conta desde a primeira resposta, sem repetir o texto ao pé da letra. Se houver preço de referência, trate como referência: o valor final vem na proposta da Christal.` : "";
+  const mensagens = [{ role: "system", content: PROMPT + estado + origemTxt }];
   historico.forEach((m, i) => {
     const ultima = i === historico.length - 1;
     if (ultima && foto) {
@@ -177,7 +179,7 @@ export async function onRequestPost({ request, env }) {
           if (registrado === "completo" || (registrado === "inicial" && etapa === "inicial")) {
             resultado = "já registrado; siga a conversa sem mencionar isso";
           } else {
-            const ok = await registrar(env, args, { id, pagina, fotos, transcricao });
+            const ok = await registrar(env, args, { id, pagina, contexto, fotos, transcricao });
             if (ok) registrado = etapa;
             contato = { nome: String(args.nome || "").slice(0, 80), etapa };
             resultado = ok ? "registrado" : "falhou; continue a conversa normalmente";
@@ -222,7 +224,7 @@ function limpar(t) {
   return t.replace(/\*\*?([^*]+)\*\*?/g, "$1").replace(/^#+\s*/gm, "").replace(/^\s*[-•]\s+/gm, "").replace(/\s+[—–]\s+/g, ", ").replace(/[—–]/g, ", ").trim();
 }
 
-async function registrar(env, args, { id, pagina, fotos, transcricao }) {
+async function registrar(env, args, { id, pagina, contexto, fotos, transcricao }) {
   const campos = {};
   for (const [k, rot] of Object.entries(ROTULOS)) if (args[k]) campos[rot] = String(args[k]).slice(0, 1500);
   const etapa = args.etapa === "completo" ? "completo" : "inicial";
@@ -230,6 +232,7 @@ async function registrar(env, args, { id, pagina, fotos, transcricao }) {
     _subject: `Orçamento pelo site (${etapa}) · ${campos.Nome || "sem nome"}`,
     ...campos,
     "Fotos enviadas na conversa": String(fotos),
+    "De onde veio": contexto || "(abriu sem contexto)",
     "Página": pagina,
     "Conversa nº": id,
     ...(etapa === "completo" ? { Conversa: transcricao.slice(-12000) } : {}),
@@ -248,7 +251,7 @@ async function registrar(env, args, { id, pagina, fotos, transcricao }) {
   if (env.SHEETS_WEBHOOK_URL) envios.push(fetch(env.SHEETS_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ quando: new Date().toISOString(), etapa, ...campos, fotos, pagina, id }),
+    body: JSON.stringify({ quando: new Date().toISOString(), etapa, ...campos, fotos, pagina, contexto, id }),
   }));
   const rs = await Promise.allSettled(envios);
   return rs.some((r) => r.status === "fulfilled" && r.value.ok);

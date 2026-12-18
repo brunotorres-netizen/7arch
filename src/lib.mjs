@@ -62,7 +62,8 @@ export function agendar(root, { cls = "btn btn--ghost", txt = "Agendar uma conve
   return `<a class="${cls}" href="${esc(url)}"${ext} data-track="agendar_click" data-local="${esc(local)}">${esc(txt)}</a>`;
 }
 /* Pedido de orçamento: abre o atendimento do site (sem JS, vai para a página /orcamento/) */
-export const orc = (root, { cls = "btn btn--cta", txt = "Solicitar orçamento", local = "" } = {}) => `<a class="${cls}" href="${root}orcamento/" data-orcamento data-local="${esc(local)}">${esc(txt)}</a>`;
+/* contexto: de onde a pessoa veio (vai para a assistente e para o e-mail do lead); assunto: como a assistente se refere a isso; pacote: slug, para somar metragem e preço de referência */
+export const orc = (root, { cls = "btn btn--cta", txt = "Solicitar orçamento", local = "", contexto = "", assunto = "", pacote = "" } = {}) => `<a class="${cls}" href="${root}orcamento/" data-orcamento data-local="${esc(local)}"${contexto ? ` data-contexto="${esc(contexto)}"` : ""}${assunto ? ` data-assunto="${esc(assunto)}"` : ""}${pacote ? ` data-pacote="${esc(pacote)}"` : ""}>${esc(txt)}</a>`;
 export const checkoutHref = (root, p, m2 = C.m2_padrao) => `${root}checkout/?p=${p.slug}${p.preco.tipo === "faixa_m2" ? "&m2=" + m2 : ""}`;
 
 /* ---------- Componentes ---------- */
@@ -85,12 +86,12 @@ export function card(p, root, { m2Dinamico = false, itens = 4, local = "card" } 
   <div class="preco">
     <span class="preco-de">${de}</span>
     <span class="preco-valor"${faixa ? ` data-preco="${p.slug}"` : ""}>${brl(valor)}</span>
-    <span class="preco-nota">${p.preco.tipo === "por_unidade" ? `por ${p.preco.unidade} · ` : ""}${p.m2_max ? `até ${p.m2_max} m² · ` : ""}${pagamentoTxt(p)} · Pix com 5% off</span>
+    <span class="preco-nota">${p.preco.tipo === "por_unidade" ? `por ${p.preco.unidade} · ` : ""}${p.m2_max ? `até ${p.m2_max} m² · ` : ""}preço de referência</span>
   </div>
   <dl class="fatos"><div><dt>Prazo</dt><dd>${p.prazo_dias} dias úteis</dd></div><div><dt>Revisões</dt><dd>${p.revisoes || "—"}${p.revisoes ? ` <span class="muted">(${esc(p.revisoes_texto)})</span>` : ""}</dd></div></dl>
   <ul class="checks">${p.entregaveis.slice(0, itens).map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
   <div class="card-acoes">
-    <a class="btn btn--cta" href="${checkoutHref(root, p)}" data-checkout data-pacote="${p.slug}" data-local="${local}">Contratar · ${p.pagamento === "sinal" ? "pagar sinal" : "pagar agora"}</a>
+    ${orc(root, { local, contexto: `Pacote ${p.nome}`, assunto: `o pacote ${p.nome}`, pacote: p.slug })}
     <div class="card-links"><a class="link" href="${root}pacotes/${p.slug}/">Ver tudo que inclui</a><a class="link" href="${root}calcular/?p=${p.slug}">Simular</a></div>
   </div>
 </article>`;
@@ -122,11 +123,10 @@ export function faixaAgenda(root, { pacote = false, titulo = pacote ? "Ainda em 
 }
 
 export function projCard(pr, root) {
-  const p = pac(pr.pacote);
   return `<article class="proj">
   <div class="proj-img">${img(pr.capa, `${pr.nome}, ${pr.bairro}`, { root, sizes: "(min-width: 1080px) 380px, (min-width: 700px) 50vw, 100vw" })}</div>
   <h3><a href="${root}projetos/${pr.slug}/">${esc(pr.nome)} · ${esc(pr.bairro)}</a></h3>
-  <p class="proj-meta"><span>${pr.m2} m²</span><span>${esc(p.nome)}</span></p>
+  <p class="proj-meta"><span>${pr.m2} m²</span></p>
 </article>`;
 }
 

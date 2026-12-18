@@ -117,14 +117,14 @@
       document.getElementById("resumo-total").textContent = !itens.length ? "—" : t.consulta ? "Sob consulta" : brl.format(t.total);
       var nota = document.getElementById("resumo-nota");
       nota.textContent = !itens.length || t.consulta ? !itens.length ? "Escolha o tipo de projeto." : "Acima de " + C.m2_max + " m² fazemos projeto sob medida, com proposta." :
-        "No Pix: " + brl.format(t.total * (1 - C.desconto_pix)) + ". " + (p.pagamento === "sinal" ? "Você paga agora o sinal de 30% (" + brl.format(t.agora) + ")." : "Pagamento integral na contratação.") + " Prazo: " + p.prazo_texto + ".";
+        "Valor de referência. Prazo: " + p.prazo_texto + ". A 7arch confirma tudo na proposta.";
       var sm = document.getElementById("calc-sob-medida");
       if (sm) sm.hidden = !t.consulta;
       var ir = document.getElementById("calc-checkout");
       if (foraLimite) nota.textContent = "O " + p.nome + " é para até " + p.m2_max + " m². Para " + st.m2 + " m², escolha o Apto completo · Interiores.";
       var pronto = itens.length && !t.consulta && !foraLimite && passo === 4;
       ir.setAttribute("aria-disabled", String(!pronto));
-      ir.href = pronto ? checkoutURL(st) : "#";
+      ir.setAttribute("data-contexto", pronto ? "Calculadora do site. " + resumoTexto(st, itens, t).replace("Olá! Montei meu projeto no site da 7arch:\n", "").replace(/\n/g, " · ") : "Calculadora do site");
       ir.setAttribute("data-pacote", st.p);
       var wa = document.getElementById("calc-wa");
       if (wa) wa.href = P.waLink(resumoTexto(st, itens, t));

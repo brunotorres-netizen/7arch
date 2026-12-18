@@ -9,7 +9,38 @@
   var WA = "5511933830735";
   var MAX_LADO = 1280;
   var ABERTURA = "Olá, que bom ter você aqui. Sou a assistente da Seven Arch: vou entender o que você imagina para o seu projeto e deixar tudo pronto para a Christal dar sequência pessoalmente.\n\nPara começar, como posso te chamar e qual o seu WhatsApp?";
-  function pergunta(nome) { return "Obrigada, " + nome + ". Agora me conte um pouco sobre o seu projeto: é um apto, uma casa? O que você imagina para ele?"; }
+  function pergunta(nome) {
+    if (st.assunto) return "Obrigada, " + nome + ". Vi que você estava vendo " + st.assunto + ". Me conte um pouco sobre o seu projeto: é um apto, uma casa? O que você imagina para ele?";
+    return "Obrigada, " + nome + ". Agora me conte um pouco sobre o seu projeto: é um apto, uma casa? O que você imagina para ele?";
+  }
+  /* De onde a pessoa abriu o atendimento: texto do link, pacote com metragem e preço de referência na tela */
+  function contextoDe(a) {
+    if (!a) return null;
+    var partes = [];
+    var c = a.getAttribute("data-contexto");
+    if (c) partes.push(c);
+    var slug = a.getAttribute("data-pacote");
+    if (slug) {
+      var box = a.closest(".compra, .card") || document;
+      var m2 = box.querySelector(".m2 output") || document.querySelector("[data-m2] output");
+      var qtd = box.querySelector("[data-qtd] output") || document.querySelector("[data-qtd] output");
+      var preco = box.querySelector('[data-preco="' + slug + '"]') || box.querySelector(".preco-valor");
+      var faixa = box.querySelector("[data-preco]") || document.querySelector('[data-preco="' + slug + '"]');
+      if (m2 && faixa && faixa.hasAttribute("data-preco")) partes.push(m2.textContent.trim());
+      if (qtd) partes.push(qtd.textContent.trim() + " ambiente(s)");
+      if (preco) partes.push("preço de referência " + preco.textContent.trim());
+    }
+    var titulo = document.querySelector("h1");
+    partes.push("página " + location.pathname + (titulo ? " (" + titulo.textContent.trim().replace(/\s+/g, " ") + ")" : ""));
+    return { texto: partes.join(" · ").slice(0, 400), assunto: a.getAttribute("data-assunto") || "" };
+  }
+  function usarContexto(a) {
+    var c = contextoDe(a);
+    if (!c) return;
+    st.contexto = c.texto;
+    if (c.assunto) st.assunto = c.assunto;
+    salvar();
+  }
   var SUGESTOES = ["Apto recém-entregue", "Apto na planta", "Casa ou cobertura", "Prefiro que a Christal me ligue"];
 
   var st = carregar();
@@ -181,7 +212,7 @@
       st.lead = { nome: n, whatsapp: t };
       var primeiro = n.split(" ")[0];
       track("generate_lead", { local: "orcamento-chat" });
-      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "contato", id: st.id, pagina: location.pathname, contato: st.lead }) })
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acao: "contato", id: st.id, pagina: location.pathname, contexto: st.contexto || "", contato: st.lead }) })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) { if (d.ok) st.contato = { nome: n, etapa: "inicial" }; })
         .catch(function () {})
@@ -290,6 +321,7 @@
     var corpo = {
       id: st.id,
       pagina: location.pathname,
+      contexto: st.contexto || "",
       fotos: st.fotos,
       registrado: st.contato ? st.contato.etapa : null,
       contato: st.lead,
@@ -366,6 +398,8 @@
     var a = e.target.closest && e.target.closest("[data-orcamento]");
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault();
+    if (a.getAttribute("aria-disabled") === "true") return;
+    usarContexto(a);
     var menu = document.getElementById("mobile-nav");
     if (menu && !menu.hidden) { var mb = document.querySelector("[aria-controls='mobile-nav']"); if (mb) mb.click(); }
     if (inline) { (st.lead ? ui.campo : ui.lista.querySelector("#orc-l-nome")).focus(); ui.raiz.scrollIntoView({ block: "center" }); return; }

@@ -198,7 +198,6 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
     <tr><th scope="row">Preço</th>${cols.map((p) => `<td class="td-preco"${p.preco.tipo === "faixa_m2" ? ` data-preco="${p.slug}"` : ""}>${brl(precoPara(p))}</td>`).join("")}</tr>
     <tr><th scope="row">Prazo</th>${cols.map((p) => `<td>${p.prazo_dias} dias úteis</td>`).join("")}</tr>
     <tr><th scope="row">Revisões</th>${cols.map((p) => `<td>${p.revisoes || "—"}</td>`).join("")}</tr>
-    <tr><th scope="row">Pagamento</th>${cols.map((p) => `<td>${pagamentoTxt(p)}</td>`).join("")}</tr>
     ${linhas.map((l, i) => `<tr${i >= PAC.comparativo.visiveis ? ' class="extra"' : ""}><th scope="row">${esc(l.item)}</th>${cols.map((p) => (l.em.includes(p.slug) ? '<td class="sim">Sim</td>' : '<td class="nao"><span aria-hidden="true">—</span><span class="sr-only">Não</span></td>')).join("")}</tr>`).join("")}
   </tbody>
 </table></div>
@@ -208,7 +207,7 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
 <section class="page-hero">${planta()}
   <div class="container">
     <h1>Pacotes e preços</h1>
-    <p class="lead">Preços do projeto completo, pronto para executar. Pix com 5% de desconto e cartão em até ${C.parcelas_cartao}x.</p>
+    <p class="lead">Preços de referência do projeto completo, pronto para executar. Solicite o orçamento e a 7arch entra em contato para confirmar escopo, prazo e valor.</p>
   </div>
 </section>
 <section class="section" id="lista" aria-labelledby="l-t">
@@ -253,15 +252,15 @@ for (const p of PAC.pacotes) {
   const relacionados = SITE.projetos.filter((x) => x.pacote === p.slug).slice(0, 3);
   const inclusos = (p.inclui_addons || []).map(pac);
   const extras = addons.filter((a) => a.slug !== p.slug && !(p.inclui_addons || []).includes(a.slug));
-  const faqs = SITE.faq.filter((f) => ["Vocês acompanham a obra?", "Como funciona o pagamento?", "Posso desistir depois de pagar?", "Quantas revisões estão incluídas?"].includes(f.p));
+  const faqs = SITE.faq.filter((f) => ["Vocês acompanham a obra?", "Como funciona o pagamento?", "Quantas revisões estão incluídas?"].includes(f.p));
 
-  const compra = `<aside class="compra" aria-label="Contratar ${esc(p.nome)}">
+  const compra = `<aside class="compra" aria-label="Orçamento do ${esc(p.nome)}">
   ${faixa ? `<div class="m2" data-m2=".compra"><label for="m2-p">Metragem do apartamento</label><div class="m2-linha"><input type="range" id="m2-p" min="${C.m2_min}" max="${C.m2_max}" step="5" value="${C.m2_padrao}"><output for="m2-p">${C.m2_padrao} m²</output></div></div>` : ""}
   ${unid ? `<div class="qtd" data-qtd="${p.slug}"><span>Ambientes</span><button type="button" data-d="-1" aria-label="Menos um ambiente">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Mais um ambiente">+</button></div>` : ""}
   <div class="preco"><span class="preco-de">${faixa ? "para o seu apto" : unid ? "total" : "preço fechado"}</span><span class="preco-valor" data-preco="${p.slug}">${brl(precoPara(p))}</span><span class="preco-nota">${esc(notaPreco(p))}</span></div>
-  <p class="pix">No Pix: <strong data-pix="${p.slug}">${brl(precoPara(p) * (1 - C.desconto_pix))}</strong> · ou em até ${C.parcelas_cartao}x no cartão</p>
-  <dl class="fatos"><div><dt>Prazo</dt><dd>${esc(p.prazo_texto)}</dd></div><div><dt>Revisões</dt><dd>${esc(p.revisoes_texto)}</dd></div><div><dt>Pagamento</dt><dd>${p.pagamento === "sinal" ? "Sinal de 30%" : "100% na contratação"}</dd></div></dl>
-  <a class="btn btn--cta btn--bloco" href="${checkoutHref(root, p)}" data-checkout data-pacote="${p.slug}" data-local="pacote">Contratar agora</a>
+  <p class="pix">Preço de referência. A 7arch entra em contato para confirmar escopo, prazo e valor.</p>
+  <dl class="fatos"><div><dt>Prazo</dt><dd>${esc(p.prazo_texto)}</dd></div><div><dt>Revisões</dt><dd>${esc(p.revisoes_texto)}</dd></div></dl>
+  ${orc(root, { cls: "btn btn--cta btn--bloco", local: "pacote", contexto: `Pacote ${p.nome}`, assunto: `o pacote ${p.nome}`, pacote: p.slug })}
   ${p.categoria !== "addon" ? `<a class="btn btn--ghost btn--bloco" href="${root}calcular/?p=${p.slug}" data-local="pacote">Somar complementos</a>` : ""}
   ${agendar(root, { cls: "link center", txt: "Prefiro conversar antes", local: "pacote" })}
 </aside>`;
@@ -339,7 +338,7 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug, pacote: true })}`;
       </fieldset>
       <div class="passo" hidden>
         <h2>Seu projeto</h2>
-        <p>Confira o resumo ao lado. Na próxima tela você vê o escopo completo, a política de 7 dias e escolhe a forma de pagamento.</p>
+        <p>Confira o resumo ao lado. Os valores são de referência: solicite o orçamento e a 7arch entra em contato para confirmar escopo, prazo e valor.</p>
         <div class="btn-row mt-2"><button type="button" class="btn btn--ghost" data-ir="3">Voltar</button>${agendar(root, { cls: "btn btn--ghost", txt: "Agendar conversa", local: "calcular" })}<a class="btn" id="calc-wa" href="${wa()}" target="_blank" rel="noopener" data-local="calcular">Enviar pelo WhatsApp</a></div>
         <div class="bloco mt-2">
           <h3>Quer receber este orçamento por e-mail?</h3>
@@ -360,7 +359,7 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug, pacote: true })}`;
       <div class="resumo-total"><span>Total do projeto</span><strong id="resumo-total">—</strong></div>
       <small id="resumo-nota"></small>
       <a class="btn btn--ghost btn--bloco" id="calc-sob-medida" href="${root}sob-medida/" hidden data-local="calcular">Ir para o projeto sob medida</a>
-      <a class="btn btn--cta btn--bloco" id="calc-checkout" href="#" aria-disabled="true" data-local="calcular">Revisar e contratar</a>
+      <a class="btn btn--cta btn--bloco" id="calc-checkout" href="${root}orcamento/" data-orcamento aria-disabled="true" data-local="calcular" data-assunto="o resumo da calculadora">Solicitar orçamento</a>
     </aside>
   </div>
 </section>`;
@@ -405,7 +404,7 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug, pacote: true })}`;
     </div>
   </div>
 </section>`;
-  gerar(c, { titulo: "Revisar contratação | 7arch", desc: "Resumo do pacote antes do pagamento.", corpo, crumbs: [["pacotes/", "Pacotes"], [c, "Revisar"]], dadosPacotes: true, scripts: ["calc.js"], noindex: true, barra: false });
+  if (false) gerar(c, { titulo: "Revisar contratação | 7arch", desc: "Resumo do pacote antes do pagamento.", corpo, crumbs: [["pacotes/", "Pacotes"], [c, "Revisar"]], dadosPacotes: true, scripts: ["calc.js"], noindex: true, barra: false });
 }
 
 /* ================= COMO FUNCIONA ================= */
@@ -444,14 +443,14 @@ for (const pr of SITE.projetos) {
   const p = pac(pr.pacote);
   const corpo = `
 <section class="page-hero"><div class="container"><h1>${esc(pr.nome)} · ${esc(pr.bairro)}</h1><p class="lead">${esc(pr.texto)}</p>
-<dl class="ficha"><div><dt>Bairro</dt><dd>${esc(pr.bairro)}</dd></div><div><dt>Metragem</dt><dd>${pr.m2} m²</dd></div><div><dt>Pacote equivalente</dt><dd><a class="link" href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></dd></div></dl>
-<div class="btn-row">${orc(root, { txt: "Quero um projeto assim", local: "projeto" })}${agendar(root, { local: "projeto" })}</div></div></section>
+<dl class="ficha"><div><dt>Bairro</dt><dd>${esc(pr.bairro)}</dd></div><div><dt>Metragem</dt><dd>${pr.m2} m²</dd></div></dl>
+<div class="btn-row">${orc(root, { txt: "Quero um projeto assim", local: "projeto", contexto: `Projeto ${pr.nome} · ${pr.bairro} · ${pr.m2} m² (${SITE.url}/projetos/${pr.slug}/)`, assunto: `o projeto ${pr.nome}, ${pr.bairro === "São Paulo" ? "em São Paulo" : `no bairro ${pr.bairro}`}` })}${agendar(root, { local: "projeto" })}</div></div></section>
 <section class="section"><div class="container">
   <div class="galeria">${pr.fotos.map((f, i) => img(f, `${pr.nome}, ${pr.bairro}: foto ${i + 1}`, { root, sizes: i === 0 ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 900px) 600px, 100vw" })).join("")}</div>
   ${AD_PROJ[pr.video] ? `<div class="mt-2" style="max-width:${AD_PROJ[pr.video] === "ad-ns" ? 520 : 720}px">${slider(`${AD_PROJ[pr.video]}-antes`, `${AD_PROJ[pr.video]}-depois`, "Arraste para comparar o antes e o depois.", root)}</div>` : pr.video ? `<div class="videos-ad mt-2" style="max-width:520px"><figure><video controls playsinline preload="none" poster="${root}assets/img/${pr.video.startsWith("antes-depois-jm") ? "jm-poster-480" : pr.video.startsWith("antes-depois-ns") ? "ns-poster-480" : "dorm-poster-480"}.webp" width="480" height="853"><source src="${root}images/${pr.video}" type="video/mp4"></video><figcaption>Vídeo do projeto</figcaption></figure></div>` : ""}
 </div></section>
 ${faixaAgenda(root, { local: "projeto" })}`;
-  gerar(c, { titulo: `${pr.nome}, ${pr.bairro}, ${pr.m2} m² | 7arch`, desc: `${pr.texto} Projeto equivalente: ${p.nome}.`, corpo, crumbs: [["projetos/", "Projetos"], [c, `${pr.nome} · ${pr.bairro}`]], ogImg: `assets/img/${pr.capa}-960.webp` });
+  gerar(c, { titulo: `${pr.nome}, ${pr.bairro}, ${pr.m2} m² | 7arch`, desc: pr.texto, corpo, crumbs: [["projetos/", "Projetos"], [c, `${pr.nome} · ${pr.bairro}`]], ogImg: `assets/img/${pr.capa}-960.webp` });
 }
 
 /* ================= BAIRROS ================= */
@@ -585,7 +584,7 @@ ${faixaAgenda(root, { titulo: "Prefere falar agora?", texto: "Solicite um orçam
 <li class="etapa"><span class="etapa-num">01</span><h3>Conversa por vídeo</h3><p>No horário que funciona no seu fuso. Gravamos para você rever.</p></li>
 <li class="etapa"><span class="etapa-num">02</span><h3>Medição</h3><p>Vamos ao apto com a chave que você deixar na portaria ou com um familiar. Se não der, usamos a planta da construtora.</p></li>
 <li class="etapa"><span class="etapa-num">03</span><h3>Aprovação online</h3><p>Layout e 3D por link. Comentários por mensagem, sem precisar marcar reunião a cada ajuste.</p></li>
-<li class="etapa"><span class="etapa-num">04</span><h3>Pagamento</h3><p>Pix ou cartão, inclusive cartão internacional pelo link de pagamento.</p></li>
+<li class="etapa"><span class="etapa-num">04</span><h3>Proposta</h3><p>A Christal confirma escopo, prazo e valor e combina o pagamento com você.</p></li>
 <li class="etapa"><span class="etapa-num">05</span><h3>Obra sem você</h3><p>Se quiser, acompanhamos a obra e mandamos relatórios com fotos.</p></li>
 </ol></div></section>
 <section class="section section--bege"><div class="container">${secHead(2, "Fuso", "Respondemos em horário de Brasília")}<p class="lead">Atendimento de segunda a sexta, das 9h às 18h (BRT). Reuniões fora desse horário podem ser agendadas para clientes na Europa, EUA e Ásia.</p></div></section>
@@ -655,21 +654,21 @@ const e = SITE.empresa;
 const fornecedor = pendente(e.razao_social) || pendente(e.cnpj) ? "7arch Arquitetura e Interiores (\"7arch\")" : `${esc(e.razao_social)}, CNPJ ${esc(e.cnpj)}${pendente(e.endereco) ? "" : `, com sede em ${esc(e.endereco)}`} ("7arch")`;
 const legais = {
   "termos/": ["Termos de contratação", "Condições para contratar pacotes de projeto da 7arch pelo site.", `
-<p>Estes termos valem para a contratação de pacotes de projeto pelo site, oferecidos por ${fornecedor}. Ao marcar o aceite antes do pagamento, você concorda com eles.</p>
-<h2>1. O que você contrata</h2><p>Você contrata um projeto de arquitetura e/ou interiores, com o escopo, o prazo e o número de revisões publicados na página do pacote e no resumo antes do pagamento. Os preços valem para a metragem informada; se a metragem real for de outra faixa, o valor é ajustado e você pode desistir com reembolso integral.</p>
+<p>Estes termos valem para a contratação de pacotes de projeto pelo site, oferecidos por ${fornecedor}. Ao aceitar a proposta da 7arch, você concorda com eles.</p>
+<h2>1. O que você contrata</h2><p>Você contrata um projeto de arquitetura e/ou interiores, com o escopo, o prazo e o número de revisões combinados na proposta. Os preços publicados no site são de referência; o valor final vem na proposta, conforme a metragem e o escopo do seu imóvel.</p>
 <h2>2. O que não está incluído</h2><p>Este contrato cobre o projeto. A execução, quando houver, é contratada à parte com quem você escolher, que responde tecnicamente por ela e emite a ART ou RRT de execução. O acompanhamento de obra, quando contratado, são visitas para conferir se a obra segue o projeto e esclarecer dúvidas, sem gerenciamento nem fiscalização contínua. Também não estão incluídos: compra de materiais e móveis, taxas do condomínio e da prefeitura e revisões além das previstas.</p>
 <h2>3. Prazos</h2><p>Os prazos são contados em dias úteis a partir do briefing e ficam suspensos enquanto aguardamos aprovações, informações ou arquivos seus.</p>
 <h2>4. Revisões</h2><p>Cada pacote tem um número fixo de revisões. Revisões extras são orçadas à parte, antes de serem feitas.</p>
-<h2>5. Pagamento</h2><p>Pacotes de entrada e complementos: 100% na contratação. Pacotes de apto completo: ${esc(C.condicoes_sinal.toLowerCase())} Pix com 5% de desconto; cartão em até ${C.parcelas_cartao}x pelo provedor de pagamento.</p>
-<h2>6. Início e desistência</h2><p>Ao marcar o aceite, você pede expressamente que o trabalho comece logo após o pagamento, e o briefing pode ser agendado a partir do dia útil seguinte. Você pode desistir em até 7 dias corridos após a contratação (art. 49 do CDC). Como o projeto é um serviço intelectual feito sob medida, o valor devolvido desconta a parte já executada a seu pedido, nos percentuais da <a class="link" href="../cancelamento/">política de cancelamento</a>. Depois do 7º dia, valem as regras de cancelamento da mesma política.</p>
+<h2>5. Pagamento</h2><p>As condições e a forma de pagamento são combinadas na proposta.</p>
+<h2>6. Início e desistência</h2><p>Ao aceitar a proposta, você pede expressamente que o trabalho comece logo após o pagamento, e o briefing pode ser agendado a partir do dia útil seguinte. Você pode desistir em até 7 dias corridos após a contratação (art. 49 do CDC). Como o projeto é um serviço intelectual feito sob medida, o valor devolvido desconta a parte já executada a seu pedido, nos percentuais da <a class="link" href="../cancelamento/">política de cancelamento</a>. Depois do 7º dia, valem as regras de cancelamento da mesma política.</p>
 <h2>7. Indicação de profissionais</h2><p>As indicações são sugestões. A 7arch não responde pelos serviços, preços ou prazos dos profissionais indicados.</p>
 <h2>8. Direitos autorais</h2><p>O projeto é obra intelectual da 7arch (Lei 9.610/98). Você pode usá-lo para executar o seu imóvel, sem reproduzi-lo em outros imóveis.</p>
 <h2>9. Foro</h2><p>Fica eleito o foro do domicílio do consumidor.</p>`],
   "privacidade/": ["Política de privacidade", "Como a 7arch trata seus dados pessoais, conforme a LGPD.", `
 <p>Esta política explica como ${fornecedor} trata seus dados pessoais, conforme a Lei 13.709/2018 (LGPD).</p>
-<h2>Quais dados coletamos</h2><ul><li>Os que você envia em formulários e pelo WhatsApp: nome, e-mail, telefone, endereço do imóvel, plantas e fotos.</li><li>Dados de pagamento, tratados diretamente pelo provedor de pagamento. Não armazenamos dados de cartão.</li><li>Dados de navegação, apenas se você aceitar os cookies de medição (Google Analytics e Meta Pixel).</li></ul>
+<h2>Quais dados coletamos</h2><ul><li>Os que você envia em formulários e pelo WhatsApp: nome, e-mail, telefone, endereço do imóvel, plantas e fotos.</li><li>Dados de navegação, apenas se você aceitar os cookies de medição (Google Analytics e Meta Pixel).</li></ul>
 <h2>Para que usamos</h2><ul><li>Responder seu contato e enviar orçamentos.</li><li>Executar o contrato de projeto.</li><li>Cumprir obrigações legais e fiscais.</li><li>Medir o desempenho do site e de anúncios, com seu consentimento.</li></ul>
-<h2>Com quem compartilhamos</h2><p>Provedor de formulários (Formspree), provedor de pagamento, ferramentas de medição (se aceitas) provedor de inteligência artificial do atendimento do site (OpenRouter) e, com sua autorização, os profissionais que você escolher receber como indicação.</p>
+<h2>Com quem compartilhamos</h2><p>Provedor de formulários (Formspree), ferramentas de medição (se aceitas), provedor de inteligência artificial do atendimento do site (OpenRouter) e, com sua autorização, os profissionais que você escolher receber como indicação.</p>
 <h2>Seus direitos</h2><p>Você pode pedir acesso, correção, exclusão ou portabilidade dos seus dados e revogar o consentimento a qualquer momento pelo e-mail <a class="link" href="mailto:${SITE.contato.email}">${SITE.contato.email}</a>.</p>
 <h2>Cookies</h2><p>Só carregamos cookies de medição depois do seu aceite no aviso do site. Para mudar a escolha, limpe os dados do site no seu navegador.</p>`],
   "cancelamento/": ["Cancelamento e reembolso", "Política de desistência em 7 dias e cancelamento dos pacotes da 7arch.", `

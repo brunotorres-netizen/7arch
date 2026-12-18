@@ -1,2 +1,4 @@
 /pacotes/plantao-de-obra/ /pacotes/acompanhamento-de-obra/ 301
 /functions/* / 301
+/checkout/ /orcamento/ 302
+/checkout/* /orcamento/ 302
