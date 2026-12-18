@@ -87,7 +87,10 @@ const depoHtml = (root) => `<div class="depo">
 const AD_PROJ = { "antes-depois-jm.mp4": "ad-jm", "antes-depois-ns.mp4": "ad-ns" };
 const antesDepoisHtml = (root) => `<div class="ad-grid">
   <div>${slider("ad-jm-antes", "ad-jm-depois", "Apto J+M, Moema. Arraste para comparar.", root, "projetos/ape-jm-moema/")}</div>
-  <div>${slider("ad-ns-antes", "ad-ns-depois", "Apto N+S, Jardins. Arraste para comparar.", root, "projetos/ape-ns-jardins/")}</div>
+  <div class="videos-ad">
+    ${slider("ad-jm2-antes", "ad-jm2-depois", "Apto J+M · Moema · 140 m²", root, "projetos/ape-jm-moema/")}
+    ${slider("ad-ns-antes", "ad-ns-depois", "Apto N+S · Jardins · 120 m²", root, "projetos/ape-ns-jardins/")}
+  </div>
 </div>`;
 
 /* ================= HOME ================= */
@@ -446,7 +449,7 @@ for (const pr of SITE.projetos) {
 <div class="btn-row"><a class="btn btn--cta" href="${checkoutHref(root, p, pr.m2)}" data-checkout data-pacote="${p.slug}" data-local="projeto">Quero um projeto assim</a>${agendar(root, { local: "projeto" })}</div></div></section>
 <section class="section"><div class="container">
   <div class="galeria">${pr.fotos.map((f, i) => img(f, `${pr.nome}, ${pr.bairro}: foto ${i + 1}`, { root, sizes: i === 0 ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 900px) 600px, 100vw" })).join("")}</div>
-  ${AD_PROJ[pr.video] ? `<div class="mt-2" style="max-width:720px">${slider(`${AD_PROJ[pr.video]}-antes`, `${AD_PROJ[pr.video]}-depois`, "Arraste para comparar o antes e o depois.", root)}</div>` : pr.video ? `<div class="videos-ad mt-2" style="max-width:520px"><figure><video controls playsinline preload="none" poster="${root}assets/img/${pr.video.startsWith("antes-depois-jm") ? "jm-poster-480" : pr.video.startsWith("antes-depois-ns") ? "ns-poster-480" : "dorm-poster-480"}.webp" width="480" height="853"><source src="${root}images/${pr.video}" type="video/mp4"></video><figcaption>Vídeo do projeto</figcaption></figure></div>` : ""}
+  ${AD_PROJ[pr.video] ? `<div class="mt-2" style="max-width:${AD_PROJ[pr.video] === "ad-ns" ? 520 : 720}px">${slider(`${AD_PROJ[pr.video]}-antes`, `${AD_PROJ[pr.video]}-depois`, "Arraste para comparar o antes e o depois.", root)}</div>` : pr.video ? `<div class="videos-ad mt-2" style="max-width:520px"><figure><video controls playsinline preload="none" poster="${root}assets/img/${pr.video.startsWith("antes-depois-jm") ? "jm-poster-480" : pr.video.startsWith("antes-depois-ns") ? "ns-poster-480" : "dorm-poster-480"}.webp" width="480" height="853"><source src="${root}images/${pr.video}" type="video/mp4"></video><figcaption>Vídeo do projeto</figcaption></figure></div>` : ""}
   <p class="muted mt-2"><small>Valor do projeto pelos preços atuais do pacote equivalente. Marcenaria e mobiliário não estão incluídos.</small></p>
 </div></section>
 ${faixaAgenda(root, { local: "projeto" })}`;

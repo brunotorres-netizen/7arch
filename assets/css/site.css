@@ -289,7 +289,7 @@ p { text-wrap: pretty; }
 
 /* Antes e depois */
 .ad-grid { display: grid; gap: 1.5rem; }
-@media (min-width: 900px) { .ad-grid { grid-template-columns: 1fr 1fr; align-items: end; } }
+@media (min-width: 900px) { .ad-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
 .ad { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--areia); --pos: 50%; touch-action: pan-y; }
 .ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ad .ad-depois { clip-path: inset(0 0 0 var(--pos)); }
@@ -302,6 +302,11 @@ p { text-wrap: pretty; }
 .ad-rotulo--antes { left: .8rem; }
 .ad-rotulo--depois { right: .8rem; }
 .ad-legenda { margin-top: .6rem; font-size: .92rem; color: var(--texto-suave); }
+.videos-ad .ad { aspect-ratio: 9 / 16 !important; }
+.videos-ad .ad-handle { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.videos-ad .ad-handle svg { width: 17px; }
+.videos-ad .ad-rotulo { top: .5rem; font-size: .7rem; padding: .15rem .45rem; }
+.videos-ad .ad-legenda { margin-top: .4rem; font-size: .85rem; }
 .videos-ad { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
 .videos-ad figure { display: grid; gap: .4rem; font-size: .88rem; color: var(--texto-suave); }
 .videos-ad video { border-radius: var(--radius); aspect-ratio: 9 / 16; object-fit: cover; background: var(--areia); width: 100%; }

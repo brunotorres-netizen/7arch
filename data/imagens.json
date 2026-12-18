@@ -300,34 +300,48 @@
     {
       "file": "ad-ns-antes-480.webp",
       "w": 480,
-      "h": 462
+      "h": 600
     },
     {
       "file": "ad-ns-antes-960.webp",
       "w": 960,
-      "h": 922
-    },
-    {
-      "file": "ad-ns-antes-1280.webp",
-      "w": 1280,
-      "h": 1230
+      "h": 1200
     }
   ],
   "ad-ns-depois": [
     {
       "file": "ad-ns-depois-480.webp",
       "w": 480,
-      "h": 462
+      "h": 600
     },
     {
       "file": "ad-ns-depois-960.webp",
       "w": 960,
-      "h": 922
+      "h": 1200
+    }
+  ],
+  "ad-jm2-antes": [
+    {
+      "file": "ad-jm2-antes-480.webp",
+      "w": 480,
+      "h": 600
     },
     {
-      "file": "ad-ns-depois-1280.webp",
-      "w": 1280,
-      "h": 1230
+      "file": "ad-jm2-antes-960.webp",
+      "w": 960,
+      "h": 1200
+    }
+  ],
+  "ad-jm2-depois": [
+    {
+      "file": "ad-jm2-depois-480.webp",
+      "w": 480,
+      "h": 600
+    },
+    {
+      "file": "ad-jm2-depois-960.webp",
+      "w": 960,
+      "h": 1200
     }
   ]
 }
