@@ -126,7 +126,7 @@ export function projCard(pr, root) {
   return `<article class="proj">
   <div class="proj-img">${img(pr.capa, `${pr.nome}, ${pr.bairro}`, { root, sizes: "(min-width: 1080px) 380px, (min-width: 700px) 50vw, 100vw" })}</div>
   <h3><a href="${root}projetos/${pr.slug}/">${esc(pr.nome)} · ${esc(pr.bairro)}</a></h3>
-  <p class="proj-meta"><span>${pr.m2} m²</span><span>${esc(p.nome)}</span><span class="preco-mini">projeto hoje: ${brl(precoPara(p, pr.m2))}</span></p>
+  <p class="proj-meta"><span>${pr.m2} m²</span><span>${esc(p.nome)}</span></p>
 </article>`;
 }
 

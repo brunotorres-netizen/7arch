@@ -433,9 +433,8 @@ ${faixaAgenda(root, { local: "como-funciona" })}`;
   const c = "projetos/";
   const root = r(c);
   const corpo = `
-<section class="page-hero">${planta()}<div class="container"><h1>Projetos</h1><p class="lead">Apartamentos novos em São Paulo. Para cada um, mostramos o pacote equivalente hoje e quanto custaria o projeto.</p></div></section>
-<section class="section"><div class="container"><div class="projetos projetos--3">${SITE.projetos.map((p) => projCard(p, root)).join("")}</div>
-<p class="muted mt-2"><small>Investimento refere-se ao projeto, pelos preços atuais. Marcenaria e mobiliário não estão incluídos.</small></p></div></section>
+<section class="page-hero">${planta()}<div class="container"><h1>Projetos</h1><p class="lead">Apartamentos novos em São Paulo.</p></div></section>
+<section class="section"><div class="container"><div class="projetos projetos--3">${SITE.projetos.map((p) => projCard(p, root)).join("")}</div></div></section>
 ${faixaAgenda(root, { local: "projetos" })}`;
   gerar(c, { titulo: "Projetos de interiores em apartamentos novos | 7arch", desc: "Portfólio de projetos de interiores em apartamentos novos em Moema, Jardins, Campo Belo, Itaim e outros bairros de São Paulo.", corpo, crumbs: [[c, "Projetos"]] });
 }
@@ -445,12 +444,11 @@ for (const pr of SITE.projetos) {
   const p = pac(pr.pacote);
   const corpo = `
 <section class="page-hero"><div class="container"><h1>${esc(pr.nome)} · ${esc(pr.bairro)}</h1><p class="lead">${esc(pr.texto)}</p>
-<dl class="ficha"><div><dt>Bairro</dt><dd>${esc(pr.bairro)}</dd></div><div><dt>Metragem</dt><dd>${pr.m2} m²</dd></div><div><dt>Pacote equivalente</dt><dd><a class="link" href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></dd></div><div><dt>Projeto hoje</dt><dd class="preco-mini">${brl(precoPara(p, pr.m2))}</dd></div></dl>
-<div class="btn-row"><a class="btn btn--cta" href="${checkoutHref(root, p, pr.m2)}" data-checkout data-pacote="${p.slug}" data-local="projeto">Quero um projeto assim</a>${agendar(root, { local: "projeto" })}</div></div></section>
+<dl class="ficha"><div><dt>Bairro</dt><dd>${esc(pr.bairro)}</dd></div><div><dt>Metragem</dt><dd>${pr.m2} m²</dd></div><div><dt>Pacote equivalente</dt><dd><a class="link" href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></dd></div></dl>
+<div class="btn-row">${orc(root, { txt: "Quero um projeto assim", local: "projeto" })}${agendar(root, { local: "projeto" })}</div></div></section>
 <section class="section"><div class="container">
   <div class="galeria">${pr.fotos.map((f, i) => img(f, `${pr.nome}, ${pr.bairro}: foto ${i + 1}`, { root, sizes: i === 0 ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 900px) 600px, 100vw" })).join("")}</div>
   ${AD_PROJ[pr.video] ? `<div class="mt-2" style="max-width:${AD_PROJ[pr.video] === "ad-ns" ? 520 : 720}px">${slider(`${AD_PROJ[pr.video]}-antes`, `${AD_PROJ[pr.video]}-depois`, "Arraste para comparar o antes e o depois.", root)}</div>` : pr.video ? `<div class="videos-ad mt-2" style="max-width:520px"><figure><video controls playsinline preload="none" poster="${root}assets/img/${pr.video.startsWith("antes-depois-jm") ? "jm-poster-480" : pr.video.startsWith("antes-depois-ns") ? "ns-poster-480" : "dorm-poster-480"}.webp" width="480" height="853"><source src="${root}images/${pr.video}" type="video/mp4"></video><figcaption>Vídeo do projeto</figcaption></figure></div>` : ""}
-  <p class="muted mt-2"><small>Valor do projeto pelos preços atuais do pacote equivalente. Marcenaria e mobiliário não estão incluídos.</small></p>
 </div></section>
 ${faixaAgenda(root, { local: "projeto" })}`;
   gerar(c, { titulo: `${pr.nome}, ${pr.bairro}, ${pr.m2} m² | 7arch`, desc: `${pr.texto} Projeto equivalente: ${p.nome}.`, corpo, crumbs: [["projetos/", "Projetos"], [c, `${pr.nome} · ${pr.bairro}`]], ogImg: `assets/img/${pr.capa}-960.webp` });
