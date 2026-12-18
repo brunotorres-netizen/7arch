@@ -5,3 +5,4 @@ imagens-dadas/
 *.mov
 imagens-dadas/*.mp4
 .dev.vars
+.wrangler/
