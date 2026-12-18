@@ -41,7 +41,7 @@
         "Estimativa do custo de obra e mobiliário por faixa",
         "Lista de prioridades: o que fazer agora e o que pode esperar",
         "Indicação do pacote que faz sentido para você",
-        "Valor abatido integralmente se contratar um apê completo em até 30 dias"
+        "Valor abatido integralmente se contratar um apto completo em até 30 dias"
       ],
       "checkout": {
         "pix": "",
@@ -68,11 +68,11 @@
       "revisoes_texto": "1 revisão de layout e 1 de 3D",
       "para_quem": [
         "Quer resolver primeiro o ambiente que mais usa",
-        "Vai fazer o apê por etapas",
+        "Vai fazer o apto por etapas",
         "Já tem o restante mobiliado"
       ],
       "para_quem_nao": [
-        "Vai mexer em paredes, elétrica ou hidráulica do apê todo",
+        "Vai mexer em paredes, elétrica ou hidráulica do apto todo",
         "Quer um conceito único para todos os ambientes"
       ],
       "entregaveis": [
@@ -89,8 +89,8 @@
     },
     {
       "slug": "ape-compacto",
-      "nome": "Apê compacto · Interiores",
-      "resumo": "Studio ou apê de até 45 m², para morar ou alugar: cada centímetro planejado e pronto para o marceneiro.",
+      "nome": "Apto compacto · Interiores",
+      "resumo": "Studio ou apto de até 45 m², para morar ou alugar: cada centímetro planejado e pronto para o marceneiro.",
       "categoria": "completo",
       "destaque_home": false,
       "pagamento": "sinal",
@@ -107,12 +107,12 @@
         "ponte-execucao"
       ],
       "para_quem": [
-        "Comprou um studio ou apê compacto para morar",
-        "Vai alugar (temporada ou longa duração) e quer um apê que se destaque no anúncio",
+        "Comprou um studio ou apto compacto para morar",
+        "Vai alugar (temporada ou longa duração) e quer um apto que se destaque no anúncio",
         "Precisa que a marcenaria resolva armazenamento, cama e home office em pouco espaço"
       ],
       "para_quem_nao": [
-        "O apê tem mais de 45 m² (veja o Apê completo · Interiores)",
+        "O apto tem mais de 45 m² (veja o Apto completo · Interiores)",
         "Vai demolir ou construir paredes (veja o pacote com arquitetura)"
       ],
       "entregaveis": [
@@ -124,7 +124,7 @@
         "Pontos de tomada, iluminação e ar-condicionado",
         "Lista de compras com links, incluindo enxoval se for alugar",
         "Estimativa de custo de obra e mobiliário",
-        "Ponte com a execução inclusa"
+        "Indicação de profissionais inclusa"
       ],
       "checkout": {
         "pix": "",
@@ -133,8 +133,8 @@
     },
     {
       "slug": "ape-completo-interiores",
-      "nome": "Apê completo · Interiores",
-      "resumo": "Todos os ambientes, do layout à lista de compras, prontos para a empreiteira e o marceneiro orçarem.",
+      "nome": "Apto completo · Interiores",
+      "resumo": "Todos os ambientes, do layout à lista de compras, prontos para executar.",
       "categoria": "completo",
       "destaque_home": true,
       "mais_escolhido": true,
@@ -181,13 +181,12 @@
       "revisoes": 3,
       "revisoes_texto": "2 revisões no estudo (layout e 3D) e 1 no executivo",
       "para_quem": [
-        "Recebeu um apê novo de 46 a 200 m² e quer tudo resolvido de uma vez",
+        "Recebeu um apto novo de 46 a 200 m² e quer tudo resolvido de uma vez",
         "Não vai mudar paredes de lugar",
-        "Quer contratar a obra com tudo já desenhado"
+        "Quer começar a obra com tudo já desenhado"
       ],
       "para_quem_nao": [
-        "Vai demolir ou construir paredes (veja o pacote com arquitetura)",
-        "Espera que a 7arch execute ou gerencie a obra"
+        "Vai demolir ou construir paredes (veja o pacote com arquitetura)"
       ],
       "entregaveis": [
         "Briefing e medição do apartamento",
@@ -199,7 +198,7 @@
         "Pontos de tomada, interruptores e ar-condicionado",
         "Caderno de especificações e lista de compras com links",
         "Estimativa de custo de obra e mobiliário",
-        "Ponte com a execução inclusa: indicação de empreiteiras, comparativo de orçamentos e reunião de passagem"
+        "Indicação de profissionais inclusa: até 3 indicações, comparativo de orçamentos e apresentação do projeto"
       ],
       "checkout": {
         "faixas": [
@@ -251,7 +250,7 @@
     },
     {
       "slug": "ape-completo-arquitetura",
-      "nome": "Apê completo · Arquitetura + Interiores",
+      "nome": "Apto completo · Arquitetura + Interiores",
       "resumo": "Para quem vai mudar a planta: paredes, elétrica, hidráulica e documentação do condomínio, além de todo o interiores.",
       "categoria": "completo",
       "destaque_home": true,
@@ -307,16 +306,15 @@
         "Precisa aprovar a reforma no condomínio (NBR 16280)"
       ],
       "para_quem_nao": [
-        "Só quer decorar e mobiliar sem mexer na planta",
-        "Espera que a 7arch execute ou gerencie a obra"
+        "Só quer decorar e mobiliar sem mexer na planta"
       ],
       "entregaveis": [
-        "Tudo do Apê completo · Interiores",
+        "Tudo do Apto completo · Interiores",
         "Planta de demolir e construir",
         "Projeto de elétrica e hidráulica da reforma (pontos e trajetos)",
         "Projeto luminotécnico",
         "Infraestrutura de ar-condicionado",
-        "Inclusos: Kit condomínio (plano de reforma NBR 16280 e RRT de projeto) e Ponte com a execução"
+        "Inclusos: Kit condomínio (plano de reforma NBR 16280 e RRT de projeto) e Indicação de profissionais"
       ],
       "checkout": {
         "faixas": [
@@ -391,7 +389,7 @@
         "Escolha de acabamentos, pontos e opções de planta",
         "Planta marcada com o que pedir à construtora",
         "Formulário da construtora preenchido para você enviar",
-        "Valor abatido integralmente se contratar um apê completo em até 60 dias"
+        "Valor abatido integralmente se contratar um apto completo em até 60 dias"
       ],
       "checkout": {
         "pix": "",
@@ -418,7 +416,7 @@
         "Já tem projeto de interiores e precisa da parte documental"
       ],
       "para_quem_nao": [
-        "Precisa da ART ou RRT de execução: ela é emitida pela empreiteira"
+        "Precisa da ART ou RRT de execução: ela é emitida por quem executa"
       ],
       "entregaveis": [
         "Plano de reforma conforme a NBR 16280",
@@ -434,8 +432,8 @@
     },
     {
       "slug": "ponte-execucao",
-      "nome": "Ponte com a execução",
-      "resumo": "Indicamos empreiteiras parceiras, comparamos orçamentos e passamos o projeto para quem vai executar. Já incluso nos pacotes de apê completo.",
+      "nome": "Indicação de profissionais",
+      "resumo": "Indicamos profissionais de confiança, comparamos os orçamentos e apresentamos o projeto a quem você escolher. Já incluso nos pacotes de apto completo.",
       "categoria": "addon",
       "destaque_home": false,
       "pagamento": "integral",
@@ -451,13 +449,11 @@
         "Comprou um projeto de ambiente ou personalização e quer ajuda para escolher quem executa",
         "Recebeu orçamentos diferentes e não sabe comparar"
       ],
-      "para_quem_nao": [
-        "Quer que a 7arch contrate, pague ou gerencie a obra"
-      ],
+      "para_quem_nao": [],
       "entregaveis": [
-        "Indicação de até 3 empreiteiras parceiras (sem comissão para a 7arch)",
+        "Indicação de até 3 profissionais de confiança (sem comissão para a 7arch)",
         "Comparativo dos orçamentos item a item",
-        "Reunião de 1h30 de passagem do projeto com a empreiteira escolhida",
+        "Reunião de 1h30 para apresentar o projeto ao profissional escolhido",
         "Cronograma de referência para conferir o andamento"
       ],
       "checkout": {
@@ -481,18 +477,16 @@
       "revisoes": 0,
       "revisoes_texto": "não se aplica",
       "para_quem": [
-        "Contratou a empreiteira (indicada por nós ou não) e quer o projeto bem interpretado",
+        "Vai começar a obra e quer o projeto bem interpretado",
         "Mora fora e quer alguém de olho nos pontos críticos"
       ],
       "para_quem_nao": [
-        "Precisa de gerenciamento ou presença diária na obra",
-        "Espera que a 7arch responda tecnicamente pela execução"
+        "Precisa de gerenciamento ou presença diária na obra"
       ],
       "entregaveis": [
         "4 visitas de até 1h30 nas etapas críticas",
         "Grupo de WhatsApp com resposta em até 1 dia útil",
-        "Relatório curto com fotos após cada visita",
-        "A responsabilidade técnica da execução segue com a empreiteira"
+        "Relatório curto com fotos após cada visita"
       ],
       "checkout": {
         "pix": "",
@@ -566,7 +560,7 @@
         ]
       },
       {
-        "item": "Ponte com a execução (empreiteiras parceiras)",
+        "item": "Indicação de profissionais e comparativo de orçamentos",
         "em": [
           "ape-completo-interiores",
           "ape-completo-arquitetura",
@@ -628,7 +622,7 @@
         ]
       },
       {
-        "item": "Valor abatido se contratar apê completo",
+        "item": "Valor abatido se contratar apto completo",
         "em": [
           "diagnostico",
           "personalizacao"

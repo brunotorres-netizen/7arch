@@ -121,7 +121,7 @@
       var sm = document.getElementById("calc-sob-medida");
       if (sm) sm.hidden = !t.consulta;
       var ir = document.getElementById("calc-checkout");
-      if (foraLimite) nota.textContent = "O " + p.nome + " é para até " + p.m2_max + " m². Para " + st.m2 + " m², escolha o Apê completo · Interiores.";
+      if (foraLimite) nota.textContent = "O " + p.nome + " é para até " + p.m2_max + " m². Para " + st.m2 + " m², escolha o Apto completo · Interiores.";
       var pronto = itens.length && !t.consulta && !foraLimite && passo === 4;
       ir.setAttribute("aria-disabled", String(!pronto));
       ir.href = pronto ? checkoutURL(st) : "#";

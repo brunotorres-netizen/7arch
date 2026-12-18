@@ -16,7 +16,7 @@ Secondary, confirmed in the new-site brief:
 
 ## Product Purpose
 
-7arch Arquitetura e Interiores is a São Paulo studio founded in 2017 and run by a couple, Christal and Rodrigo. It is pivoting from design plus construction to **design only**: it sells interior and/or architecture projects ready to execute, and refers partner contractors who do the construction.
+7arch Arquitetura e Interiores is a São Paulo studio founded in 2017 and run by a couple, Christal and Rodrigo. It sells interior and/or architecture projects for new apartments, penthouses and houses, delivered complete and "pronto para executar", and can follow the construction if the client wants.
 
 The site's jobs, in order:
 1. Sell fixed-scope packages with published prices and online checkout (entry packages paid 100% upfront; full-apartment projects with a 30% deposit).
@@ -43,14 +43,15 @@ Success: package purchases and booked calls from qualified visitors; checkout re
 
 - Planned packages (slugs): diagnostico, ambiente, ape-completo-interiores, ape-completo-arquitetura, personalizacao, kit-condominio, ponte-execucao, acompanhamento-de-obra. All package data (m² bands, prices, deadlines, revisions) lives in one file, `data/pacotes.json`, that every page reads.
 - **Prices are drafts, not confirmed.** The values in `data/pacotes.json` were drafted by the build session; do not present them as final until the founders approve them.
-- **7arch does not execute construction, but can follow it.** The site must say so plainly: technical responsibility for execution belongs to the contractor the client chooses (a partner we indicate or any other). If the client wants, 7arch sells construction follow-up (Acompanhamento de obra): site visits to check the work matches the project, with no management, continuous supervision or technical responsibility. No copy from the old site promising obra may survive.
+- **Never say whether 7arch executes the construction, either way.** Saying "we don't build" hurts the sale. Copy says the project is delivered "pronto para executar" (Christal's phrase) and that 7arch can follow the construction (Acompanhamento de obra) if the client wants. No "pronto para a empreiteira", no "passa para a empreiteira". The contract terms keep a neutral scope line (the contract covers the project; execution, when there is one, is contracted separately).
+- **Positioning:** the main site is high-end and centered on "Solicitar orçamento" for custom projects, handled by the on-site assistant (`functions/api/orcamento.js` + `assets/js/orcamento.js`). The fixed-price packages (from R$ 590) stay reachable but discreet (footer, calculator, package pages) and will be pushed through landing pages.
 - Checkout uses hosted payment links, no own backend; Pix with a 5% discount and card installments. **Gateway (Asaas, Mercado Pago or Stripe) and number of installments are undecided.**
 - Static multi-page site hosted on GitHub Pages (https://brunotorres-netizen.github.io/7arch); domain 7arch.com.br referenced in the current site's metadata.
 - Planned page map: home, /pacotes and one page per package, /calcular (3-step configurator), /como-funciona, /projetos and project pages, /empreendimentos/[slug], /de-fora (buyers living abroad), /empreiteiras, /sobre, /faq, /termos, /privacidade, /cancelamento, /obrigado. Neighborhood pages for Moema, Brooklin, Campo Belo, Jardins and Itaim.
 - SEO and measurement: Schema.org ProfessionalService + Offer per package, FAQPage, BreadcrumbList; GA4 and Meta Pixel events view_pacote, calcular_inicio, calcular_fim, checkout_click, whatsapp_click, agendar_click.
 - Acceptance: Lighthouse ≥ 95 for performance and accessibility on mobile; price and deadline legible on every card.
 - Legal footer needs: razão social, CNPJ, address, responsible architect (Rodrigo) and his CAU number, the company's CAU PJ registration. **All values still to be supplied.**
-- Terminology: "apê", "apartamento recém-entregue", "pacote", "entregável", "empreiteira", "pré-briefing", "projeto executivo".
+- Terminology: "apto" (lowercase; never "apê" or "AP"), "apartamento recém-entregue", "pacote", "entregável", "empreiteira", "pré-briefing", "projeto executivo".
 
 ## Brand Commitments
 
@@ -74,7 +75,7 @@ Success: package purchases and booked calls from qualified visitors; checkout re
 2. Honest boundaries: say clearly what 7arch does and what the contractor does; never imply 7arch builds.
 3. Specific to the new apartment: speak to the moment of receiving the keys, the building and the neighborhood, not to generic decoration.
 4. Real work as proof: show actual projects, before/after and the deliverable itself instead of claims.
-5. Short paths to action: WhatsApp, calculator, schedule or checkout are always within reach, especially on mobile.
+5. Short paths to action: "Solicitar orçamento" (the on-site assistant) is always within reach, especially on mobile; WhatsApp and scheduling stay as secondary routes.
 
 ## Accessibility & Inclusion
 

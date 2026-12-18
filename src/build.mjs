@@ -1,7 +1,7 @@
 // Gera o site estático a partir de data/*.json. Uso: node src/build.mjs
 import fs from "node:fs";
 import path from "node:path";
-import {
+import { orc,
   ROOT, PAC, SITE, C, esc, brl, pac, marcar, precoPara, aPartirDe, pagamentoTxt, notaPreco, categoriaTxt,
   img, planta, chave, wa, agendar, checkoutHref, secHead, card, slider, faq, faixaAgenda, projCard,
   orgSchema, serviceSchema, faqSchema, layout,
@@ -24,11 +24,11 @@ const minimo = Math.min(...principais.map(aPartirDe));
 const proj = (slug) => SITE.projetos.find((p) => p.slug === slug);
 
 const ETAPAS = [
-  { t: "Briefing", d: "até 5 dias úteis", txt: "Conversa de 1h30 por vídeo ou no apê. Você manda a planta da construtora e fotos; nós medimos." },
+  { t: "Briefing", d: "até 5 dias úteis", txt: "Conversa de 1h30 por vídeo ou no apto. Você manda a planta da construtora e fotos; nós medimos." },
   { t: "Layout", d: "até 10 dias úteis", txt: "Até 2 opções de distribuição dos ambientes. Você escolhe e pede ajustes dentro das revisões do pacote." },
-  { t: "3D", d: "até 15 dias úteis", txt: "Imagens realistas de cada ambiente, com cores, materiais e móveis. Você vê o apê pronto antes de gastar com obra." },
-  { t: "Executivo", d: "até 15 dias úteis", txt: "Marcenaria, pisos, forro, pontos elétricos e lista de compras: tudo que a empreiteira e o marceneiro precisam para orçar." },
-  { t: "Passagem para a obra", d: "na entrega", txt: "Entregamos os arquivos, explicamos o projeto e indicamos empreiteiras parceiras. Daqui em diante, quem executa é a empreiteira." },
+  { t: "3D", d: "até 15 dias úteis", txt: "Imagens realistas de cada ambiente, com cores, materiais e móveis. Você vê o apto pronto antes de comprar qualquer coisa." },
+  { t: "Executivo", d: "até 15 dias úteis", txt: "Marcenaria, pisos, forro, pontos elétricos e lista de compras: o projeto completo, pronto para executar." },
+  { t: "Entrega", d: "na entrega", txt: "Apresentamos o projeto, entregamos os arquivos e indicamos profissionais de confiança. Se quiser, acompanhamos a obra." },
 ];
 const ETAPA_DIAS = [5, 10, 15, 15, 0];
 const etapasHtml = (detalhe = false, total = true) => `<div class="crono">
@@ -36,11 +36,6 @@ const etapasHtml = (detalhe = false, total = true) => `<div class="crono">
   <ol class="etapas">${ETAPAS.map((e, i) => `<li class="etapa" style="--dias:${ETAPA_DIAS[i]}"><span class="etapa-cota"><span>${e.d}</span></span><span class="etapa-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><h3>${e.t}</h3>${detalhe ? `<p>${e.txt}</p>` : `<p>${e.txt.split(". ")[0].replace(/\.?$/, ".")}</p>`}</li>`).join("")}</ol>
 </div>`;
 
-const divisaoHtml = `<div class="divisao">
-  <div><h3>O que a 7arch faz</h3><ul class="checks"><li>Projeto de interiores e, se você precisar, de arquitetura</li><li>Imagens 3D, marcenaria, pisos, forro e pontos elétricos</li><li>Lista de compras com links e estimativa de custo</li><li>Documentação de projeto para o condomínio (NBR 16280)</li><li>Indicação de empreiteiras parceiras, sem comissão</li><li>Acompanhamento da obra, se você quiser</li></ul></div>
-  <div><h3>O que a empreiteira faz</h3><ul class="checks"><li>Orça e executa a obra a partir do projeto</li><li>Emite a ART ou RRT de execução</li><li>Contrata e coordena a equipe de obra</li><li>Compra material de obra e cumpre o cronograma dela</li><li>Responde tecnicamente pela execução</li></ul></div>
-</div>
-<p class="aviso"><strong>Importante:</strong> a 7arch não executa nem gerencia obra. Você contrata diretamente a empreiteira que preferir, indicada por nós ou não, e a responsabilidade técnica pela execução é dela. Se quiser, acompanhamos a obra com visitas para conferir se ela segue o projeto.</p>`;
 
 /* Ancoragem: o projeto perto do custo da obra */
 const ancoraHtml = (root) => {
@@ -49,7 +44,7 @@ const ancoraHtml = (root) => {
   <h3 id="anc-t">Quanto o projeto pesa no custo total</h3>
   <div class="ancora-barra" role="img" aria-label="Barra: o projeto ocupa ${(v / obra * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% do custo total"><span style="--pct:${(v / obra * 100).toFixed(2)}%"></span></div>
   <div class="ancora-conta">
-    <p><span>Obra, marcenaria e móveis de um apê de ${m2} m²</span><strong>${brl(obra)}</strong></p>
+    <p><span>Obra, marcenaria e móveis de um apto de ${m2} m²</span><strong>${brl(obra)}</strong></p>
     <p><span>${esc(p.nome)} para ${m2} m²</span><strong class="preco-mini">${brl(v)}</strong></p>
     <p class="ancora-total"><span>O projeto representa</span><strong>${(v / obra * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% do total</strong></p>
   </div>
@@ -63,7 +58,7 @@ const folhaMarcenaria = `<svg class="folha" viewBox="0 0 220 240" fill="none" st
 const folhaLista = `<svg class="folha" viewBox="0 0 220 240" fill="none" stroke="currentColor" stroke-width="1" role="img" aria-label="Ilustração de lista de compras"><rect x="10" y="10" width="200" height="220"/><path d="M20 30h180M20 50h180M20 70h180M20 90h180M20 110h180M20 130h180M20 150h180M20 170h180"/><path d="M60 30v140M160 30v140" stroke-width=".6"/>${[40, 60, 80, 100, 120, 140, 160].map((y) => `<rect x="25" y="${y - 6}" width="28" height="12" stroke-width=".6"/><path d="M68 ${y}h${50 + (y % 30)}M168 ${y}h22" stroke-width=".8"/>`).join("")}<path d="M120 200h80" stroke-width="2"/></svg>`;
 const entregavelHtml = (root) => `<div class="entregavel" tabindex="0" role="region" aria-label="Exemplos do que você recebe">
   <figure>${folhaLayout}<figcaption><strong>Layout</strong>Planta com a distribuição de móveis, medidas e circulação.</figcaption></figure>
-  <figure>${img("projeto-2", "Dormitório do Apê J+M pronto", { root, sizes: "(min-width: 1000px) 280px, 78vw", cls: "folha" })}<figcaption><strong>3D realista</strong>Foto do Apê J+M pronto: ficou como o 3D mostrou.</figcaption></figure>
+  <figure>${img("projeto-2", "Dormitório do Apto J+M pronto", { root, sizes: "(min-width: 1000px) 280px, 78vw", cls: "folha" })}<figcaption><strong>3D realista</strong>Foto do Apto J+M pronto: ficou como o 3D mostrou.</figcaption></figure>
   <figure>${folhaMarcenaria}<figcaption><strong>Marcenaria</strong>Vistas e cortes com medidas para o marceneiro orçar igual.</figcaption></figure>
   <figure>${folhaLista}<figcaption><strong>Lista de compras</strong>Cada item com link, quantidade e preço de referência.</figcaption></figure>
 </div>
@@ -90,19 +85,19 @@ const depoHtml = (root) => `<div class="depo">
 </div>`;
 
 const antesDepoisHtml = (root) => `<div class="ad-grid">
-  <div>${slider("ad-jm-antes", "ad-jm-depois", "Apê J+M, Moema. Arraste para comparar.", root, "projetos/ape-jm-moema/")}</div>
+  <div>${slider("ad-jm-antes", "ad-jm-depois", "Apto J+M, Moema. Arraste para comparar.", root, "projetos/ape-jm-moema/")}</div>
   <div class="videos-ad">
-    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-jm.mp4" poster="${root}assets/img/jm-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê J+M"></video><figcaption><a href="${root}projetos/ape-jm-moema/">Apê J+M · Moema · 140 m²</a></figcaption></figure>
-    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-ns.mp4" poster="${root}assets/img/ns-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apê N+S"></video><figcaption><a href="${root}projetos/ape-ns-jardins/">Apê N+S · Jardins · 120 m²</a></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-jm.mp4" poster="${root}assets/img/jm-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apto J+M"></video><figcaption><a href="${root}projetos/ape-jm-moema/">Apto J+M · Moema · 140 m²</a></figcaption></figure>
+    <figure><video muted loop playsinline preload="none" data-autoplay data-src="${root}images/antes-depois-ns.mp4" poster="${root}assets/img/ns-poster-480.webp" width="480" height="853" aria-label="Vídeo de antes e depois do Apto N+S"></video><figcaption><a href="${root}projetos/ape-ns-jardins/">Apto N+S · Jardins · 120 m²</a></figcaption></figure>
   </div>
 </div>`;
 
 /* ================= HOME ================= */
 /* Hero em carrossel: três fotos de projetos diferentes, cada uma leva ao seu projeto. */
 const SLIDES = [
-  { foto: "projeto-1", proj: "ape-jm-moema", alt: "Sala de estar do Apê J+M, em Moema, com iluminação indireta e marcenaria clara" },
-  { foto: "apto-ns-2", proj: "ape-ns-jardins", alt: "Sala de jantar integrada do Apê N+S, nos Jardins, com vista da cidade" },
-  { foto: "projeto-2", proj: "ape-jm-moema", alt: "Dormitório do Apê J+M com cabeceira de madeira e cortina de linho", legenda: "Apê J+M · Moema · dormitório" },
+  { foto: "projeto-1", proj: "ape-jm-moema", alt: "Sala de estar do Apto J+M, em Moema, com iluminação indireta e marcenaria clara" },
+  { foto: "apto-ns-2", proj: "ape-ns-jardins", alt: "Sala de jantar integrada do Apto N+S, nos Jardins, com vista da cidade" },
+  { foto: "projeto-2", proj: "ape-jm-moema", alt: "Dormitório do Apto J+M com cabeceira de madeira e cortina de linho", legenda: "Apto J+M · Moema · dormitório" },
 ];
 const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : ""}" href="${root}projetos/${pr.slug}/">
   <span class="port-img">${img(i === 0 && pr.fotos.includes("apto-jm-3") ? "apto-jm-3" : pr.capa, `${pr.nome}, ${pr.bairro}`, { root, sizes: i === 0 ? "(min-width: 900px) 1200px, 100vw" : "(min-width: 900px) 400px, (min-width: 600px) 50vw, 100vw" })}</span>
@@ -124,8 +119,8 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
   </div>
   <div class="hero-txt container">
     <h1 id="hero-t">Arquitetura e interiores para apartamentos novos</h1>
-    <p class="lead">Desde 2017, mais de 100 apês recém-entregues em São Paulo. Você recebe o projeto completo, pronto para a empreiteira executar.</p>
-    <div class="btn-row"><a class="btn btn--luz" href="#projetos">Ver projetos</a><a class="btn btn--linha" href="#contratar">Como contratar</a></div>
+    <p class="lead">Desde 2017, mais de 100 aptos recém-entregues em São Paulo. Projetos completos, prontos para executar.</p>
+    <div class="btn-row">${orc(root, { cls: "btn btn--luz", local: "hero" })}<a class="btn btn--linha" href="#projetos">Ver projetos</a></div>
   </div>
   <div class="hero-ctrl container">
     <div class="hero-dots" role="group" aria-label="Escolher foto">
@@ -145,16 +140,16 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
 
 <section class="section section--bege" aria-labelledby="ad-t">
   <div class="container">
-    ${secHead(2, "Antes e depois", "Do apê da construtora ao apê de vocês", "", { id: "ad-t" })}
+    ${secHead(2, "Antes e depois", "Do apto sem identidade ao lar da sua família", "", { id: "ad-t" })}
     ${antesDepoisHtml(root)}
   </div>
 </section>
 
 <section class="section" aria-labelledby="cf-t">
   <div class="container">
-    ${secHead(3, "Como funciona", "Como trabalhamos", "No apê completo são 45 dias úteis do briefing ao projeto executivo.", { id: "cf-t" })}
+    ${secHead(3, "Como funciona", "Como trabalhamos", "No apto completo são 45 dias úteis do briefing ao projeto executivo.", { id: "cf-t" })}
     ${etapasHtml()}
-    <p class="mt-1 muted">A 7arch não executa obra. Indicamos empreiteiras parceiras e você contrata a que preferir, indicada por nós ou não. Se quiser, acompanhamos a obra para conferir se ela segue o projeto. <a class="link" href="${root}como-funciona/">Entenda cada etapa</a></p>
+    <p class="mt-1 muted">O projeto sai pronto para executar e, se você quiser, acompanhamos a obra para que ela fique como no projeto. <a class="link" href="${root}como-funciona/">Entenda cada etapa</a></p>
   </div>
 </section>
 
@@ -162,21 +157,13 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
 
 <section class="section" aria-label="Depoimentos"><div class="container">${depoHtml(root)}</div></section>
 
-<section class="section section--areia" id="contratar" aria-labelledby="ct-t">
-  <div class="container">
-    ${secHead(7, "Como contratar", "Duas formas de contratar", "", { id: "ct-t" })}
-    <div class="portas" role="list">
-      <a class="porta" role="listitem" href="${root}pacotes/" data-local="home-pacotes">
-        <strong>Pacotes com preço fechado</strong>
-        <span class="porta-txt">Para apês de até 200 m². Escopo, prazo e revisões publicados, e você contrata online.</span>
-        <span class="porta-pe"><span class="porta-preco">a partir de <b>${brl(minimo)}</b></span><span class="porta-cta" aria-hidden="true">→</span></span>
-      </a>
-      <a class="porta" role="listitem" href="${root}sob-medida/" data-local="home-sob-medida">
-        <strong>Projeto sob medida</strong>
-        <span class="porta-txt">Casa, alto padrão, mais de 200 m² ou um escopo que não cabe em pacote. Conversamos e enviamos uma proposta.</span>
-        <span class="porta-pe"><span class="porta-preco">proposta em ${esc(SITE.sob_medida.prazo_proposta)}</span><span class="porta-cta" aria-hidden="true">→</span></span>
-      </a>
+<section class="section section--verde orc-convite" id="contratar" aria-labelledby="ct-t">
+  <div class="container orc-convite-grade">
+    <div>
+      <h2 id="ct-t">Vamos conversar sobre o seu projeto</h2>
+      <p class="lead">Conte o que você imagina e, se quiser, mande fotos ou a planta. Nossa assistente organiza tudo e a Christal retorna pessoalmente com os próximos passos.</p>
     </div>
+    <div class="btn-row">${orc(root, { cls: "btn btn--claro", local: "home-convite" })}${agendar(root, { cls: "btn btn--linha", local: "home-convite" })}</div>
   </div>
 </section>
 
@@ -187,10 +174,10 @@ const portCard = (pr, root, i) => `<a class="port${i === 0 ? " port--grande" : "
     <p class="mt-2"><a class="link" href="${root}faq/">Ver todas as dúvidas</a></p>
   </div>
 </section>
-${faixaAgenda(root, { local: "home", titulo: "Vamos conversar sobre o seu apê?", texto: "Uma conversa de 20 minutos, sem custo, por vídeo. Você mostra a planta e a gente explica como seria o projeto." })}`;
+`;
   gerar(c, {
     titulo: "Arquitetura e interiores para apartamento novo em SP | 7arch",
-    desc: `Projetos de arquitetura e interiores para apartamentos novos em São Paulo desde 2017. Projeto completo, pronto para a empreiteira executar. Pacotes a partir de ${brl(minimo)}.`,
+    desc: "Arquitetura e interiores para apartamentos novos e casas em São Paulo desde 2017. Projetos completos, prontos para executar, com acompanhamento de obra se você quiser.",
     corpo, barra: false, headerSobre: true,
     schema: [orgSchema(), faqSchema(SITE.faq.filter((f) => f.home))],
   });
@@ -220,12 +207,12 @@ ${faixaAgenda(root, { local: "home", titulo: "Vamos conversar sobre o seu apê?"
 <section class="page-hero">${planta()}
   <div class="container">
     <h1>Pacotes e preços</h1>
-    <p class="lead">Todos os preços são do projeto. A obra você contrata direto com a empreiteira. Pix com 5% de desconto e cartão em até ${C.parcelas_cartao}x.</p>
+    <p class="lead">Preços do projeto completo, pronto para executar. Pix com 5% de desconto e cartão em até ${C.parcelas_cartao}x.</p>
   </div>
 </section>
 <section class="section" id="lista" aria-labelledby="l-t">
   <div class="container">
-    ${secHead(1, "Projetos", "Para o seu apê", "Mova o seletor para ver o preço dos pacotes completos na metragem do seu apartamento.", { id: "l-t" })}
+    ${secHead(1, "Projetos", "Para o seu apto", "Mova o seletor para ver o preço dos pacotes completos na metragem do seu apartamento.", { id: "l-t" })}
     <div class="m2" data-m2="main">
       <label for="m2-sel">Metragem privativa do apartamento</label>
       <div class="m2-linha"><input type="range" id="m2-sel" min="${C.m2_min}" max="${C.m2_max}" step="5" value="${C.m2_padrao}"><output for="m2-sel">${C.m2_padrao} m²</output></div>
@@ -243,15 +230,15 @@ ${faixaAgenda(root, { local: "home", titulo: "Vamos conversar sobre o seu apê?"
 </section>
 <section class="section" aria-labelledby="ad-t2">
   <div class="container">
-    ${secHead(3, "Complementos", "Para somar ao seu projeto", "Contrate junto com o projeto ou depois. Nenhum deles inclui execução de obra.", { id: "ad-t2" })}
+    ${secHead(3, "Complementos", "Para somar ao seu projeto", "Contrate junto com o projeto ou depois.", { id: "ad-t2" })}
     <div class="cards cards--3">${addons.map((p) => card(p, root, { local: "addons" })).join("")}</div>
   </div>
 </section>
-${faixaAgenda(root, { local: "pacotes" })}`;
+${faixaAgenda(root, { local: "pacotes", pacote: true })}`;
   gerar(c, {
     titulo: "Pacotes e preços de projeto de interiores | 7arch",
     desc: `Compare os pacotes de projeto de interiores e arquitetura para apartamento novo: preço por metragem, prazo e revisões. A partir de ${brl(minimo)}.`,
-    corpo, crumbs: [[c, "Pacotes"]], dadosPacotes: true,
+    corpo, crumbs: [[c, "Pacotes"]], dadosPacotes: true, barra: true,
     schema: [orgSchema(), { "@type": "OfferCatalog", name: "Pacotes de projeto 7arch", itemListElement: PAC.pacotes.map((p) => ({ ...serviceSchema(p).offers, itemOffered: { "@type": "Service", name: p.nome, description: p.resumo, url: `${SITE.url}/pacotes/${p.slug}/` } })) }],
   });
 }
@@ -265,12 +252,12 @@ for (const p of PAC.pacotes) {
   const relacionados = SITE.projetos.filter((x) => x.pacote === p.slug).slice(0, 3);
   const inclusos = (p.inclui_addons || []).map(pac);
   const extras = addons.filter((a) => a.slug !== p.slug && !(p.inclui_addons || []).includes(a.slug));
-  const faqs = SITE.faq.filter((f) => ["A 7arch faz a obra?", "Como funciona o pagamento?", "Posso desistir depois de pagar?", "Quantas revisões estão incluídas?"].includes(f.p));
+  const faqs = SITE.faq.filter((f) => ["Vocês acompanham a obra?", "Como funciona o pagamento?", "Posso desistir depois de pagar?", "Quantas revisões estão incluídas?"].includes(f.p));
 
   const compra = `<aside class="compra" aria-label="Contratar ${esc(p.nome)}">
   ${faixa ? `<div class="m2" data-m2=".compra"><label for="m2-p">Metragem do apartamento</label><div class="m2-linha"><input type="range" id="m2-p" min="${C.m2_min}" max="${C.m2_max}" step="5" value="${C.m2_padrao}"><output for="m2-p">${C.m2_padrao} m²</output></div></div>` : ""}
   ${unid ? `<div class="qtd" data-qtd="${p.slug}"><span>Ambientes</span><button type="button" data-d="-1" aria-label="Menos um ambiente">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Mais um ambiente">+</button></div>` : ""}
-  <div class="preco"><span class="preco-de">${faixa ? "para o seu apê" : unid ? "total" : "preço fechado"}</span><span class="preco-valor" data-preco="${p.slug}">${brl(precoPara(p))}</span><span class="preco-nota">${esc(notaPreco(p))}</span></div>
+  <div class="preco"><span class="preco-de">${faixa ? "para o seu apto" : unid ? "total" : "preço fechado"}</span><span class="preco-valor" data-preco="${p.slug}">${brl(precoPara(p))}</span><span class="preco-nota">${esc(notaPreco(p))}</span></div>
   <p class="pix">No Pix: <strong data-pix="${p.slug}">${brl(precoPara(p) * (1 - C.desconto_pix))}</strong> · ou em até ${C.parcelas_cartao}x no cartão</p>
   <dl class="fatos"><div><dt>Prazo</dt><dd>${esc(p.prazo_texto)}</dd></div><div><dt>Revisões</dt><dd>${esc(p.revisoes_texto)}</dd></div><div><dt>Pagamento</dt><dd>${p.pagamento === "sinal" ? "Sinal de 30%" : "100% na contratação"}</dd></div></dl>
   <a class="btn btn--cta btn--bloco" href="${checkoutHref(root, p)}" data-checkout data-pacote="${p.slug}" data-local="pacote">Contratar agora</a>
@@ -297,9 +284,9 @@ for (const p of PAC.pacotes) {
     ${secHead(1, "Para quem é", "Este pacote faz sentido para você?", "", { id: "pq-t" })}
     <div class="pq">
       <div><h3>É para você se</h3><ul class="checks">${p.para_quem.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-      <div><h3>Não é para você se</h3><ul class="checks checks--nao">${p.para_quem_nao.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      ${p.para_quem_nao.length ? `<div><h3>Não é para você se</h3><ul class="checks checks--nao">${p.para_quem_nao.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
     </div>
-    <p class="aviso"><strong>A 7arch não executa obra.</strong> A responsabilidade técnica pela execução é da empreiteira que você contratar. Se quiser, acompanhamos a obra: veja o <a class="link" href="${root}pacotes/acompanhamento-de-obra/">Acompanhamento de obra</a>.</p>
+    ${p.slug !== "acompanhamento-de-obra" ? `<p class="aviso">O projeto sai pronto para executar. Se quiser, acompanhamos a obra: veja o <a class="link" href="${root}pacotes/acompanhamento-de-obra/">Acompanhamento de obra</a>.</p>` : ""}
   </div>
 </section>
 ${p.categoria === "completo" ? `<section class="section section--bege" aria-labelledby="et-t"><div class="container">${secHead(2, "Etapas", `${p.prazo_dias} dias úteis, do briefing ao executivo`, "", { id: "et-t" })}${etapasHtml(false, false)}</div></section>
@@ -307,11 +294,11 @@ ${p.categoria === "completo" ? `<section class="section section--bege" aria-labe
 ${relacionados.length ? `<section class="section" aria-labelledby="pr-t"><div class="container">${secHead(4, "Projetos", "Projetos equivalentes a este pacote", "", { id: "pr-t" })}<div class="projetos projetos--3">${relacionados.map((x) => projCard(x, root)).join("")}</div></div></section>` : ""}
 ${extras.length && p.categoria !== "addon" ? `<section class="section" aria-labelledby="ex2-t"><div class="container">${secHead(5, "Complementos", "Some ao seu projeto", "", { id: "ex2-t" })}<div class="cards cards--3">${extras.map((a) => card(a, root, { itens: 3, local: "pacote-addons" })).join("")}</div></div></section>` : ""}
 <section class="section section--bege" aria-labelledby="fq-t"><div class="container">${secHead(6, "Dúvidas", "Antes de contratar", "", { id: "fq-t" })}${faq(faqs)}</div></section>
-${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
+${faixaAgenda(root, { local: "pacote-" + p.slug, pacote: true })}`;
   gerar(c, {
     titulo: `${p.nome}: ${p.preco.tipo === "fixo" ? brl(p.preco.valor) : "a partir de " + brl(aPartirDe(p))} | 7arch`,
     desc: `${p.resumo} ${p.preco.tipo === "fixo" ? brl(p.preco.valor) : "A partir de " + brl(aPartirDe(p))}, prazo de ${p.prazo_dias} dias úteis.`,
-    corpo, crumbs: [["pacotes/", "Pacotes"], [c, p.nome]], dadosPacotes: true,
+    corpo, crumbs: [["pacotes/", "Pacotes"], [c, p.nome]], dadosPacotes: true, barra: true,
     schema: [serviceSchema(p), faqSchema(faqs)],
   });
 }
@@ -373,7 +360,6 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
       <small id="resumo-nota"></small>
       <a class="btn btn--ghost btn--bloco" id="calc-sob-medida" href="${root}sob-medida/" hidden data-local="calcular">Ir para o projeto sob medida</a>
       <a class="btn btn--cta btn--bloco" id="calc-checkout" href="#" aria-disabled="true" data-local="calcular">Revisar e contratar</a>
-      <small>A obra não está incluída: você contrata a empreiteira diretamente.</small>
     </aside>
   </div>
 </section>`;
@@ -400,7 +386,7 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
         <ul class="resumo-linhas"><li><span>Total do projeto</span><span id="ck-total"></span></li><li><span>A pagar agora</span><strong id="ck-agora"></strong></li></ul>
         <ul class="resumo-linhas"><li><span>Pix (5% off)</span><span id="ck-pix"></span></li><li><span>Cartão</span><span>até <span id="ck-parcelas"></span></span></li></ul>
         <small id="ck-condicoes"></small>
-        <label class="aceite"><input type="checkbox" id="ck-aceite"><span>Li e aceito os <a class="link" href="${root}termos/" target="_blank">termos de contratação</a> e a <a class="link" href="${root}cancelamento/" target="_blank">política de cancelamento</a>, e peço que o trabalho comece logo após o pagamento. Sei que a 7arch não executa obra.</span></label>
+        <label class="aceite"><input type="checkbox" id="ck-aceite"><span>Li e aceito os <a class="link" href="${root}termos/" target="_blank">termos de contratação</a> e a <a class="link" href="${root}cancelamento/" target="_blank">política de cancelamento</a>, e peço que o trabalho comece logo após o pagamento.</span></label>
         <div class="pagar">
           <a class="btn btn--cta btn--bloco" id="ck-btn-pix" href="#" data-metodo="pix" data-notrack>Pagar com Pix</a>
           <a class="btn btn--bloco" id="ck-btn-cartao" href="#" data-metodo="cartao" data-notrack>Pagar com cartão</a>
@@ -426,20 +412,19 @@ ${faixaAgenda(root, { local: "pacote-" + p.slug })}`;
   const c = "como-funciona/";
   const root = r(c);
   const corpo = `
-<section class="page-hero">${planta()}<div class="container"><h1>Como funciona</h1><p class="lead">Você compra o projeto, nós desenhamos tudo e você contrata a obra com quem quiser. Prazos em dias úteis, revisões contadas.</p></div></section>
-<section class="section"><div class="container">${secHead(1, "Etapas", "Do briefing à passagem para a obra", "Prazos do apê completo · Interiores. O pacote com arquitetura soma 15 dias úteis ao executivo.")}${etapasHtml(true)}</div></section>
-<section class="section section--bege"><div class="container">${secHead(2, "Quem faz o quê", "A gente faz o projeto, a empreiteira faz a obra")}${divisaoHtml}</div></section>
+<section class="page-hero">${planta()}<div class="container"><h1>Como funciona</h1><p class="lead">Do primeiro encontro ao projeto pronto para executar. Prazos em dias úteis e revisões combinadas desde o início.</p></div></section>
+<section class="section"><div class="container">${secHead(1, "Etapas", "Do briefing à entrega do projeto", "Prazos do apto completo · Interiores. O pacote com arquitetura soma 15 dias úteis ao executivo.")}${etapasHtml(true)}</div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(3, "NBR 16280", "A norma que o síndico vai pedir")}</div>
   <div class="prosa">
     <p>Desde 2014, toda reforma em apartamento de condomínio precisa seguir a NBR 16280. Na prática, antes de começar a obra você entrega ao síndico um <strong>plano de reforma</strong>.</p>
-    <ul><li><strong>O que entra no plano:</strong> o que vai ser demolido ou construído, quais instalações mudam, quem são os responsáveis técnicos e o cronograma.</li><li><strong>Parte de projeto:</strong> plantas, memorial e RRT de projeto. É o que o nosso <a class="link" href="${root}pacotes/kit-condominio/">Kit condomínio</a> entrega.</li><li><strong>Parte de execução:</strong> ART ou RRT de execução e cronograma da obra. Quem emite é a empreiteira.</li></ul>
+    <ul><li><strong>O que entra no plano:</strong> o que vai ser demolido ou construído, quais instalações mudam, quem são os responsáveis técnicos e o cronograma.</li><li><strong>Parte de projeto:</strong> plantas, memorial e RRT de projeto. É o que o nosso <a class="link" href="${root}pacotes/kit-condominio/">Kit condomínio</a> entrega.</li><li><strong>Parte de execução:</strong> ART ou RRT de execução e cronograma da obra, emitidos por quem executa.</li></ul>
     <p>Sem o plano aprovado, o condomínio pode embargar a obra. Por isso o kit já vem incluso no pacote com arquitetura.</p>
   </div>
 </div></section>
 <section class="section section--areia"><div class="container">${secHead(4, "Entregável", "O que chega para você")}${entregavelHtml(root)}</div></section>
 ${faixaAgenda(root, { local: "como-funciona" })}`;
-  gerar(c, { titulo: "Como funciona o projeto da 7arch · prazos e NBR 16280", desc: "As 5 etapas do projeto de interiores da 7arch, com prazos em dias úteis, o que a 7arch faz, o que a empreiteira faz e a NBR 16280 explicada.", corpo, crumbs: [[c, "Como funciona"]] });
+  gerar(c, { titulo: "Como funciona o projeto da 7arch · prazos e NBR 16280", desc: "As 5 etapas do projeto de interiores da 7arch, com prazos em dias úteis e a NBR 16280 explicada.", corpo, crumbs: [[c, "Como funciona"]] });
 }
 
 /* ================= PROJETOS ================= */
@@ -449,7 +434,7 @@ ${faixaAgenda(root, { local: "como-funciona" })}`;
   const corpo = `
 <section class="page-hero">${planta()}<div class="container"><h1>Projetos</h1><p class="lead">Apartamentos novos em São Paulo. Para cada um, mostramos o pacote equivalente hoje e quanto custaria o projeto.</p></div></section>
 <section class="section"><div class="container"><div class="projetos projetos--3">${SITE.projetos.map((p) => projCard(p, root)).join("")}</div>
-<p class="muted mt-2"><small>Investimento refere-se apenas ao projeto, pelos preços atuais. Não inclui obra, marcenaria ou mobiliário.</small></p></div></section>
+<p class="muted mt-2"><small>Investimento refere-se ao projeto, pelos preços atuais. Marcenaria e mobiliário não estão incluídos.</small></p></div></section>
 ${faixaAgenda(root, { local: "projetos" })}`;
   gerar(c, { titulo: "Projetos de interiores em apartamentos novos | 7arch", desc: "Portfólio de projetos de interiores em apartamentos novos em Moema, Jardins, Campo Belo, Itaim e outros bairros de São Paulo.", corpo, crumbs: [[c, "Projetos"]] });
 }
@@ -464,7 +449,7 @@ for (const pr of SITE.projetos) {
 <section class="section"><div class="container">
   <div class="galeria">${pr.fotos.map((f, i) => img(f, `${pr.nome}, ${pr.bairro}: foto ${i + 1}`, { root, sizes: i === 0 ? "(min-width: 1200px) 1200px, 100vw" : "(min-width: 900px) 600px, 100vw" })).join("")}</div>
   ${pr.video ? `<div class="videos-ad mt-2" style="max-width:520px"><figure><video controls playsinline preload="none" poster="${root}assets/img/${pr.video.startsWith("antes-depois-jm") ? "jm-poster-480" : pr.video.startsWith("antes-depois-ns") ? "ns-poster-480" : "dorm-poster-480"}.webp" width="480" height="853"><source src="${root}images/${pr.video}" type="video/mp4"></video><figcaption>Vídeo do projeto</figcaption></figure></div>` : ""}
-  <p class="muted mt-2"><small>Valor do projeto pelos preços atuais do pacote equivalente. Obra, marcenaria e mobiliário não estão incluídos.</small></p>
+  <p class="muted mt-2"><small>Valor do projeto pelos preços atuais do pacote equivalente. Marcenaria e mobiliário não estão incluídos.</small></p>
 </div></section>
 ${faixaAgenda(root, { local: "projeto" })}`;
   gerar(c, { titulo: `${pr.nome}, ${pr.bairro}, ${pr.m2} m² | 7arch`, desc: `${pr.texto} Projeto equivalente: ${p.nome}.`, corpo, crumbs: [["projetos/", "Projetos"], [c, `${pr.nome} · ${pr.bairro}`]], ogImg: `assets/img/${pr.capa}-960.webp` });
@@ -477,12 +462,10 @@ for (const b of SITE.bairros) {
   const projs = b.projetos.map(proj).filter(Boolean);
   const corpo = `
 <section class="page-hero">${planta()}<div class="container"><h1>Projeto de interiores para apartamento novo em ${esc(b.nome)}</h1><p class="lead">${esc(b.texto)}</p>
-<div class="btn-row"><a class="btn btn--cta" href="${root}calcular/" data-local="bairro">Calcular meu projeto</a><a class="btn btn--ghost" href="${root}pacotes/">Ver pacotes</a></div></div></section>
-<section class="section"><div class="container">${secHead(1, "Pacotes", `Mais pedidos em ${esc(b.nome)}`)}<div class="cards cards--3">${destaque.map((p) => card(p, root, { local: "bairro-" + b.slug })).join("")}</div></div></section>
+<div class="btn-row">${orc(root, { local: "bairro" })}<a class="btn btn--ghost" href="${root}projetos/">Ver projetos</a></div></div></section>
 ${projs.length ? `<section class="section section--bege"><div class="container">${secHead(2, "Projetos", `Feitos na região`)}<div class="projetos projetos--3">${projs.map((x) => projCard(x, root)).join("")}</div></div></section>` : ""}
-<section class="section"><div class="container">${secHead(3, "Execução", "E a obra?")}<p class="lead">Indicamos empreiteiras parceiras que atendem ${esc(b.nome)}, sem comissão. A contratação e a responsabilidade técnica da obra são da empreiteira.</p></div></section>
 ${faixaAgenda(root, { local: "bairro-" + b.slug })}`;
-  gerar(c, { titulo: `Projeto de interiores em ${b.nome}: apartamento novo | 7arch`, desc: `Projeto de interiores e arquitetura para apartamento recém-entregue em ${b.nome}, São Paulo. Pacotes com preço fechado a partir de ${brl(minimo)}.`, corpo, crumbs: [[c, `Interiores em ${b.nome}`]], schema: [orgSchema()] });
+  gerar(c, { titulo: `Projeto de interiores em ${b.nome}: apartamento novo | 7arch`, desc: `Projeto de interiores e arquitetura para apartamento recém-entregue em ${b.nome}, São Paulo. Projeto completo, pronto para executar.`, corpo, crumbs: [[c, `Interiores em ${b.nome}`]], schema: [orgSchema()] });
 }
 
 /* ================= EMPREENDIMENTOS ================= */
@@ -501,9 +484,9 @@ ${pubs.length ? `<div class="cards cards--3">${pubs.map((e) => `<article class="
     const root2 = r(c2);
     const corpo2 = `
 <section class="page-hero">${planta()}<div class="container"><span class="card-tipo">${esc(e.construtora)} · ${esc(e.bairro)}</span><h1>Projeto de interiores no ${esc(e.nome)}</h1><p class="lead">Entrega ${esc(e.entrega)}. Conhecemos as plantas deste prédio e já temos ideias para a sua unidade.</p>
-<div class="btn-row"><a class="btn btn--cta" href="${root2}calcular/" data-local="empreendimento">Calcular meu projeto</a>${agendar(root2, { local: "empreendimento" })}</div></div></section>
+<div class="btn-row">${orc(root2, { local: "empreendimento" })}${agendar(root2, { local: "empreendimento" })}</div></div></section>
 <section class="section"><div class="container">${secHead(1, "Plantas", "Plantas do empreendimento")}
-<div class="cards">${e.plantas.map((pl) => { const pi = pac("ape-completo-interiores"); return `<article class="card"><h3>${esc(pl.nome)}</h3><p>${pl.m2} m² · ${esc(pl.dorms)}</p><div class="preco"><span class="preco-de">Apê completo · Interiores</span><span class="preco-valor">${brl(precoPara(pi, pl.m2))}</span></div><a class="btn btn--cta" href="${checkoutHref(root2, pi, pl.m2)}" data-checkout data-pacote="${pi.slug}">Contratar para esta planta</a></article>`; }).join("")}</div></div></section>
+<div class="cards">${e.plantas.map((pl) => { const pi = pac("ape-completo-interiores"); return `<article class="card"><h3>${esc(pl.nome)}</h3><p>${pl.m2} m² · ${esc(pl.dorms)}</p><div class="preco"><span class="preco-de">Apto completo · Interiores</span><span class="preco-valor">${brl(precoPara(pi, pl.m2))}</span></div><a class="btn btn--cta" href="${checkoutHref(root2, pi, pl.m2)}" data-checkout data-pacote="${pi.slug}">Contratar para esta planta</a></article>`; }).join("")}</div></div></section>
 <section class="section section--bege"><div class="container">${secHead(2, "Ideias", "3 sugestões de layout")}<ol class="etapas" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${e.sugestoes.map((s, i) => `<li class="etapa"><span class="etapa-num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.titulo)}</h3><p>${marcar(s.texto)}</p></li>`).join("")}</ol></div></section>
 ${faixaAgenda(root2, { local: "empreendimento" })}`;
     gerar(c2, { titulo: `Projeto de interiores ${e.nome} | 7arch`, desc: `Sugestões de layout e preço do projeto de interiores para as plantas do ${e.nome}, ${e.bairro}.`, corpo: corpo2, crumbs: [["empreendimentos/", "Empreendimentos"], [c2, e.nome]], noindex: !e.publicar });
@@ -521,19 +504,19 @@ ${faixaAgenda(root2, { local: "empreendimento" })}`;
     ["Visita ou medição", "Vamos ao imóvel em São Paulo. Fora de SP, trabalhamos com a planta e fotos."],
     ["Proposta", `Escopo, prazo, revisões e preço por escrito em até ${sm.prazo_proposta}. Ajustamos juntos o que entra e o que sai.`],
     ["Sinal e início", "Aprovada a proposta, você paga o sinal de 30% e marcamos o briefing."],
-    ["Projeto e passagem", "Mesmas etapas dos pacotes: layout, 3D, executivo e passagem para a empreiteira."],
+    ["Projeto e passagem", "Mesmas etapas dos pacotes: layout, 3D e executivo, até o projeto pronto para executar."],
   ];
   const corpo = `
 <section class="page-hero">${planta()}<div class="container">
   <h1>Projeto sob medida</h1>
   <p class="lead">Quando o seu imóvel ou o seu escopo não cabe em pacote, a gente conversa, visita e manda uma proposta. Você ajusta o escopo com quem vai desenhar.</p>
-  <div class="btn-row"><a class="btn btn--cta" href="${wa(msg)}" target="_blank" rel="noopener" data-local="sob-medida-topo">Conversar no WhatsApp</a>${agendar(root, { local: "sob-medida-topo" })}</div>
+  <div class="btn-row">${orc(root, { local: "sob-medida-topo" })}${agendar(root, { local: "sob-medida-topo" })}</div>
 </div></section>
 <section class="section"><div class="container">
   ${secHead(1, "Para quem é", "Quando vale o sob medida")}
   <div class="pq">
     <div><h3>Faz sentido se</h3><ul class="checks"><li>O imóvel tem mais de 200 m² ou é uma casa</li><li>É um projeto de alto padrão, com materiais e marcenaria especiais</li><li>Você quer só parte de um pacote, ou um pacote com mais coisas</li><li>Prefere conversar antes de decidir</li></ul></div>
-    <div><h3>Um pacote resolve se</h3><ul class="checks checks--nao"><li>É um apê de até 200 m² com escopo padrão</li><li>Você quer contratar hoje, com preço e prazo já publicados</li></ul><p class="mt-1"><a class="link" href="${root}pacotes/">Ver pacotes e preços</a></p></div>
+    <div><h3>Um pacote resolve se</h3><ul class="checks checks--nao"><li>É um apto de até 200 m² com escopo padrão</li><li>Você quer contratar hoje, com preço e prazo já publicados</li></ul><p class="mt-1"><a class="link" href="${root}pacotes/">Ver pacotes e preços</a></p></div>
   </div>
 </div></section>
 <section class="section section--bege"><div class="container">
@@ -544,7 +527,7 @@ ${faixaAgenda(root2, { local: "empreendimento" })}`;
   <div>
     ${secHead(3, "Investimento", "Quanto costuma custar")}
     <p class="lead">Projetos sob medida costumam ficar entre <strong class="preco-mini">${esc(sm.referencia)}</strong>, conforme o escopo. A proposta traz o valor fechado.</p>
-    <p class="mt-1">O preço é o mesmo para quem pede igual: o que muda de uma proposta para outra é o escopo. Como nos pacotes, a 7arch não executa obra (pode acompanhá-la, se você quiser) e não recebe comissão de empreiteira ou loja.</p>
+    <p class="mt-1">O preço é o mesmo para quem pede igual: o que muda de uma proposta para outra é o escopo. Não recebemos comissão de fornecedores ou lojas.</p>
   </div>
   <div class="bloco">
     <h2>Conte sobre o seu projeto</h2>
@@ -561,7 +544,7 @@ ${faixaAgenda(root2, { local: "empreendimento" })}`;
     <p class="form-ok" id="sm-ok" tabindex="-1" hidden>Recebemos. Respondemos em até 1 dia útil para marcar a conversa.</p>
   </div>
 </div></section>
-${faixaAgenda(root, { titulo: "Prefere falar agora?", texto: "Chame no WhatsApp ou agende 20 minutos por vídeo. Sem compromisso.", local: "sob-medida" })}`;
+${faixaAgenda(root, { titulo: "Prefere falar agora?", texto: "Solicite um orçamento ou agende 20 minutos por vídeo. Sem compromisso.", local: "sob-medida" })}`;
   gerar(c, {
     titulo: "Projeto de interiores sob medida em SP | 7arch",
     desc: "Projeto de interiores e arquitetura sob medida para casas, apartamentos acima de 200 m² e alto padrão. Conversa, visita e proposta em até 2 dias úteis.",
@@ -570,25 +553,45 @@ ${faixaAgenda(root, { titulo: "Prefere falar agora?", texto: "Chame no WhatsApp 
   });
 }
 
+/* ================= ORÇAMENTO ================= */
+{
+  const c = "orcamento/";
+  const root = r(c);
+  const corpo = `
+<section class="orc-pagina">
+  <div class="container orc-pagina-grade">
+    <div class="orc-pagina-txt">
+      <h1>Solicite um orçamento</h1>
+      <p class="lead">Conte o que você imagina para o seu apto ou a sua casa. Se quiser, mande fotos ou a planta. Organizamos tudo e a Christal retorna pessoalmente, em até 1 dia útil.</p>
+      <ul class="orc-pagina-fatos"><li>Desde 2017, mais de 100 projetos em São Paulo</li><li>Projeto completo, pronto para executar</li><li>Atendemos também quem mora fora</li></ul>
+      <p class="muted"><small>Prefere o WhatsApp? <a class="link" href="${wa("Olá! Gostaria de solicitar um orçamento de projeto.")}" target="_blank" rel="noopener" data-local="orcamento">Fale direto com a gente</a>.</small></p>
+    </div>
+    <div class="orc-inline" id="orc-inline">
+      <noscript><p>Para conversar com a nossa assistente, ative o JavaScript. Ou <a class="link" href="${wa("Olá! Gostaria de solicitar um orçamento de projeto.")}">fale pelo WhatsApp</a>.</p></noscript>
+    </div>
+  </div>
+</section>`;
+  gerar(c, { titulo: "Solicite um orçamento de projeto | 7arch", desc: "Conte sobre o seu apartamento ou casa e receba o retorno da 7arch em até 1 dia útil. Arquitetura e interiores em São Paulo desde 2017.", corpo, crumbs: [[c, "Orçamento"]] });
+}
+
 /* ================= DE FORA ================= */
 {
   const c = "de-fora/";
   const root = r(c);
   const corpo = `
-<section class="page-hero">${planta()}<div class="container"><h1>Comprou em São Paulo morando fora?</h1><p class="lead">A gente cuida do projeto à distância. Você aprova tudo por vídeo e recebe os arquivos prontos para a empreiteira.</p>
-<div class="btn-row"><a class="btn btn--cta" href="${root}calcular/" data-local="de-fora">Calcular meu projeto</a>${agendar(root, { local: "de-fora" })}</div></div></section>
+<section class="page-hero">${planta()}<div class="container"><h1>Comprou em São Paulo morando fora?</h1><p class="lead">A gente cuida do projeto à distância. Você aprova tudo por vídeo e recebe o projeto pronto para executar.</p>
+<div class="btn-row">${orc(root, { local: "de-fora" })}${agendar(root, { local: "de-fora" })}</div></div></section>
 <section class="section"><div class="container">${secHead(1, "Processo remoto", "Como fazemos sem você estar aqui")}
 <ol class="etapas etapas--5">
 <li class="etapa"><span class="etapa-num">01</span><h3>Conversa por vídeo</h3><p>No horário que funciona no seu fuso. Gravamos para você rever.</p></li>
-<li class="etapa"><span class="etapa-num">02</span><h3>Medição</h3><p>Vamos ao apê com a chave que você deixar na portaria ou com um familiar. Se não der, usamos a planta da construtora.</p></li>
+<li class="etapa"><span class="etapa-num">02</span><h3>Medição</h3><p>Vamos ao apto com a chave que você deixar na portaria ou com um familiar. Se não der, usamos a planta da construtora.</p></li>
 <li class="etapa"><span class="etapa-num">03</span><h3>Aprovação online</h3><p>Layout e 3D por link. Comentários por mensagem, sem precisar marcar reunião a cada ajuste.</p></li>
 <li class="etapa"><span class="etapa-num">04</span><h3>Pagamento</h3><p>Pix ou cartão, inclusive cartão internacional pelo link de pagamento.</p></li>
-<li class="etapa"><span class="etapa-num">05</span><h3>Obra sem você</h3><p>Indicamos empreiteiras parceiras e, se quiser, acompanhamos a obra e mandamos relatórios com fotos.</p></li>
+<li class="etapa"><span class="etapa-num">05</span><h3>Obra sem você</h3><p>Se quiser, acompanhamos a obra e mandamos relatórios com fotos.</p></li>
 </ol></div></section>
 <section class="section section--bege"><div class="container">${secHead(2, "Fuso", "Respondemos em horário de Brasília")}<p class="lead">Atendimento de segunda a sexta, das 9h às 18h (BRT). Reuniões fora desse horário podem ser agendadas para clientes na Europa, EUA e Ásia.</p></div></section>
-<section class="section"><div class="container">${secHead(3, "Pacotes", "Os mais pedidos por quem mora fora")}<div class="cards cards--3">${["diagnostico", "ape-completo-interiores", "acompanhamento-de-obra"].map((s) => card(pac(s), root, { local: "de-fora" })).join("")}</div></div></section>
 ${faixaAgenda(root, { local: "de-fora" })}`;
-  gerar(c, { titulo: "Projeto de interiores à distância para apê em SP | 7arch", desc: "Comprou apartamento em São Paulo e mora em outra cidade ou país? Projeto de interiores 100% remoto, medição local e aprovação por vídeo.", corpo, crumbs: [[c, "Comprou em SP morando fora"]] });
+  gerar(c, { titulo: "Projeto de interiores à distância para apto em SP | 7arch", desc: "Comprou apartamento em São Paulo e mora em outra cidade ou país? Projeto de interiores 100% remoto, medição local e aprovação por vídeo.", corpo, crumbs: [[c, "Comprou em SP morando fora"]] });
 }
 
 /* ================= EMPREITEIRAS ================= */
@@ -616,7 +619,7 @@ ${faixaAgenda(root, { local: "de-fora" })}`;
     <p class="form-ok" id="emp-ok" tabindex="-1" hidden>Recebemos seu cadastro. Entramos em contato em até 5 dias úteis.</p>
   </div>
 </div></section>`;
-  gerar(c, { titulo: "Empreiteiras parceiras: cadastro | 7arch", desc: "Empreiteiras em São Paulo: cadastre-se para receber indicações de clientes com projeto completo pronto. Sem comissão.", corpo, crumbs: [[c, "Para empreiteiras"]] });
+  gerar(c, { noindex: true, titulo: "Empreiteiras parceiras: cadastro | 7arch", desc: "Empreiteiras em São Paulo: cadastre-se para receber indicações de clientes com projeto completo pronto. Sem comissão.", corpo, crumbs: [[c, "Para empreiteiras"]] });
 }
 
 /* ================= SOBRE ================= */
@@ -628,12 +631,12 @@ ${faixaAgenda(root, { local: "de-fora" })}`;
 <section class="page-hero">${planta()}<div class="container"><h1>Sobre a 7arch</h1><p class="lead">Somos um escritório de duas pessoas e fazemos só projeto para apartamento novo.</p></div></section>
 <section class="section"><div class="container">${casalHtml(root, 1)}</div></section>
 <section class="section section--bege"><div class="container grid-2">
-  <div>${secHead(2, "Por que só projeto", "Paramos de executar obra por escolha")}</div>
-  <div class="prosa"><p>Por anos fizemos projeto e obra. Percebemos que a maior parte dos clientes queria um projeto bem resolvido, com preço claro, e preferia escolher por conta própria quem executa.</p><p>Hoje vendemos o projeto pronto para executar e indicamos empreiteiras parceiras que conhecemos, mas você pode contratar quem preferir. Se quiser, acompanhamos a obra para que ela saia como no projeto. Não recebemos comissão de empreiteira, marceneiro ou loja: nossa receita vem só do projeto e do acompanhamento que você contrata.</p></div>
+  <div>${secHead(2, "Nosso jeito", "Projeto bem resolvido, do conceito ao detalhe")}</div>
+  <div class="prosa"><p>Cada projeto sai completo e pronto para executar: layout, 3D, marcenaria, iluminação e lista de compras, tudo detalhado. Se você quiser, acompanhamos a obra para que ela saia como no projeto.</p><p>Não recebemos comissão de fornecedores ou lojas. Indicamos quem confiamos, e a escolha é sempre sua.</p></div>
 </div></section>
 <section class="section"><div class="container grid-2">
   <div>${secHead(3, "Registro", "Responsabilidade técnica")}</div>
-  <div class="prosa"><p>Arquiteta responsável: ${marcar(e.arquiteta)}, CAU ${marcar(e.cau_arquiteta)}.</p><p>Registro da empresa no CAU: ${marcar(e.cau_pj)}.</p><p>Emitimos RRT dos projetos que elaboramos. A execução da obra é de responsabilidade técnica da empreiteira contratada pelo cliente.</p></div>
+  <div class="prosa"><p>Arquiteta responsável: ${marcar(e.arquiteta)}, CAU ${marcar(e.cau_arquiteta)}.</p><p>Registro da empresa no CAU: ${marcar(e.cau_pj)}.</p><p>Emitimos RRT dos projetos que elaboramos.</p></div>
 </div></section>
 ${faixaAgenda(root, { local: "sobre" })}`;
   gerar(c, { titulo: "Sobre a 7arch: o casal por trás dos projetos", desc: "A 7arch é um escritório de arquitetura e interiores fundado em 2017 em São Paulo. Projeto pronto para executar, sem comissão de fornecedores.", corpo, crumbs: [[c, "Sobre"]], schema: [orgSchema()] });
@@ -645,7 +648,7 @@ ${faixaAgenda(root, { local: "sobre" })}`;
   const root = r(c);
   const corpo = `<section class="page-hero"><div class="container"><h1>Dúvidas frequentes</h1></div></section>
 <section class="section"><div class="container">${faq(SITE.faq)}</div></section>${faixaAgenda(root, { titulo: "Não achou sua dúvida?", local: "faq" })}`;
-  gerar(c, { titulo: "Dúvidas frequentes | 7arch", desc: "Respostas sobre obra, pagamento, desistência, revisões, NBR 16280 e projeto remoto.", corpo, crumbs: [[c, "Dúvidas"]], schema: [faqSchema(SITE.faq)] });
+  gerar(c, { titulo: "Dúvidas frequentes | 7arch", desc: "Respostas sobre projeto, pagamento, desistência, revisões, NBR 16280 e projeto remoto.", corpo, crumbs: [[c, "Dúvidas"]], schema: [faqSchema(SITE.faq)] });
 }
 
 /* ================= LEGAIS ================= */
@@ -655,19 +658,19 @@ const legais = {
   "termos/": ["Termos de contratação", "Condições para contratar pacotes de projeto da 7arch pelo site.", `
 <p>Estes termos valem para a contratação de pacotes de projeto pelo site, oferecidos por ${fornecedor}. Ao marcar o aceite antes do pagamento, você concorda com eles.</p>
 <h2>1. O que você contrata</h2><p>Você contrata um projeto de arquitetura e/ou interiores, com o escopo, o prazo e o número de revisões publicados na página do pacote e no resumo antes do pagamento. Os preços valem para a metragem informada; se a metragem real for de outra faixa, o valor é ajustado e você pode desistir com reembolso integral.</p>
-<h2>2. O que não está incluído</h2><p>A 7arch <strong>não executa e não gerencia obras</strong>. A contratação da obra é feita diretamente entre você e a empreiteira que você escolher, indicada pela 7arch ou não, que é a responsável técnica pela execução e emite a ART ou RRT de execução. O acompanhamento de obra só existe quando contratado à parte: são visitas para conferir se a obra segue o projeto e esclarecer dúvidas, sem gerenciamento, fiscalização contínua ou responsabilidade técnica pela execução. Também não estão incluídos: compra de materiais e móveis, taxas do condomínio e da prefeitura e revisões além das previstas.</p>
+<h2>2. O que não está incluído</h2><p>Este contrato cobre o projeto. A execução, quando houver, é contratada à parte com quem você escolher, que responde tecnicamente por ela e emite a ART ou RRT de execução. O acompanhamento de obra, quando contratado, são visitas para conferir se a obra segue o projeto e esclarecer dúvidas, sem gerenciamento nem fiscalização contínua. Também não estão incluídos: compra de materiais e móveis, taxas do condomínio e da prefeitura e revisões além das previstas.</p>
 <h2>3. Prazos</h2><p>Os prazos são contados em dias úteis a partir do briefing e ficam suspensos enquanto aguardamos aprovações, informações ou arquivos seus.</p>
 <h2>4. Revisões</h2><p>Cada pacote tem um número fixo de revisões. Revisões extras são orçadas à parte, antes de serem feitas.</p>
-<h2>5. Pagamento</h2><p>Pacotes de entrada e complementos: 100% na contratação. Pacotes de apê completo: ${esc(C.condicoes_sinal.toLowerCase())} Pix com 5% de desconto; cartão em até ${C.parcelas_cartao}x pelo provedor de pagamento.</p>
+<h2>5. Pagamento</h2><p>Pacotes de entrada e complementos: 100% na contratação. Pacotes de apto completo: ${esc(C.condicoes_sinal.toLowerCase())} Pix com 5% de desconto; cartão em até ${C.parcelas_cartao}x pelo provedor de pagamento.</p>
 <h2>6. Início e desistência</h2><p>Ao marcar o aceite, você pede expressamente que o trabalho comece logo após o pagamento, e o briefing pode ser agendado a partir do dia útil seguinte. Você pode desistir em até 7 dias corridos após a contratação (art. 49 do CDC). Como o projeto é um serviço intelectual feito sob medida, o valor devolvido desconta a parte já executada a seu pedido, nos percentuais da <a class="link" href="../cancelamento/">política de cancelamento</a>. Depois do 7º dia, valem as regras de cancelamento da mesma política.</p>
-<h2>7. Indicação de empreiteiras</h2><p>As indicações são sugestões. A 7arch não recebe comissão e não responde pelos serviços, preços ou prazos das empreiteiras.</p>
+<h2>7. Indicação de profissionais</h2><p>As indicações são sugestões. A 7arch não recebe comissão e não responde pelos serviços, preços ou prazos dos profissionais indicados.</p>
 <h2>8. Direitos autorais</h2><p>O projeto é obra intelectual da 7arch (Lei 9.610/98). Você pode usá-lo para executar o seu imóvel, sem reproduzi-lo em outros imóveis.</p>
 <h2>9. Foro</h2><p>Fica eleito o foro do domicílio do consumidor.</p>`],
   "privacidade/": ["Política de privacidade", "Como a 7arch trata seus dados pessoais, conforme a LGPD.", `
 <p>Esta política explica como ${fornecedor} trata seus dados pessoais, conforme a Lei 13.709/2018 (LGPD).</p>
 <h2>Quais dados coletamos</h2><ul><li>Os que você envia em formulários e pelo WhatsApp: nome, e-mail, telefone, endereço do imóvel, plantas e fotos.</li><li>Dados de pagamento, tratados diretamente pelo provedor de pagamento. Não armazenamos dados de cartão.</li><li>Dados de navegação, apenas se você aceitar os cookies de medição (Google Analytics e Meta Pixel).</li></ul>
 <h2>Para que usamos</h2><ul><li>Responder seu contato e enviar orçamentos.</li><li>Executar o contrato de projeto.</li><li>Cumprir obrigações legais e fiscais.</li><li>Medir o desempenho do site e de anúncios, com seu consentimento.</li></ul>
-<h2>Com quem compartilhamos</h2><p>Provedor de formulários (Formspree), provedor de pagamento, ferramentas de medição (se aceitas) e, com sua autorização, as empreiteiras que você escolher receber como indicação.</p>
+<h2>Com quem compartilhamos</h2><p>Provedor de formulários (Formspree), provedor de pagamento, ferramentas de medição (se aceitas) provedor de inteligência artificial do atendimento do site (OpenRouter) e, com sua autorização, os profissionais que você escolher receber como indicação.</p>
 <h2>Seus direitos</h2><p>Você pode pedir acesso, correção, exclusão ou portabilidade dos seus dados e revogar o consentimento a qualquer momento pelo e-mail <a class="link" href="mailto:${SITE.contato.email}">${SITE.contato.email}</a>.</p>
 <h2>Cookies</h2><p>Só carregamos cookies de medição depois do seu aceite no aviso do site. Para mudar a escolha, limpe os dados do site no seu navegador.</p>`],
   "cancelamento/": ["Cancelamento e reembolso", "Política de desistência em 7 dias e cancelamento dos pacotes da 7arch.", `

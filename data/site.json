@@ -28,7 +28,7 @@
   "projetos": [
     {
       "slug": "ape-jm-moema",
-      "nome": "Apê J+M",
+      "nome": "Apto J+M",
       "bairro": "Moema",
       "m2": 140,
       "pacote": "ape-completo-arquitetura",
@@ -43,7 +43,7 @@
     },
     {
       "slug": "ape-ns-jardins",
-      "nome": "Apê N+S",
+      "nome": "Apto N+S",
       "bairro": "Jardins",
       "m2": 120,
       "pacote": "ape-completo-interiores",
@@ -58,7 +58,7 @@
     },
     {
       "slug": "ape-jm-campo-belo",
-      "nome": "Apê J+M",
+      "nome": "Apto J+M",
       "bairro": "Campo Belo",
       "m2": 180,
       "pacote": "ape-completo-arquitetura",
@@ -70,7 +70,7 @@
     },
     {
       "slug": "ape-ap-jardim-europa",
-      "nome": "Apê A+P",
+      "nome": "Apto A+P",
       "bairro": "Jardim Europa",
       "m2": 95,
       "pacote": "ape-completo-interiores",
@@ -82,7 +82,7 @@
     },
     {
       "slug": "ape-dk-vila-nova-conceicao",
-      "nome": "Apê D+K",
+      "nome": "Apto D+K",
       "bairro": "Vila Nova Conceição",
       "m2": 110,
       "pacote": "ape-completo-interiores",
@@ -94,7 +94,7 @@
     },
     {
       "slug": "ape-ip-itaim",
-      "nome": "Apê I+P",
+      "nome": "Apto I+P",
       "bairro": "Itaim Bibi",
       "m2": 85,
       "pacote": "ape-completo-interiores",
@@ -106,7 +106,7 @@
     },
     {
       "slug": "ape-ef",
-      "nome": "Apê E+F",
+      "nome": "Apto E+F",
       "bairro": "São Paulo",
       "m2": 200,
       "pacote": "ape-completo-arquitetura",
@@ -197,34 +197,34 @@
   ],
   "faq": [
     {
-      "p": "A 7arch faz a obra?",
-      "r": "A execução, não. Vendemos o projeto pronto para executar e indicamos empreiteiras parceiras, mas você contrata a que preferir, indicada por nós ou não. Se quiser, acompanhamos a obra com visitas nas etapas críticas para conferir se ela segue o projeto. A responsabilidade técnica da execução é sempre da empreiteira.",
+      "p": "Vocês acompanham a obra?",
+      "r": "Sim, se você quiser. O projeto sai pronto para executar e, no Acompanhamento de obra, visitamos a obra nas etapas mais importantes para que ela fique como no projeto, com relatório e fotos a cada visita.",
       "home": true
     },
     {
-      "p": "Vocês ganham comissão das empreiteiras ou lojas?",
+      "p": "Vocês ganham comissão de fornecedores ou lojas?",
       "r": "Não. Nossa única receita é o projeto que você compra. Por isso indicamos quem faz sentido para o seu caso.",
       "home": true
     },
     {
       "p": "Como funciona o pagamento?",
-      "r": "Pacotes de entrada são pagos 100% na contratação. Os pacotes de apê completo começam com um sinal de 30%. Pix tem 5% de desconto e o cartão pode ser parcelado.",
-      "home": true
+      "r": "Pacotes de entrada são pagos 100% na contratação. Os pacotes de apto completo começam com um sinal de 30%. Pix tem 5% de desconto e o cartão pode ser parcelado.",
+      "home": false
     },
     {
       "p": "Dá para negociar o preço?",
       "r": "Os pacotes têm preço fechado, igual para todo mundo. O que dá para ajustar é o escopo: tirar ou incluir ambientes, mudar o que entra no projeto. Para isso, o caminho é o projeto sob medida, em que conversamos e mandamos uma proposta.",
-      "home": true
+      "home": false
     },
     {
       "p": "Posso desistir depois de pagar?",
       "r": "Sim. Pelo Código de Defesa do Consumidor, você pode desistir em até 7 dias corridos após a contratação. Como o trabalho começa logo após o pagamento, a seu pedido, devolvemos o valor pago menos a parte já feita: tudo, se o briefing ainda não aconteceu; 90%, depois do briefing. A tabela completa está na política de cancelamento.",
-      "home": true
+      "home": false
     },
     {
       "p": "Moro fora de São Paulo. Dá para fazer?",
       "r": "Dá. Fazemos as reuniões por vídeo, a medição com um parceiro local ou com a planta da construtora, e mandamos tudo em PDF e por link.",
-      "home": false
+      "home": true
     },
     {
       "p": "Quantas revisões estão incluídas?",
@@ -239,12 +239,12 @@
     {
       "p": "Quanto vou gastar na obra?",
       "r": "Depende do escopo. Todo projeto completo traz uma estimativa de custo de obra e mobiliário para você orçar com segurança.",
-      "home": false
+      "home": true
     },
     {
       "p": "E se o meu imóvel tiver mais de 200 m² ou for uma casa?",
-      "r": "Fazemos como projeto sob medida: uma conversa, a visita e uma proposta em até 2 dias úteis.",
-      "home": false
+      "r": "Atendemos casas, coberturas e apartamentos de todos os tamanhos. Começamos com uma conversa, depois a visita, e a proposta chega em até 2 dias úteis.",
+      "home": true
     }
   ],
   "sob_medida": {

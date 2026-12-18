@@ -61,6 +61,8 @@ export function agendar(root, { cls = "btn btn--ghost", txt = "Agendar uma conve
   const ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
   return `<a class="${cls}" href="${esc(url)}"${ext} data-track="agendar_click" data-local="${esc(local)}">${esc(txt)}</a>`;
 }
+/* Pedido de orçamento: abre o atendimento do site (sem JS, vai para a página /orcamento/) */
+export const orc = (root, { cls = "btn btn--cta", txt = "Solicitar orçamento", local = "" } = {}) => `<a class="${cls}" href="${root}orcamento/" data-orcamento data-local="${esc(local)}">${esc(txt)}</a>`;
 export const checkoutHref = (root, p, m2 = C.m2_padrao) => `${root}checkout/?p=${p.slug}${p.preco.tipo === "faixa_m2" ? "&m2=" + m2 : ""}`;
 
 /* ---------- Componentes ---------- */
@@ -112,10 +114,10 @@ export function faq(lista) {
   return `<div class="faq">${lista.map((f) => `<details><summary>${esc(f.p)}</summary><div><p>${esc(f.r)}</p></div></details>`).join("")}</div>`;
 }
 
-export function faixaAgenda(root, { titulo = "Ainda em dúvida sobre qual pacote?", texto = "Uma conversa de 20 minutos, sem custo, por vídeo. Você mostra a planta e a gente diz qual pacote faz sentido, ou se nenhum faz.", local = "faixa" } = {}) {
+export function faixaAgenda(root, { pacote = false, titulo = pacote ? "Ainda em dúvida sobre qual pacote?" : "Vamos conversar sobre o seu projeto?", texto = pacote ? "Uma conversa de 20 minutos, sem custo, por vídeo. Você mostra a planta e a gente diz qual pacote faz sentido, ou se nenhum faz." : "Conte o que você imagina. A gente organiza as informações e a Christal retorna com os próximos passos.", local = "faixa" } = {}) {
   return `<section class="section"><div class="container"><div class="faixa">${planta()}
   <div><h2>${esc(titulo)}</h2><p class="mt-1">${esc(texto)}</p></div>
-  <div class="btn-row">${agendar(root, { cls: "btn btn--claro", local })}<a class="btn btn--cta" href="${root}calcular/" data-local="${local}">Calcular meu projeto</a></div>
+  <div class="btn-row">${agendar(root, { cls: "btn btn--claro", local })}${pacote ? `<a class="btn btn--cta" href="${root}calcular/" data-local="${local}">Calcular meu projeto</a>` : orc(root, { local })}</div>
 </div></div></section>`;
 }
 
@@ -165,11 +167,9 @@ export const faqSchema = (lista) => ({ "@type": "FAQPage", mainEntity: lista.map
 /* ---------- Layout ---------- */
 const NAV = [
   ["projetos/", "Projetos"],
-  ["como-funciona/", "Como funciona"],
-  ["pacotes/", "Pacotes e preços"],
-  ["sob-medida/", "Sob medida"],
-  ["de-fora/", "Mora fora?"],
+  ["como-funciona/", "Como trabalhamos"],
   ["sobre/", "Sobre"],
+  ["de-fora/", "Mora fora?"],
 ];
 
 /* Fonte dos títulos e da marca. Troque aqui para testar outra família do Google Fonts. */
@@ -177,7 +177,7 @@ export const FONTE_TITULO = { familia: "Archivo", google: "Archivo:wght@500;600;
 const fontesGoogle = `https://fonts.googleapis.com/css2?family=${FONTE_TITULO.google}&family=Lato:wght@400;700&display=swap`;
 const marca = (root, cls = "logo") => `<a class="${cls}" href="${root}" aria-label="Seven Arch, página inicial"><img src="${root}assets/img/logo-96.webp" alt="" width="36" height="36"><span class="logo-txt">Seven Arch</span></a>`;
 
-export function layout({ caminho, titulo, desc, corpo, crumbs = [], schema = [], noindex = false, scripts = [], dadosPacotes = false, barra = true, ogImg = "images/hero.png", headerSobre = false }) {
+export function layout({ caminho, titulo, desc, corpo, crumbs = [], schema = [], noindex = false, scripts = [], dadosPacotes = false, barra = false, ogImg = "images/hero.png", headerSobre = false }) {
   const nivel = caminho.split("/").filter(Boolean).length;
   const root = nivel ? "../".repeat(nivel) : "./";
   const url = `${SITE.url}/${caminho}`;
@@ -232,11 +232,13 @@ ${ldjson}
   <div class="container">
     ${marca(root)}
     <nav class="nav" aria-label="Principal">${navHtml}</nav>
-    <a class="btn btn--cta header-cta" href="${root}calcular/" data-local="header">Calcular meu projeto</a>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu"><span></span></button>
+    <div class="header-acoes">
+      <a class="header-cta" href="${root}orcamento/" data-orcamento data-local="header"><span class="header-cta-longo">Solicitar</span>orçamento</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu"><span></span></button>
+    </div>
   </div>
 </header>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>${navHtml}<a href="${root}empreiteiras/">Para empreiteiras</a><a class="btn btn--cta" href="${root}calcular/" data-local="menu">Calcular meu projeto</a></nav>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu" hidden>${navHtml}${orc(root, { local: "menu" })}</nav>
 ${crumbsHtml}
 <main id="conteudo">
 ${corpo}
@@ -246,26 +248,26 @@ ${corpo}
     <div class="foot-grid">
       <div>
         ${marca(root)}
-        <p class="mt-1">Projetos de interiores e arquitetura para apartamento novo, prontos para executar. Não executamos obra: indicamos empreiteiras parceiras, sem comissão, e acompanhamos a obra se você quiser.</p>
+        <p class="mt-1">Arquitetura e interiores para apartamentos novos em São Paulo. Projetos completos, prontos para executar.</p>
       </div>
       <div><h2>Pacotes</h2><ul>${PAC.pacotes.map((p) => `<li><a href="${root}pacotes/${p.slug}/">${esc(p.nome)}</a></li>`).join("")}</ul></div>
       <div><h2>Bairros</h2><ul>${SITE.bairros.map((b) => `<li><a href="${root}bairros/${b.slug}/">Interiores em ${esc(b.nome)}</a></li>`).join("")}<li><a href="${root}empreendimentos/">Empreendimentos</a></li><li><a href="${root}de-fora/">Comprou em SP morando fora</a></li></ul></div>
-      <div><h2>7arch</h2><ul><li><a href="${root}sobre/">Sobre nós</a></li><li><a href="${root}como-funciona/">Como funciona</a></li><li><a href="${root}empreiteiras/">Para empreiteiras</a></li><li><a href="${root}faq/">Dúvidas frequentes</a></li><li><a href="${root}termos/">Termos de uso</a></li><li><a href="${root}privacidade/">Privacidade</a></li><li><a href="${root}cancelamento/">Cancelamento e reembolso</a></li><li><a href="${SITE.contato.instagram}" rel="noopener" target="_blank">${SITE.contato.instagram_handle}</a></li><li><a href="mailto:${SITE.contato.email}">${SITE.contato.email}</a></li></ul></div>
+      <div><h2>7arch</h2><ul><li><a href="${root}sobre/">Sobre nós</a></li><li><a href="${root}como-funciona/">Como funciona</a></li><li><a href="${root}faq/">Dúvidas frequentes</a></li><li><a href="${root}termos/">Termos de uso</a></li><li><a href="${root}privacidade/">Privacidade</a></li><li><a href="${root}cancelamento/">Cancelamento e reembolso</a></li><li><a href="${SITE.contato.instagram}" rel="noopener" target="_blank">${SITE.contato.instagram_handle}</a></li><li><a href="mailto:${SITE.contato.email}">${SITE.contato.email}</a></li></ul></div>
     </div>
     <div class="foot-legal">
       <p>${marcar(e.razao_social)} · CNPJ ${marcar(e.cnpj)} · ${marcar(e.endereco)}</p>
       <p>Arquiteta responsável: ${marcar(e.arquiteta)}, CAU ${marcar(e.cau_arquiteta)} · Registro PJ no CAU ${marcar(e.cau_pj)}</p>
-      <p>A 7arch não executa obras. A responsabilidade técnica pela execução é da empreiteira contratada pelo cliente.</p>
       <p>© ${new Date().getFullYear()} 7arch Arquitetura e Interiores</p>
     </div>
   </div>
 </footer>
-<a class="wpp-fab" href="${wa("Olá! Vim pelo site da 7arch.")}" target="_blank" rel="noopener" aria-label="Falar com a 7arch pelo WhatsApp" data-local="flutuante">${wppIcon}</a>
+
 ${barra ? `<div class="barra-cta"><p class="barra-preco">Projetos a partir de<strong>${brl(minimo)}</strong></p><a class="btn btn--ghost" href="${root}pacotes/" data-local="barra">Pacotes</a><a class="btn btn--cta" href="${root}calcular/" data-local="barra">Calcular</a></div>` : ""}
 <div class="consent" id="consent" role="region" aria-label="Cookies de medição" hidden><p>Usamos cookies de medição (Google Analytics e Meta) para entender o que funciona no site. <a class="link" href="${root}privacidade/">Saiba mais</a>.</p><div class="btn-row"><button class="btn" data-consent="sim">Aceitar</button><button class="btn btn--ghost" data-consent="nao">Recusar</button></div></div>
 <script type="application/json" id="cfg">${JSON.stringify(cfg)}</script>
 ${dadosPacotes ? `<script type="application/json" id="dados-pacotes">${JSON.stringify({ config: C, pacotes: PAC.pacotes }).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="${root}assets/js/site.js" defer></script>
+<script src="${root}assets/js/orcamento.js" defer></script>
 ${scripts.map((s) => `<script src="${root}assets/js/${s}" defer></script>`).join("\n")}
 </body>
 </html>

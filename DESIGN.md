@@ -260,7 +260,7 @@ Flat with layered color. Depth comes from the paper stack (fundo, bege, areia, v
 
 **Navigation.** Wordmark "SEVEN ARCH" in the display face, uppercase, 0.2em tracking, with the round logo beside it. On the home the header is fixed and transparent over the hero (white wordmark, larger, no logo) and turns solid on scroll or when the menu opens. Links: Projetos, Como funciona, Pacotes e preços, Sob medida, Mora fora?, Sobre, with a 1px underline on hover and current page; terracotta header CTA from 1000px (outlined white over the hero). Mobile: 44px hamburger opening a full-height sheet of large display-face links.
 
-**Mobile CTA bar and WhatsApp button.** Fixed white bar at the bottom with a price summary (terracotta) and a CTA; floating green WhatsApp button above it, moving to the corner on desktop.
+**Orçamento and assistant.** No floating buttons: a high-end site keeps contact in the header. "Solicitar orçamento" sits in the header as an uppercase, letter-spaced label inside a 1px dark-green outline (2px radius), shortened to "Orçamento" on mobile next to the menu icon. It opens the assistant as a right-side drawer (`<dialog>`, full screen on mobile) with a light uppercase "Fechar ×". The assistant first asks for name and WhatsApp in a small form (masked phone), sends that contact straight to Christal, then starts the conversation. Assistant messages sit on a thin greige rule, the visitor's on beige bubbles. WhatsApp stays a secondary link (inside the assistant, /orcamento/, footer). The fixed price bar appears only on package pages; landing pages may use a fixed CTA.
 
 **Chips and notices.** Seals: white pills with hairline. Notice (`aviso`): oliva-claro box, 6px radius. Pending legal fields: terracotta-claro highlight.
 

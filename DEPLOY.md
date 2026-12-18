@@ -52,6 +52,26 @@ Se o Formspree tiver restrição de domínio, adicione `7arch.com.br` (e
 `7arch.pages.dev` para testes) nas configurações do formulário
 `mgopedvo`.
 
+## 3b. Atendimento de orçamento (agente no site)
+
+O botão "Solicitar orçamento" abre uma conversa com a assistente do site. Ela roda em
+`functions/api/orcamento.js` (Pages Function) e usa o OpenRouter.
+
+No painel do Cloudflare: **Workers & Pages → 7arch → Settings → Variables and Secrets**
+(ambiente Production), adicione:
+
+- `OPENROUTER_API_KEY` (tipo **Secret**): a chave do OpenRouter. Obrigatória.
+- `OPENROUTER_MODEL` (opcional): padrão `~deepseek/deepseek-flash-latest`.
+- `SHEETS_WEBHOOK_URL` (opcional): URL de um Apps Script que grava cada contato numa planilha.
+- `FORMSPREE_URL` (opcional): padrão o mesmo formulário do site.
+
+Depois de salvar, faça um novo deploy (ou um push) para a variável valer.
+Cada conversa manda no máximo 2 e-mails pelo Formspree: um quando a pessoa deixa o contato
+e outro com o resumo e a conversa inteira, ao final. Fotos não são guardadas.
+
+Teste local: `npx wrangler pages dev . --port 8788` com um arquivo `.dev.vars` (já no
+.gitignore) contendo `OPENROUTER_API_KEY=...` e `DRY_RUN=1` (não envia e-mail, só loga).
+
 ## 4. Se o site estava no GitHub Pages
 
 Depois que o domínio estiver funcionando na Cloudflare, desative em
