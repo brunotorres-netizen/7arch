@@ -295,5 +295,39 @@
       "w": 480,
       "h": 853
     }
+  ],
+  "ad-ns-antes": [
+    {
+      "file": "ad-ns-antes-480.webp",
+      "w": 480,
+      "h": 462
+    },
+    {
+      "file": "ad-ns-antes-960.webp",
+      "w": 960,
+      "h": 922
+    },
+    {
+      "file": "ad-ns-antes-1280.webp",
+      "w": 1280,
+      "h": 1230
+    }
+  ],
+  "ad-ns-depois": [
+    {
+      "file": "ad-ns-depois-480.webp",
+      "w": 480,
+      "h": 462
+    },
+    {
+      "file": "ad-ns-depois-960.webp",
+      "w": 960,
+      "h": 922
+    },
+    {
+      "file": "ad-ns-depois-1280.webp",
+      "w": 1280,
+      "h": 1230
+    }
   ]
 }

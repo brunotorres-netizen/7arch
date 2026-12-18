@@ -289,7 +289,7 @@ p { text-wrap: pretty; }
 
 /* Antes e depois */
 .ad-grid { display: grid; gap: 1.5rem; }
-@media (min-width: 900px) { .ad-grid { grid-template-columns: 1.3fr 1fr; align-items: start; } }
+@media (min-width: 900px) { .ad-grid { grid-template-columns: 1fr 1fr; align-items: end; } }
 .ad { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--areia); --pos: 50%; touch-action: pan-y; }
 .ad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ad .ad-depois { clip-path: inset(0 0 0 var(--pos)); }

@@ -255,8 +255,6 @@ ${corpo}
       <div><h2>7arch</h2><ul><li><a href="${root}sobre/">Sobre nós</a></li><li><a href="${root}como-funciona/">Como funciona</a></li><li><a href="${root}faq/">Dúvidas frequentes</a></li><li><a href="${root}termos/">Termos de uso</a></li><li><a href="${root}privacidade/">Privacidade</a></li><li><a href="${root}cancelamento/">Cancelamento e reembolso</a></li><li><a href="${SITE.contato.instagram}" rel="noopener" target="_blank">${SITE.contato.instagram_handle}</a></li><li><a href="mailto:${SITE.contato.email}">${SITE.contato.email}</a></li></ul></div>
     </div>
     <div class="foot-legal">
-      <p>${marcar(e.razao_social)} · CNPJ ${marcar(e.cnpj)} · ${marcar(e.endereco)}</p>
-      <p>Arquiteta responsável: ${marcar(e.arquiteta)}, CAU ${marcar(e.cau_arquiteta)} · Registro PJ no CAU ${marcar(e.cau_pj)}</p>
       <p>© ${new Date().getFullYear()} 7arch Arquitetura e Interiores</p>
     </div>
   </div>
